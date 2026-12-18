@@ -10,7 +10,8 @@
     "path:all": "node scripts/path-header.js",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "images:optimize": "node scripts/optimize-images.mjs"
+    "images:optimize": "node scripts/optimize-images.mjs",
+    "contact:test": "node scripts/test-contact-email.mjs"
   },
   "dependencies": {
     "@keystar/ui": "~0.10.1",

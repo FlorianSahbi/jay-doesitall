@@ -31,6 +31,11 @@ export const ContactPageContentSchema = z.object({
     fallbackTitle: Text.default('Presque fini !'),
     fallbackText: Text,
     privacyText: z.string().default(''),
+    autoReplySubject: Text.default('Ta demande est bien reçue'),
+    /** `{firstName}` est remplacé par le prénom. */
+    autoReplyText: Text.default(
+      'Bonjour {firstName}, merci pour ton message. Je reviens vers toi sous 48 h. Jay',
+    ),
   }),
   seo: SeoSchema,
 })

@@ -411,6 +411,11 @@ const contact = (lang: Lang) =>
             'Affiché quand la messagerie de l’internaute s’ouvre à la place.',
           ),
           privacyText: optText('Mention sous le bouton'),
+          autoReplySubject: text('E-mail de confirmation : objet'),
+          autoReplyText: longText(
+            'E-mail de confirmation : texte',
+            'Envoyé à l’internaute après sa demande. Écrire {firstName} pour insérer son prénom.',
+          ),
         },
         { label: 'Formulaire' },
       ),
@@ -519,7 +524,12 @@ const services = (lang: Lang) =>
 /* Stockage                                                            */
 /* ------------------------------------------------------------------ */
 
-const mode = process.env.NEXT_PUBLIC_KEYSTATIC_STORAGE
+const cloudProject = process.env.NEXT_PUBLIC_KEYSTATIC_CLOUD_PROJECT
+// Sans identifiant de projet, le mode cloud retombe sur le stockage local.
+const mode =
+  process.env.NEXT_PUBLIC_KEYSTATIC_STORAGE === 'cloud' && !cloudProject
+    ? 'local'
+    : process.env.NEXT_PUBLIC_KEYSTATIC_STORAGE
 
 const storage: Config['storage'] =
   mode === 'github'
@@ -543,8 +553,7 @@ export default config({
   storage,
   ...(mode === 'cloud' && {
     cloud: {
-      project: process.env
-        .NEXT_PUBLIC_KEYSTATIC_CLOUD_PROJECT as `${string}/${string}`,
+      project: cloudProject as `${string}/${string}`,
     },
   }),
   ui: {

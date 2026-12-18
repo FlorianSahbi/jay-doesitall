@@ -29,7 +29,9 @@
     "errorText": "Sending failed. Please try again or email me directly.",
     "fallbackTitle": "Almost done!",
     "fallbackText": "Your email app opens with your request already written: just hit send.",
-    "privacyText": "Your details are only used to reply to you."
+    "privacyText": "Your details are only used to reply to you.",
+    "autoReplySubject": "Your request has been received",
+    "autoReplyText": "Hi {firstName},\n\nThanks for your message, it came through. I’ll get back to you within 48 hours.\n\nSpeak soon,\nJay"
   },
   "email": "jaydoesitall95@gmail.com",
   "seo": {

@@ -101,11 +101,50 @@ Le formulaire est sur la page contact (`/contact#formulaire`). Tous les boutons 
 - bouton d'une page prestation : prestation pré-remplie (`?prestation=coaching`) ;
 - bouton « Choisir cette formule » : prestation et formule pré-remplies (`?prestation=coaching&formule=2`, numéro de la formule à partir de 1).
 
-Les textes, les questions et les objectifs proposés se modifient dans l'admin, page Contact, bloc « Formulaire ». Les prestations et formules viennent de la collection.
+Les textes, les questions et l'e-mail de confirmation se modifient dans l'admin, page Contact, bloc « Formulaire ». Les prestations et formules viennent de la collection.
 
-Envoi des demandes :
+À chaque demande :
 
-- avec `RESEND_API_KEY` : e-mail envoyé à `CONTACT_TO_EMAIL` (par défaut l'e-mail des réglages communs), avec réponse directe à l'internaute. `CONTACT_FROM_EMAIL` doit utiliser un domaine vérifié dans Resend ;
-- sans clé : la messagerie de l'internaute s'ouvre avec la demande déjà rédigée.
+- Jay reçoit un e-mail récapitulatif ; « Répondre » écrit directement à l'internaute, avec liens téléphone et WhatsApp ;
+- l'internaute reçoit un accusé de réception (désactivable avec `CONTACT_AUTOREPLY=false`).
 
-Protection anti-robots : champ piège invisible et délai minimal de remplissage.
+Protection anti-robots : champ piège invisible, délai minimal de remplissage, nombre de demandes limité par adresse IP.
+
+### Mettre en place Resend
+
+1. Créer un compte sur https://resend.com (offre gratuite : 3 000 e-mails par mois, 100 par jour, conditions [à confirmer] sur le site).
+2. Domains, Add Domain : `jaydoesitall.com`. Resend affiche des enregistrements DNS (SPF, DKIM, et MX pour le retour des erreurs) à ajouter chez l'hébergeur du nom de domaine [à confirmer : registrar du domaine]. Attendre le statut « Verified ».
+3. API Keys, Create API Key : droit « Sending access », limité au domaine `jaydoesitall.com`.
+4. Dans Vercel, Settings, Environment Variables (Production et Preview) :
+   - `RESEND_API_KEY` (type Sensitive) ;
+   - `CONTACT_FROM_EMAIL=contact@jaydoesitall.com` (n'importe quelle adresse du domaine vérifié, sans boîte de réception nécessaire) ;
+   - `CONTACT_TO_EMAIL` si les demandes doivent arriver ailleurs que sur l'e-mail affiché sur le site.
+5. Redéployer, puis envoyer une demande de test depuis la page contact.
+
+Pour tester la configuration en local avant la mise en ligne : renseigner `.env.local`, puis `yarn contact:test adresse@exemple.com`.
+
+Tant que le domaine n'est pas vérifié, Resend n'envoie qu'à l'adresse du compte Resend, depuis `onboarding@resend.dev`. Sans clé, le formulaire ouvre la messagerie de l'internaute avec la demande rédigée.
+
+## Variables d'environnement
+
+Liste complète, valeurs par défaut et commentaires : `.env.example`. Les variables serveur sont validées dans `src/lib/env.ts` : une valeur invalide est signalée dans les logs et remplacée par sa valeur par défaut.
+
+| Variable                                  | Rôle                                 | Défaut                                   |
+| ----------------------------------------- | ------------------------------------ | ---------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                    | URL canonique                        | `https://www.jaydoesitall.com`           |
+| `SITE_INDEXING`                           | Indexation (`auto`, `true`, `false`) | `auto` : production seulement            |
+| `ALLOW_AI_BOTS`                           | Robots des assistants IA autorisés   | `true`                                   |
+| `NEXT_PUBLIC_KEYSTATIC_STORAGE`           | Stockage de l'admin                  | `local`                                  |
+| `NEXT_PUBLIC_KEYSTATIC_CLOUD_PROJECT`     | Projet Keystatic Cloud               | -                                        |
+| `RESEND_API_KEY`                          | Clé d'envoi des e-mails              | - (repli messagerie)                     |
+| `CONTACT_TO_EMAIL`                        | Destinataires (virgules)             | e-mail du site                           |
+| `CONTACT_CC_EMAIL`, `CONTACT_BCC_EMAIL`   | Copie, copie cachée                  | -                                        |
+| `CONTACT_FROM_EMAIL`, `CONTACT_FROM_NAME` | Expéditeur                           | `onboarding@resend.dev`, `Jay Doesitall` |
+| `CONTACT_SUBJECT_PREFIX`                  | Préfixe de l'objet                   | `[Site]`                                 |
+| `CONTACT_AUTOREPLY`                       | Accusé de réception                  | `true`                                   |
+| `CONTACT_FALLBACK_MAILTO`                 | Repli messagerie sans clé            | `true`                                   |
+| `CONTACT_MIN_FILL_MS`                     | Délai minimal anti-robots            | `2000`                                   |
+| `CONTACT_RATE_LIMIT_PER_HOUR`             | Demandes max par IP et par heure     | `5`                                      |
+| `RESEND_API_URL`                          | Point d'accès de l'API               | `https://api.resend.com`                 |
+
+Les variables du mode GitHub de l'admin sont décrites plus haut.

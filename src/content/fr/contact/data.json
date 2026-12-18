@@ -29,7 +29,9 @@
     "errorText": "L’envoi n’a pas abouti. Réessaie ou écris-moi directement par e-mail.",
     "fallbackTitle": "Presque fini !",
     "fallbackText": "Ta messagerie s’ouvre avec ta demande déjà rédigée : il ne reste qu’à l’envoyer.",
-    "privacyText": "Tes informations servent uniquement à te répondre."
+    "privacyText": "Tes informations servent uniquement à te répondre.",
+    "autoReplySubject": "Ta demande est bien reçue",
+    "autoReplyText": "Bonjour {firstName},\n\nMerci pour ton message, il est bien arrivé. Je reviens vers toi sous 48 h pour en parler.\n\nÀ très vite,\nJay"
   },
   "email": "jaydoesitall95@gmail.com",
   "seo": {

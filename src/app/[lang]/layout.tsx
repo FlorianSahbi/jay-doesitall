@@ -1,4 +1,5 @@
 // @path: src/app/[lang]/layout.tsx
+import { isIndexable } from '@/lib/env'
 import type { Metadata, Viewport } from 'next'
 import { Poppins, Mohave } from 'next/font/google'
 import { notFound } from 'next/navigation'
@@ -34,7 +35,9 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   authors: [{ name: 'Jérémie Seck', url: SITE_URL }],
   creator: 'Jérémie Seck',
-  robots: { index: true, follow: true, 'max-image-preview': 'large' },
+  robots: isIndexable()
+    ? { index: true, follow: true, 'max-image-preview': 'large' }
+    : { index: false, follow: false },
   verification: { google: 'f1cAwSj1MGMn5rJoMf_cylnu3-3kKGfiNvegCYh4H8Y' },
 }
 
