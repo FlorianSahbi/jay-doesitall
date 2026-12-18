@@ -85,7 +85,7 @@ export default function HomeHero({ data, videoSources }: HomeHeroProps) {
               className="animate-intro"
               style={{ ['--d' as string]: '1400ms' }}
             >
-              <Link href="/contact" className="btn-yellow-fill">
+              <Link href="/contact#formulaire" className="btn-yellow-fill">
                 {data.ctaLabel}
               </Link>
             </div>

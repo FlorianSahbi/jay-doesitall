@@ -4,14 +4,14 @@ L'admin est servie sur `/keystatic`. Elle édite les fichiers JSON de `src/conte
 
 ## Ce qui est éditable
 
-| Section | Contenu |
-| --- | --- |
+| Section               | Contenu                                                                                                           |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | Prestations (FR / EN) | Ajouter, modifier, supprimer une prestation : carte, visuels, formules, prix, ordre, affichage sur l'accueil, SEO |
-| Accueil | Hero (titre, vidéo, image de remplacement), bandeau défilant, titres, témoignages, arguments, SEO |
-| À propos | Textes, credo, galerie photo, lieux, partenaires, SEO |
-| Page Prestations | En-tête, introduction, SEO |
-| Contact | Textes, e-mail, lien du formulaire, SEO |
-| Réglages globaux | Menu, réseaux sociaux, identité (Google et IA), liens automatiques, libellés d'interface, page 404 |
+| Accueil               | Hero (titre, vidéo, image de remplacement), bandeau défilant, titres, témoignages, arguments, SEO                 |
+| À propos              | Textes, credo, galerie photo, lieux, partenaires, SEO                                                             |
+| Page Prestations      | En-tête, introduction, SEO                                                                                        |
+| Contact               | Textes, e-mail, lien du formulaire, SEO                                                                           |
+| Réglages globaux      | Menu, réseaux sociaux, identité (Google et IA), liens automatiques, libellés d'interface, page 404                |
 
 Chaque langue se modifie séparément : une correction en français ne change pas la version anglaise.
 

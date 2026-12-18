@@ -7,10 +7,33 @@
   },
   "kicker": "CONTACT",
   "title": "UNE DEMANDE PARTICULIÈRE ?",
-  "intro": "Contactez-moi directement par mail {email} ou en remplissant le formulaire ci-dessous.",
-  "cta": {
-    "label": "REMPLIR LE FORMULAIRE",
-    "href": "https://form.typeform.com/to/HxbP3pwi"
+  "intro": "Contacte-moi directement par mail {email} ou remplis le formulaire ci-dessous : deux minutes suffisent.",
+  "form": {
+    "title": "Parle-moi de ton projet",
+    "serviceLabel": "Quelle prestation t’intéresse ?",
+    "undecidedLabel": "Je ne sais pas encore",
+    "planLabel": "Quelle formule ?",
+    "goalLabel": "Ton objectif",
+    "goals": [
+      "Reprendre le sport",
+      "Préparer une course",
+      "Battre mon record",
+      "Me renforcer",
+      "Autre"
+    ],
+    "firstNameLabel": "Prénom",
+    "emailLabel": "E-mail",
+    "phoneLabel": "Téléphone",
+    "messageLabel": "Un mot sur toi",
+    "messagePlaceholder": "Ton niveau, tes disponibilités, ta prochaine course…",
+    "optionalLabel": "facultatif",
+    "submitLabel": "Envoyer ma demande",
+    "sendingLabel": "Envoi…",
+    "successTitle": "Merci, c’est envoyé !",
+    "successText": "Je reviens vers toi sous 48 h pour en parler.",
+    "errorText": "L’envoi n’a pas abouti. Réessaie ou écris-moi directement par e-mail.",
+    "fallbackText": "Ta messagerie s’ouvre avec ta demande déjà rédigée : il ne reste qu’à l’envoyer.",
+    "privacyText": "Tes informations servent uniquement à te répondre."
   },
   "email": "jaydoesitall95@gmail.com",
   "seo": {

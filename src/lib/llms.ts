@@ -71,7 +71,8 @@ export async function buildLlmsTxt() {
     '## Contact',
     '',
     `- E-mail : ${contact.email || g.identity.email}`,
-    `- Formulaire : ${contact.cta.href}`,
+    `- Formulaire : ${pageUrl(L, '/contact')}#formulaire`,
+    `- Formulaire pré-rempli : ${pageUrl(L, '/contact')}?prestation={slug}&formule={numéro de la formule, à partir de 1}#formulaire`,
     ...g.socials.map((s) => `- ${s.label} : ${s.href}`),
     ...(g.identity.linkedin ? [`- LinkedIn : ${g.identity.linkedin}`] : []),
     '',
@@ -174,7 +175,7 @@ async function localeFullMd(L: Locale) {
     '',
     contact.intro.replace('{email}', contact.email),
     '',
-    `- ${contact.cta.label} : ${contact.cta.href}`,
+    `- ${contact.form.title} : ${pageUrl(L, '/contact')}#formulaire`,
     '',
   )
   return out.join('\n')

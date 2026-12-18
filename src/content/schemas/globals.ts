@@ -40,6 +40,7 @@ export const GlobalsContentSchema = z.object({
     notFoundCta: Text,
     previousLabel: Text.default('Précédent'),
     nextLabel: Text.default('Suivant'),
+    choosePlanLabel: Text.default('Choisir cette formule'),
   }),
 })
 

@@ -55,7 +55,7 @@ export default function HomeWhyMe({ data }: HomeWhyMeProps) {
           </div>
 
           <Reveal className="col-span-4 col-start-2 justify-self-center md:col-span-12 md:col-start-2">
-            <Link href="/contact" className="btn-yellow-fill">
+            <Link href="/contact#formulaire" className="btn-yellow-fill">
               {data.ctaLabel}
             </Link>
           </Reveal>

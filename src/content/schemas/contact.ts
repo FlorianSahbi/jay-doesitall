@@ -9,8 +9,29 @@ export const ContactPageContentSchema = z.object({
   /** `{email}` est remplacé par un lien mailto vers `email`. */
   intro: Text,
   email: z.string().default(''),
-  cta: z.object({ label: Text, href: Text }),
+  form: z.object({
+    title: Text,
+    serviceLabel: Text,
+    undecidedLabel: Text,
+    planLabel: Text,
+    goalLabel: Text,
+    goals: z.array(Text).default([]),
+    firstNameLabel: Text,
+    emailLabel: Text,
+    phoneLabel: Text,
+    messageLabel: Text,
+    messagePlaceholder: z.string().default(''),
+    optionalLabel: Text,
+    submitLabel: Text,
+    sendingLabel: Text,
+    successTitle: Text,
+    successText: Text,
+    errorText: Text,
+    fallbackText: Text,
+    privacyText: z.string().default(''),
+  }),
   seo: SeoSchema,
 })
 
 export type ContactPageContent = z.infer<typeof ContactPageContentSchema>
+export type ContactFormContent = ContactPageContent['form']

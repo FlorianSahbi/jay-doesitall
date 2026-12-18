@@ -7,10 +7,33 @@
   },
   "kicker": "CONTACT",
   "title": "GOT A SPECIFIC REQUEST?",
-  "intro": "Contact me directly at {email} or fill out the form below.",
-  "cta": {
-    "label": "FILL OUT THE FORM",
-    "href": "https://form.typeform.com/to/HxbP3pwi"
+  "intro": "Email me directly at {email} or fill out the form below: it only takes two minutes.",
+  "form": {
+    "title": "Tell me about your goals",
+    "serviceLabel": "Which service are you interested in?",
+    "undecidedLabel": "Not sure yet",
+    "planLabel": "Which plan?",
+    "goalLabel": "Your goal",
+    "goals": [
+      "Get back into sport",
+      "Prepare for a race",
+      "Beat my record",
+      "Get stronger",
+      "Other"
+    ],
+    "firstNameLabel": "First name",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone",
+    "messageLabel": "A few words about you",
+    "messagePlaceholder": "Your level, availability, next race…",
+    "optionalLabel": "optional",
+    "submitLabel": "Send my request",
+    "sendingLabel": "Sending…",
+    "successTitle": "Thanks, it’s sent!",
+    "successText": "I’ll get back to you within 48 hours.",
+    "errorText": "Sending failed. Please try again or email me directly.",
+    "fallbackText": "Your email app opens with your request already written: just hit send.",
+    "privacyText": "Your details are only used to reply to you."
   },
   "email": "jaydoesitall95@gmail.com",
   "seo": {

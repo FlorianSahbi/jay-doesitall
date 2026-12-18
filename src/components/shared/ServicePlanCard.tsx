@@ -1,12 +1,14 @@
 // @path: src/components/shared/ServicePlanCard.tsx
+import { ArrowRight } from 'lucide-react'
 import FeatureLine from './FeatureLine'
+import { Link } from '@/i18n/navigation'
 import TiltCard from '@/components/motion/TiltCard'
 import type { ServicePlan } from '@/content/schemas/services'
 
 type ServicePlanCardProps = Pick<
   ServicePlan,
   'title' | 'price' | 'features' | 'type' | 'highlighted'
-> & { className?: string }
+> & { className?: string; href?: string; ctaLabel?: string }
 
 /** Formule tarifaire. `highlighted` ajoute une bordure lumineuse animée. */
 export default function ServicePlanCard({
@@ -16,6 +18,8 @@ export default function ServicePlanCard({
   type,
   highlighted,
   className = '',
+  href,
+  ctaLabel,
 }: ServicePlanCardProps) {
   return (
     <TiltCard max={2} className="rounded-4xl">
@@ -38,11 +42,23 @@ export default function ServicePlanCard({
           </ul>
         )}
 
-        {price && (
-          <p className="text-title-2 text-yellow mt-auto pt-4 text-center uppercase">
-            {price}
-          </p>
-        )}
+        <div className="mt-auto pt-4 text-center">
+          {price && (
+            <p className="text-title-2 text-yellow uppercase">{price}</p>
+          )}
+          {href && ctaLabel && (
+            <Link
+              href={href}
+              className="btn-yellow-fill group/cta mt-6 w-full gap-2 uppercase"
+            >
+              {ctaLabel}
+              <ArrowRight
+                aria-hidden="true"
+                className="h-4 w-4 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:translate-x-1"
+              />
+            </Link>
+          )}
+        </div>
       </article>
     </TiltCard>
   )

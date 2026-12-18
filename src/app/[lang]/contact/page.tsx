@@ -3,7 +3,12 @@ import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
 import StickyHeroSection from '@/components/shared/StickyHeroSection'
 import JsonLd from '@/components/seo/JsonLd'
-import { getContactPageContent, getGlobalsContent } from '@/content/loader'
+import ContactForm from '@/components/contact/ContactForm'
+import {
+  getContactPageContent,
+  getGlobalsContent,
+  getServices,
+} from '@/content/loader'
 import { normalizeLocale } from '@/i18n/locales'
 import { breadcrumbLd, buildMetadata, ldGraph, webPageLd } from '@/lib/seo'
 
@@ -42,9 +47,10 @@ function IntroWithEmail({ text, email }: { text: string; email: string }) {
 export default async function ContactPage({ params }: Props) {
   const lang = normalizeLocale((await params).lang)
   setRequestLocale(lang)
-  const [d, g] = await Promise.all([
+  const [d, g, services] = await Promise.all([
     getContactPageContent(lang),
     getGlobalsContent(lang),
+    getServices(lang),
   ])
 
   return (
@@ -73,14 +79,16 @@ export default async function ContactPage({ params }: Props) {
         title={d.title}
         intro={<IntroWithEmail text={d.intro} email={d.email} />}
       >
-        <a
-          href={d.cta.href}
-          className="btn-yellow-fill"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {d.cta.label}
-        </a>
+        <ContactForm
+          content={d.form}
+          locale={lang}
+          email={d.email || g.identity.email}
+          services={services.map((s) => ({
+            slug: s.slug,
+            title: s.title,
+            plans: s.plans.map((p) => ({ title: p.title, price: p.price })),
+          }))}
+        />
       </StickyHeroSection>
     </>
   )

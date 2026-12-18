@@ -96,9 +96,11 @@ export default async function ServiceSlugPage({ params }: Props) {
         intro={<p>{s.description}</p>}
       >
         <Stagger className={`grid grid-cols-1 gap-4 gap-y-6 lg:gap-8 ${cols}`}>
-          {s.plans.map((p) => (
+          {s.plans.map((p, i) => (
             <StaggerItem key={p.title}>
               <ServicePlanCard
+                href={`/contact?prestation=${slug}&formule=${i + 1}#formulaire`}
+                ctaLabel={g.ui.choosePlanLabel}
                 title={p.title}
                 price={p.price}
                 features={p.features}
@@ -110,7 +112,10 @@ export default async function ServiceSlugPage({ params }: Props) {
         </Stagger>
 
         <Reveal className="mt-10 flex flex-col items-center gap-6 text-center">
-          <Link href="/contact" className="btn-yellow-fill">
+          <Link
+            href={`/contact?prestation=${slug}#formulaire`}
+            className="btn-yellow-fill"
+          >
             {s.ctaLabel || g.ui.bookLabel}
           </Link>
           <Link href="/services" className="link-black text-cta-l">

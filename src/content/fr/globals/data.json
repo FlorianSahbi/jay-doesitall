@@ -79,6 +79,7 @@
     "notFoundSubtitle": "Cette page n'existe pas.",
     "notFoundCta": "Retour à l’accueil",
     "previousLabel": "Témoignage précédent",
-    "nextLabel": "Témoignage suivant"
+    "nextLabel": "Témoignage suivant",
+    "choosePlanLabel": "Choisir cette formule"
   }
 }
