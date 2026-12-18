@@ -240,3 +240,11 @@
     display: none;
   }
 }
+
+/* Masque la barre de défilement tout en gardant le scroll (sliders) */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

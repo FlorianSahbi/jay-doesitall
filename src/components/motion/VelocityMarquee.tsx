@@ -12,40 +12,39 @@ import {
   useVelocity,
   wrap,
 } from 'framer-motion'
-import { useRef } from 'react'
 
 /**
- * Bandeau de texte qui défile en continu et accélère avec la vitesse du scroll
- * (le sens s'inverse quand on remonte).
+ * Bandeau de texte qui défile lentement en continu et accélère doucement
+ * avec le scroll, sans changer de sens.
  * Inspiré de « Scroll Based Velocity » (Magic UI, catalogue 21st.dev).
  */
 export default function VelocityMarquee({
   items,
-  baseVelocity = 3,
+  baseVelocity = 1.2,
+  boost = 1.5,
   className = '',
 }: {
   items: string[]
+  /** Vitesse de base, en % de la bande par seconde. */
   baseVelocity?: number
+  /** Accélération max ajoutée par le scroll (multiplicateur). */
+  boost?: number
   className?: string
 }) {
   const reduce = useReducedMotion()
   const baseX = useMotionValue(0)
   const { scrollY } = useScroll()
   const velocity = useSpring(useVelocity(scrollY), {
-    damping: 50,
-    stiffness: 400,
+    damping: 60,
+    stiffness: 90,
+    mass: 1.5,
   })
-  const factor = useTransform(velocity, [0, 1000], [0, 5], { clamp: false })
+  const factor = useTransform(velocity, [-2000, 0, 2000], [boost, 0, boost])
   const x = useTransform(baseX, (v) => `${wrap(-25, -50, v)}%`)
-  const dir = useRef(1)
 
   useAnimationFrame((_, delta) => {
     if (reduce) return
-    let move = dir.current * baseVelocity * (delta / 1000)
-    const f = factor.get()
-    if (f < 0) dir.current = -1
-    else if (f > 0) dir.current = 1
-    move += dir.current * move * f
+    const move = -baseVelocity * (1 + factor.get()) * (delta / 1000)
     baseX.set(baseX.get() + move)
   })
 

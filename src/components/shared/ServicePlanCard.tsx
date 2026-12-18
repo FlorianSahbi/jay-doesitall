@@ -18,7 +18,7 @@ export default function ServicePlanCard({
   className = '',
 }: ServicePlanCardProps) {
   return (
-    <TiltCard max={4} className="rounded-4xl">
+    <TiltCard max={2} className="rounded-4xl">
       <article
         className={[
           'flex h-full flex-col rounded-4xl bg-black p-8 text-white transition-transform duration-500',

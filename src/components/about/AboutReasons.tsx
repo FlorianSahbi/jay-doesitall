@@ -2,7 +2,7 @@
 import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import Marquee from '@/components/motion/Marquee'
-import { Magnetic, Reveal, Stagger, StaggerItem } from '@/components/motion'
+import { Reveal, Stagger, StaggerItem } from '@/components/motion'
 import type { AboutReasonsContent } from '@/content/schemas/about'
 
 type Props = { data: AboutReasonsContent }
@@ -29,11 +29,9 @@ export default function AboutReasons({ data }: Props) {
       </div>
 
       <Reveal className="col-span-5 col-start-2 mb-16 md:col-span-12 md:col-start-2 lg:col-span-8 lg:col-start-4 xl:col-span-4 xl:col-start-6">
-        <Magnetic>
-          <Link href="/services" className="btn-yellow-fill">
-            {data.ctaLabel}
-          </Link>
-        </Magnetic>
+        <Link href="/services" className="btn-yellow-fill">
+          {data.ctaLabel}
+        </Link>
       </Reveal>
 
       <div className="col-span-full mb-10">

@@ -37,6 +37,8 @@ export const GlobalsContentSchema = z.object({
     notFoundTitle: Text,
     notFoundSubtitle: Text,
     notFoundCta: Text,
+    previousLabel: Text.default('Précédent'),
+    nextLabel: Text.default('Suivant'),
   }),
 })
 

@@ -23,7 +23,7 @@ export default function NavHeader({
     <header
       className={[
         'fixed inset-x-0 top-0 z-[1000]',
-        'transition-all duration-300 will-change-transform',
+        'transition-all duration-500 ease-out will-change-transform',
         hidden ? '-translate-y-full' : 'translate-y-0',
         scrolled ? 'bg-white shadow-sm' : 'bg-transparent',
       ].join(' ')}

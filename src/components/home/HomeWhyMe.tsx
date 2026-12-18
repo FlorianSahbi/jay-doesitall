@@ -2,7 +2,6 @@
 import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import {
-  Magnetic,
   NumberTicker,
   ParallaxMedia,
   Reveal,
@@ -41,7 +40,7 @@ export default function HomeWhyMe({ data }: HomeWhyMeProps) {
             >
               {data.items.map((item, i) => (
                 <StaggerItem key={item.num}>
-                  <div className="border-light-grey hover:border-yellow aspect-[312/175] h-full rounded-3xl border bg-white p-8 text-black transition-[transform,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 md:aspect-[312/204] lg:aspect-square">
+                  <div className="border-light-grey hover:border-yellow aspect-[312/175] h-full rounded-3xl border bg-white p-8 text-black transition-[transform,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 md:aspect-[312/204] lg:aspect-square">
                     <NumberTicker
                       value={item.num}
                       delay={0.2 + i * 0.1}
@@ -56,11 +55,9 @@ export default function HomeWhyMe({ data }: HomeWhyMeProps) {
           </div>
 
           <Reveal className="col-span-4 col-start-2 justify-self-center md:col-span-12 md:col-start-2">
-            <Magnetic>
-              <Link href="/contact" className="btn-yellow-fill">
-                {data.ctaLabel}
-              </Link>
-            </Magnetic>
+            <Link href="/contact" className="btn-yellow-fill">
+              {data.ctaLabel}
+            </Link>
           </Reveal>
         </div>
       </div>

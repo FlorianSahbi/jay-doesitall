@@ -37,17 +37,17 @@ export default function ServiceCard({
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-100"
+          className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-70 transition-opacity duration-700 group-hover:opacity-100"
         />
-        <div className="absolute inset-0 flex [transform:translateZ(40px)] flex-col items-center justify-end p-6 pb-10 lg:pb-12">
-          <Heading className="text-title-2 md:text-title-1 mb-4 text-center text-white uppercase transition-transform duration-500 group-hover:-translate-y-1">
+        <div className="absolute inset-0 flex [transform:translateZ(24px)] flex-col items-center justify-end p-6 pb-10 lg:pb-12">
+          <Heading className="text-title-2 md:text-title-1 mb-4 text-center text-white uppercase transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1">
             {title}
           </Heading>
           <span className="btn-yellow-fill gap-2 uppercase">
             {ctaLabel}
             <ArrowRight
               aria-hidden="true"
-              className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+              className="h-4 w-4 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1"
             />
           </span>
         </div>

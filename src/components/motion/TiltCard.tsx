@@ -30,7 +30,7 @@ type TiltCardProps = {
 export default function TiltCard({
   children,
   className = '',
-  max = 6,
+  max = 3,
   spotlight = 'rgba(255, 195, 0, 0.22)',
   radius = 360,
 }: TiltCardProps) {
@@ -40,7 +40,7 @@ export default function TiltCard({
   const py = useMotionValue(0.5)
   const mx = useMotionValue(-1000)
   const my = useMotionValue(-1000)
-  const spring = { stiffness: 220, damping: 22, mass: 0.6 }
+  const spring = { stiffness: 60, damping: 20, mass: 1.2 }
   const rotateX = useSpring(useTransform(py, [0, 1], [max, -max]), spring)
   const rotateY = useSpring(useTransform(px, [0, 1], [-max, max]), spring)
   const glow = useMotionTemplate`radial-gradient(${radius}px circle at ${mx}px ${my}px, ${spotlight}, transparent 70%)`
@@ -76,7 +76,7 @@ export default function TiltCard({
         {children}
         <m.div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover/tilt:opacity-100"
+          className="pointer-events-none absolute inset-0 z-20 rounded-[inherit] opacity-0 transition-opacity duration-700 ease-out group-hover/tilt:opacity-100"
           style={{ background: glow }}
         />
       </m.div>

@@ -6,7 +6,7 @@ import { Link } from '@/i18n/navigation'
 import ServicePlanCard from '@/components/shared/ServicePlanCard'
 import StickyHeroSection from '@/components/shared/StickyHeroSection'
 import JsonLd from '@/components/seo/JsonLd'
-import { Magnetic, Reveal, Stagger, StaggerItem } from '@/components/motion'
+import { Reveal, Stagger, StaggerItem } from '@/components/motion'
 import {
   getGlobalsContent,
   getServiceContent,
@@ -110,11 +110,9 @@ export default async function ServiceSlugPage({ params }: Props) {
         </Stagger>
 
         <Reveal className="mt-10 flex flex-col items-center gap-6 text-center">
-          <Magnetic>
-            <Link href="/contact" className="btn-yellow-fill">
-              {s.ctaLabel || g.ui.bookLabel}
-            </Link>
-          </Magnetic>
+          <Link href="/contact" className="btn-yellow-fill">
+            {s.ctaLabel || g.ui.bookLabel}
+          </Link>
           <Link href="/services" className="link-black text-cta-l">
             {g.ui.backToServices}
           </Link>

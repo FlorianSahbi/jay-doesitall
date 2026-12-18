@@ -76,6 +76,8 @@
     "homeLabel": "Accueil",
     "notFoundTitle": "404",
     "notFoundSubtitle": "Cette page n'existe pas.",
-    "notFoundCta": "Retour à l’accueil"
+    "notFoundCta": "Retour à l’accueil",
+    "previousLabel": "Témoignage précédent",
+    "nextLabel": "Témoignage suivant"
   }
 }

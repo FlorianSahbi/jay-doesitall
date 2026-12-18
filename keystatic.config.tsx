@@ -156,6 +156,8 @@ const globals = (lang: Lang) =>
           notFoundTitle: text('Page 404 : titre'),
           notFoundSubtitle: text('Page 404 : texte'),
           notFoundCta: text('Page 404 : bouton'),
+          previousLabel: text('Bouton « Précédent » (sliders)'),
+          nextLabel: text('Bouton « Suivant » (sliders)'),
         },
         { label: 'Libellés d’interface' },
       ),

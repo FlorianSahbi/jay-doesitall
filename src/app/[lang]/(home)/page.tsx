@@ -7,6 +7,7 @@ import HomeTestimonials from '@/components/home/HomeTestimonials'
 import HomeWhyMe from '@/components/home/HomeWhyMe'
 import JsonLd from '@/components/seo/JsonLd'
 import {
+  getGlobalsContent,
   getHomePageContent,
   getServices,
   toServiceCard,
@@ -34,9 +35,10 @@ export default async function HomePage({ params }: Props) {
   const lang = normalizeLocale((await params).lang)
   setRequestLocale(lang)
 
-  const [d, services] = await Promise.all([
+  const [d, services, g] = await Promise.all([
     getHomePageContent(lang),
     getServices(lang),
+    getGlobalsContent(lang),
   ])
   const cards = services.filter((s) => s.showOnHome).map(toServiceCard)
 
@@ -59,7 +61,11 @@ export default async function HomePage({ params }: Props) {
         videoSources={videoSources(d.hero.backgroundVideo)}
       />
       <HomeServices data={d.services} cards={cards} marquee={d.marquee} />
-      <HomeTestimonials data={d.testimonials} />
+      <HomeTestimonials
+        data={d.testimonials}
+        previousLabel={g.ui.previousLabel}
+        nextLabel={g.ui.nextLabel}
+      />
       <HomeWhyMe data={d.whyMe} />
     </>
   )

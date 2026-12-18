@@ -25,7 +25,7 @@ export default function Footer({
             <Link
               key={item.href}
               href={item.href}
-              className="hover:text-yellow w-max transition-[color,transform] duration-300 hover:translate-x-2"
+              className="hover:text-yellow w-max transition-[color,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:translate-x-1"
             >
               {item.label}
             </Link>

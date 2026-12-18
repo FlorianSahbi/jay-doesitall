@@ -3,7 +3,6 @@ import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
 import StickyHeroSection from '@/components/shared/StickyHeroSection'
 import JsonLd from '@/components/seo/JsonLd'
-import { Magnetic } from '@/components/motion'
 import { getContactPageContent, getGlobalsContent } from '@/content/loader'
 import { normalizeLocale } from '@/i18n/locales'
 import { breadcrumbLd, buildMetadata, ldGraph, webPageLd } from '@/lib/seo'
@@ -74,16 +73,14 @@ export default async function ContactPage({ params }: Props) {
         title={d.title}
         intro={<IntroWithEmail text={d.intro} email={d.email} />}
       >
-        <Magnetic>
-          <a
-            href={d.cta.href}
-            className="btn-yellow-fill"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {d.cta.label}
-          </a>
-        </Magnetic>
+        <a
+          href={d.cta.href}
+          className="btn-yellow-fill"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {d.cta.label}
+        </a>
       </StickyHeroSection>
     </>
   )

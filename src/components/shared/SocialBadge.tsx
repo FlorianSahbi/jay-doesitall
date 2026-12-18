@@ -29,7 +29,7 @@ export default function SocialBadge({
   className = '',
 }: SocialBadgeProps) {
   const base =
-    'inline-flex h-9 w-9 items-center justify-center rounded-[12px] bg-yellow text-black transition-transform duration-300 hover:-translate-y-0.5 hover:rotate-[-6deg] focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow/70'
+    'inline-flex h-9 w-9 items-center justify-center rounded-[12px] bg-yellow text-black transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow/70'
 
   const Icon =
     icon === 'instagram' ? Instagram : icon === 'youtube' ? Youtube : undefined

@@ -6,7 +6,6 @@ import { m, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { Link } from '@/i18n/navigation'
 import type { HomeHeroContent } from '@/content/schemas/home'
 import SplitText from '@/components/motion/SplitText'
-import Magnetic from '@/components/motion/Magnetic'
 import ScrollTextReveal from '@/components/motion/ScrollTextReveal'
 
 type HomeHeroProps = {
@@ -86,11 +85,9 @@ export default function HomeHero({ data, videoSources }: HomeHeroProps) {
               className="animate-intro"
               style={{ ['--d' as string]: '1400ms' }}
             >
-              <Magnetic>
-                <Link href="/contact" className="btn-yellow-fill">
-                  {data.ctaLabel}
-                </Link>
-              </Magnetic>
+              <Link href="/contact" className="btn-yellow-fill">
+                {data.ctaLabel}
+              </Link>
             </div>
           </div>
         </m.div>
