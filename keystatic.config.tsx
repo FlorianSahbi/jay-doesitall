@@ -105,6 +105,7 @@ const globals = (lang: Lang) =>
       ),
       openLabel: text('Bouton « Menu »'),
       closeLabel: text('Bouton « Fermer »'),
+      navLabel: text('Nom du menu (lecteurs d’écran)'),
       followLabel: text('Libellé réseaux (pied de page)'),
       socials: fields.array(
         fields.object({

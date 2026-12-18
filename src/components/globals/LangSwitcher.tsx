@@ -5,6 +5,12 @@ import { useMemo } from 'react'
 import { useLocale } from 'next-intl'
 import { Link, usePathname } from '@/i18n/navigation'
 
+/** Libellé dans la langue cible, comme le veut l'usage pour un sélecteur de langue. */
+const SWITCH_LABEL: Record<string, string> = {
+  fr: 'Version française',
+  en: 'English version',
+}
+
 export default function LangSwitcher({ className }: { className?: string }) {
   const locale = useLocale()
   const otherLocale = useMemo(() => (locale === 'fr' ? 'en' : 'fr'), [locale])
@@ -25,7 +31,9 @@ export default function LangSwitcher({ className }: { className?: string }) {
       href={href}
       locale={otherLocale}
       scroll={false}
-      aria-label={`Switch to ${otherLocale.toUpperCase()}`}
+      aria-label={SWITCH_LABEL[otherLocale]}
+      lang={otherLocale}
+      hrefLang={otherLocale}
       className={finalClassName}
     >
       {otherLocale.toUpperCase()}

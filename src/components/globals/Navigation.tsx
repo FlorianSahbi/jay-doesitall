@@ -13,6 +13,7 @@ type NavigationProps = {
   menu: NavMenuItem[]
   openLabel: string
   closeLabel: string
+  navLabel: string
   brand: string
   hideOnScroll?: boolean
 }
@@ -21,6 +22,7 @@ export default function Navigation({
   menu,
   openLabel,
   closeLabel,
+  navLabel,
   brand,
   hideOnScroll = true,
 }: NavigationProps) {
@@ -75,6 +77,8 @@ export default function Navigation({
           <NavOverlay
             menu={menu}
             closeLabel={closeLabel}
+            openLabel={openLabel}
+            navLabel={navLabel}
             onClose={() => setOpen(false)}
           />
         </OverlayContainer>

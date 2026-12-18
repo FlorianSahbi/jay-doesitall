@@ -19,6 +19,7 @@ export const GlobalsContentSchema = z.object({
   copyright: Text,
   openLabel: Text,
   closeLabel: Text,
+  navLabel: Text.default('Navigation principale'),
   brand: Text,
   identity: z.object({
     fullName: Text,

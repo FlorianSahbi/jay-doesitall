@@ -29,7 +29,7 @@ export default function PlaceCard({
           alt={name}
           fill
           sizes={sizes}
-          className="object-cover grayscale-[35%] transition-[transform,filter] duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:grayscale-0"
+          className="object-cover grayscale-[35%] transition-[scale,filter] duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:grayscale-0"
         />
       </div>
 

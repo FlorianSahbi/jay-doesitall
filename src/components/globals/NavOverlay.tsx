@@ -33,12 +33,16 @@ const itemVariants: Variants = {
 type NavOverlayProps = {
   menu: NavMenuItem[]
   closeLabel: string
+  openLabel: string
+  navLabel: string
   onClose: () => void
 }
 
 export default function NavOverlay({
   menu,
   closeLabel,
+  openLabel,
+  navLabel,
   onClose,
 }: NavOverlayProps) {
   const pathname = usePathname()
@@ -50,7 +54,7 @@ export default function NavOverlay({
     ref,
   )
   const { modalProps } = useModal()
-  const { dialogProps } = useDialog({ 'aria-label': 'Site menu' }, ref)
+  const { dialogProps } = useDialog({ 'aria-label': openLabel }, ref)
 
   return (
     <div
@@ -83,7 +87,7 @@ export default function NavOverlay({
             </button>
           </div>
 
-          <nav aria-label="Navigation principale">
+          <nav aria-label={navLabel}>
             <m.ul
               className="flex flex-col items-center gap-4 md:gap-6"
               initial="hidden"

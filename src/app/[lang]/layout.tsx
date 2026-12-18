@@ -83,6 +83,7 @@ export default async function RootLayout({
                 menu={g.menu}
                 openLabel={g.openLabel}
                 closeLabel={g.closeLabel}
+                navLabel={g.navLabel}
                 brand={g.brand}
                 hideOnScroll={false}
               />
