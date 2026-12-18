@@ -39,17 +39,20 @@ Puis ouvrir http://localhost:3000/keystatic. Les modifications sont écrites dir
 
 En production, `/keystatic` renvoie une 404 tant qu'aucun stockage distant n'est configuré. Deux options.
 
-### Option A : Keystatic Cloud (recommandée pour Jay)
+### Option retenue : Keystatic Cloud
 
-Connexion par e-mail, sans compte GitHub, jusqu'à 3 utilisateurs gratuits.
+Connexion par e-mail, sans compte GitHub. Le contenu reste écrit dans le dépôt, sous forme de commits sur la branche principale ; Vercel redéploie à chaque enregistrement.
 
-1. Créer un projet sur https://keystatic.cloud et le relier au dépôt GitHub.
-2. Dans Vercel, ajouter les variables :
+1. Sur https://keystatic.cloud, créer une équipe puis un projet, et le relier au dépôt `FlorianSahbi/jay-doesitall` (Keystatic installe sa GitHub App sur le dépôt).
+2. Relever l'identifiant du projet, au format `equipe/projet`.
+3. Dans Vercel (Production et Preview), ajouter :
    - `NEXT_PUBLIC_KEYSTATIC_STORAGE=cloud`
-   - `NEXT_PUBLIC_KEYSTATIC_CLOUD_PROJECT=<équipe>/<projet>`
-3. Redéployer, puis inviter Jay depuis Keystatic Cloud.
+   - `NEXT_PUBLIC_KEYSTATIC_CLOUD_PROJECT=equipe/projet`
+4. Redéployer (les variables `NEXT_PUBLIC_` sont lues au build), puis inviter Jay depuis Keystatic Cloud.
 
-### Option B : GitHub
+Tant que l'identifiant n'est pas renseigné, `/keystatic` reste en 404 en production.
+
+### Alternative : GitHub
 
 Chaque éditeur doit avoir un compte GitHub avec accès au dépôt.
 
@@ -90,3 +93,19 @@ ffmpeg -i source.mp4 -an -vf "scale=-2:960,crop=720:960" -c:v libx264 -preset sl
 ## Validation du contenu
 
 Le contenu est vérifié au build par des schémas Zod (`src/content/schemas/`). Un champ obligatoire vide fait échouer le build avec le nom du fichier et du champ en cause, au lieu de publier une page cassée.
+
+## Formulaire de contact
+
+Le formulaire est sur la page contact (`/contact#formulaire`). Tous les boutons de réservation y mènent :
+
+- bouton d'une page prestation : prestation pré-remplie (`?prestation=coaching`) ;
+- bouton « Choisir cette formule » : prestation et formule pré-remplies (`?prestation=coaching&formule=2`, numéro de la formule à partir de 1).
+
+Les textes, les questions et les objectifs proposés se modifient dans l'admin, page Contact, bloc « Formulaire ». Les prestations et formules viennent de la collection.
+
+Envoi des demandes :
+
+- avec `RESEND_API_KEY` : e-mail envoyé à `CONTACT_TO_EMAIL` (par défaut l'e-mail des réglages communs), avec réponse directe à l'internaute. `CONTACT_FROM_EMAIL` doit utiliser un domaine vérifié dans Resend ;
+- sans clé : la messagerie de l'internaute s'ouvre avec la demande déjà rédigée.
+
+Protection anti-robots : champ piège invisible et délai minimal de remplissage.
