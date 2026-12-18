@@ -7,6 +7,7 @@ type Req = {
   plan: string
   goal: string
   firstName: string
+  lastName: string
   email: string
   phone: string
   message: string
@@ -19,7 +20,7 @@ export function summarize(r: Req) {
     [fr ? 'Prestation' : 'Service', r.service],
     [fr ? 'Formule' : 'Plan', r.plan],
     [fr ? 'Objectif' : 'Goal', r.goal],
-    [fr ? 'Prénom' : 'First name', r.firstName],
+    [fr ? 'Nom' : 'Name', `${r.firstName} ${r.lastName}`.trim()],
     ['E-mail', r.email],
     [fr ? 'Téléphone' : 'Phone', r.phone],
   ]
@@ -28,6 +29,6 @@ export function summarize(r: Req) {
   return lines.join('\n')
 }
 
-export function subjectFor(r: Pick<Req, 'firstName' | 'service'>) {
-  return `Demande de contact - ${r.firstName}${r.service ? ` - ${r.service}` : ''}`
+export function subjectFor(r: Pick<Req, 'firstName' | 'lastName' | 'service'>) {
+  return `Demande de contact - ${r.firstName} ${r.lastName}${r.service ? ` - ${r.service}` : ''}`
 }

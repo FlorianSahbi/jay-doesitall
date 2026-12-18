@@ -11,17 +11,12 @@
   "form": {
     "title": "Tell me about your goals",
     "serviceLabel": "Which service are you interested in?",
-    "undecidedLabel": "Not sure yet",
+    "undecidedLabel": "Something else",
     "planLabel": "Which plan?",
     "goalLabel": "Your goal",
-    "goals": [
-      "Get back into sport",
-      "Prepare for a race",
-      "Beat my record",
-      "Get stronger",
-      "Other"
-    ],
+    "goals": [],
     "firstNameLabel": "First name",
+    "lastNameLabel": "Last name",
     "emailLabel": "Email",
     "phoneLabel": "Phone",
     "messageLabel": "A few words about you",
@@ -32,6 +27,7 @@
     "successTitle": "Thanks, it’s sent!",
     "successText": "I’ll get back to you within 48 hours.",
     "errorText": "Sending failed. Please try again or email me directly.",
+    "fallbackTitle": "Almost done!",
     "fallbackText": "Your email app opens with your request already written: just hit send.",
     "privacyText": "Your details are only used to reply to you."
   },

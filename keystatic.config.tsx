@@ -390,10 +390,11 @@ const contact = (lang: Lang) =>
           planLabel: text('Question « formule »'),
           goalLabel: text('Question « objectif »'),
           goals: fields.array(text('Objectif'), {
-            label: 'Objectifs proposés',
+            label: 'Objectifs proposés (laisser vide pour masquer la question)',
             itemLabel: (p) => p.value,
           }),
           firstNameLabel: text('Champ « prénom »'),
+          lastNameLabel: text('Champ « nom »'),
           emailLabel: text('Champ « e-mail »'),
           phoneLabel: text('Champ « téléphone »'),
           messageLabel: text('Champ « message »'),
@@ -404,6 +405,7 @@ const contact = (lang: Lang) =>
           successTitle: text('Confirmation : titre'),
           successText: longText('Confirmation : texte'),
           errorText: longText('Message d’erreur'),
+          fallbackTitle: text('Titre si l’envoi automatique est indisponible'),
           fallbackText: longText(
             'Texte si l’envoi automatique est indisponible',
             'Affiché quand la messagerie de l’internaute s’ouvre à la place.',

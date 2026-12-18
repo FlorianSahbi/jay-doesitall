@@ -8,8 +8,9 @@ export const ContactRequestSchema = z.object({
   plan: z.string().trim().max(200).default(''),
   goal: z.string().trim().max(120).default(''),
   firstName: z.string().trim().min(1).max(80),
+  lastName: z.string().trim().min(1).max(80),
   email: z.email().max(160),
-  phone: z.string().trim().max(40).default(''),
+  phone: z.string().trim().min(6).max(40),
   message: z.string().trim().max(3000).default(''),
   /** Pot de miel : rempli seulement par les robots. */
   website: z.string().max(0).default(''),

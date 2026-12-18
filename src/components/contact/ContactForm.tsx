@@ -126,6 +126,7 @@ function Form({
         : '',
       goal,
       firstName: String(f.get('firstName') ?? ''),
+      lastName: String(f.get('lastName') ?? ''),
       email: String(f.get('email') ?? ''),
       phone: String(f.get('phone') ?? ''),
       message: String(f.get('message') ?? ''),
@@ -162,7 +163,9 @@ function Form({
         <span className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-full bg-black text-white">
           <Check aria-hidden="true" className="h-6 w-6" />
         </span>
-        <p className="text-title-3 mb-3 uppercase">{c.successTitle}</p>
+        <p className="text-title-3 mb-3 uppercase">
+          {status === 'fallback' ? c.fallbackTitle : c.successTitle}
+        </p>
         <p className="text-body-l-reg">
           {status === 'fallback' ? c.fallbackText : c.successText}
         </p>
@@ -265,6 +268,20 @@ function Form({
           />
         </div>
         <div>
+          <label htmlFor={`${id}-lastName`} className="text-caption mb-2 block">
+            {c.lastNameLabel}
+          </label>
+          <input
+            id={`${id}-lastName`}
+            name="lastName"
+            required
+            autoComplete="family-name"
+            maxLength={80}
+            aria-invalid={err('lastName')}
+            className={field}
+          />
+        </div>
+        <div>
           <label htmlFor={`${id}-email`} className="text-caption mb-2 block">
             {c.emailLabel}
           </label>
@@ -279,19 +296,19 @@ function Form({
             className={field}
           />
         </div>
-        <div className="md:col-span-2">
+        <div>
           <label htmlFor={`${id}-phone`} className="text-caption mb-2 block">
-            {c.phoneLabel}{' '}
-            <span className="font-normal normal-case opacity-60">
-              ({c.optionalLabel})
-            </span>
+            {c.phoneLabel}
           </label>
           <input
             id={`${id}-phone`}
             name="phone"
             type="tel"
+            required
+            minLength={6}
             autoComplete="tel"
             maxLength={40}
+            aria-invalid={err('phone')}
             className={field}
           />
         </div>
@@ -358,7 +375,7 @@ function WithParams(props: Props) {
   )
 }
 
-/** Formulaire de contact court : prestation, formule, objectif, coordonnées. */
+/** Formulaire de contact court : prestation, formule, coordonnées (champs du Typeform). */
 export default function ContactForm(props: Props) {
   return (
     <div id="formulaire" className="scroll-mt-28">

@@ -11,17 +11,12 @@
   "form": {
     "title": "Parle-moi de ton projet",
     "serviceLabel": "Quelle prestation t’intéresse ?",
-    "undecidedLabel": "Je ne sais pas encore",
+    "undecidedLabel": "Autre demande",
     "planLabel": "Quelle formule ?",
     "goalLabel": "Ton objectif",
-    "goals": [
-      "Reprendre le sport",
-      "Préparer une course",
-      "Battre mon record",
-      "Me renforcer",
-      "Autre"
-    ],
+    "goals": [],
     "firstNameLabel": "Prénom",
+    "lastNameLabel": "Nom",
     "emailLabel": "E-mail",
     "phoneLabel": "Téléphone",
     "messageLabel": "Un mot sur toi",
@@ -32,6 +27,7 @@
     "successTitle": "Merci, c’est envoyé !",
     "successText": "Je reviens vers toi sous 48 h pour en parler.",
     "errorText": "L’envoi n’a pas abouti. Réessaie ou écris-moi directement par e-mail.",
+    "fallbackTitle": "Presque fini !",
     "fallbackText": "Ta messagerie s’ouvre avec ta demande déjà rédigée : il ne reste qu’à l’envoyer.",
     "privacyText": "Tes informations servent uniquement à te répondre."
   },
