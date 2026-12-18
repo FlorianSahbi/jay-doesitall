@@ -1,9 +1,21 @@
 {
   "menu": [
-    { "label": "ACCUEIL", "href": "/" },
-    { "label": "À PROPOS", "href": "/about" },
-    { "label": "PRESTATIONS", "href": "/services" },
-    { "label": "CONTACT", "href": "/contact" }
+    {
+      "label": "ACCUEIL",
+      "href": "/"
+    },
+    {
+      "label": "À PROPOS",
+      "href": "/about"
+    },
+    {
+      "label": "PRESTATIONS",
+      "href": "/services"
+    },
+    {
+      "label": "CONTACT",
+      "href": "/contact"
+    }
   ],
   "socials": [
     {
@@ -26,5 +38,44 @@
   "closeLabel": "Fermer",
   "brand": "JAY DOESITALL",
   "followLabel": "SUIVEZ-MOI",
-  "copyright": "©Jay Doesitall 2025 – Tous droits réservés"
+  "copyright": "©Jay Doesitall 2025 – Tous droits réservés",
+  "identity": {
+    "fullName": "Jérémie Seck",
+    "jobTitle": "Coach sportif & expert running",
+    "email": "jaydoesitall95@gmail.com",
+    "city": "Paris",
+    "linkedin": "https://www.linkedin.com/in/jeremiseck823807116",
+    "image": "/seed/home/home_hero.jpg"
+  },
+  "keywordLinks": [
+    {
+      "keyword": "Instagram",
+      "href": "https://www.instagram.com/jay_doesitall"
+    },
+    {
+      "keyword": "TikTok",
+      "href": "https://www.tiktok.com/@jayallthewayup"
+    },
+    {
+      "keyword": "YouTube",
+      "href": "https://www.youtube.com/@jay_doesitall"
+    },
+    {
+      "keyword": "On",
+      "href": "https://www.on.com"
+    },
+    {
+      "keyword": "Powerbar",
+      "href": "https://www.powerbar.com"
+    }
+  ],
+  "ui": {
+    "bookLabel": "Réserver un coaching !",
+    "backToServices": "Retour aux prestations",
+    "websiteLabel": "SITE INTERNET",
+    "homeLabel": "Accueil",
+    "notFoundTitle": "404",
+    "notFoundSubtitle": "Cette page n'existe pas.",
+    "notFoundCta": "Retour à l’accueil"
+  }
 }

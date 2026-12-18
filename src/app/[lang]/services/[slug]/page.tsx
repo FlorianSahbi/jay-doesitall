@@ -1,90 +1,124 @@
 // @path: src/app/[lang]/services/[slug]/page.tsx
 import type { Metadata } from 'next'
-import Script from 'next/script'
 import { notFound } from 'next/navigation'
+import { setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
-import {
-  getStaticParamsServices,
-  getPageMeta,
-  getPageJsonLd,
-} from '@/content/loader'
 import ServicePlanCard from '@/components/shared/ServicePlanCard'
 import StickyHeroSection from '@/components/shared/StickyHeroSection'
-import { getServiceContent } from '@/content/mappers/services'
-import { Locale, LOCALES, normalizeLocale } from '@/i18n/locales'
+import JsonLd from '@/components/seo/JsonLd'
+import { Magnetic, Reveal, Stagger, StaggerItem } from '@/components/motion'
+import {
+  getGlobalsContent,
+  getServiceContent,
+  getServicesPageContent,
+  listServiceSlugs,
+} from '@/content/loader'
+import { LOCALES, normalizeLocale } from '@/i18n/locales'
+import {
+  breadcrumbLd,
+  buildMetadata,
+  ldGraph,
+  serviceId,
+  serviceLd,
+  webPageLd,
+} from '@/lib/seo'
+
+type Props = { params: Promise<{ lang: string; slug: string }> }
+
+export const dynamicParams = false
 
 export async function generateStaticParams() {
-  const slugs = await getStaticParamsServices()
-  return LOCALES.flatMap((lang: Locale) =>
-    slugs.map(({ slug }) => ({ lang, slug })),
-  )
+  const slugs = await listServiceSlugs()
+  return LOCALES.flatMap((lang) => slugs.map((slug) => ({ lang, slug })))
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ lang: string; slug: string }>
-}): Promise<Metadata> {
-  const { lang: rawLang, slug } = await params
-  const lang = normalizeLocale(rawLang)
-  return await getPageMeta(slug, lang)
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lang: raw, slug } = await params
+  const lang = normalizeLocale(raw)
+  const s = await getServiceContent(slug, lang)
+  if (!s) return {}
+  return buildMetadata({
+    locale: lang,
+    path: `/services/${slug}`,
+    seo: s.seo,
+    fallbackTitle: s.title,
+    fallbackDescription: s.description,
+    image: s.hero.cover.desktop,
+  })
 }
 
-export default async function ServiceSlugPage({
-  params,
-}: {
-  params: Promise<{ lang: string; slug: string }>
-}) {
-  const { lang: rawLang, slug } = await params
-  const lang = normalizeLocale(rawLang)
+export default async function ServiceSlugPage({ params }: Props) {
+  const { lang: raw, slug } = await params
+  const lang = normalizeLocale(raw)
+  setRequestLocale(lang)
 
-  const service = await getServiceContent(slug, lang)
-  if (!service) return notFound()
-
-  const jsonLd = await getPageJsonLd(slug, lang)
+  const [s, g, index] = await Promise.all([
+    getServiceContent(slug, lang),
+    getGlobalsContent(lang),
+    getServicesPageContent(lang),
+  ])
+  if (!s) notFound()
+  const path = `/services/${slug}`
+  const cols =
+    s.plans.length >= 3
+      ? 'lg:grid-cols-3'
+      : s.plans.length === 2
+        ? 'md:grid-cols-2'
+        : ''
 
   return (
     <>
-      {jsonLd?.length > 0 && (
-        <Script
-          id={`jsonld-service-${slug}`}
-          type="application/ld+json"
-          strategy="beforeInteractive"
-        >
-          {JSON.stringify(jsonLd)}
-        </Script>
-      )}
+      <JsonLd
+        data={ldGraph(
+          webPageLd({
+            locale: lang,
+            path,
+            name: s.seo.title || s.title,
+            description: s.seo.description || s.description,
+            image: s.hero.cover.desktop,
+            mainEntityId: serviceId(slug),
+          }),
+          serviceLd(s, lang),
+          breadcrumbLd(lang, path, [
+            { name: g.ui.homeLabel, path: '' },
+            { name: index.kicker, path: '/services' },
+            { name: s.title, path },
+          ]),
+        )}
+      />
 
       <StickyHeroSection
-        coverDesktop={service.hero.cover.desktop}
-        coverMobile={service.hero.cover.mobile}
-        alt={service.title}
-        overlay={false}
-        kicker={service.kicker}
-        title={service.title.toUpperCase()}
-        intro={service.description}
+        coverDesktop={s.hero.cover.desktop}
+        coverMobile={s.hero.cover.mobile}
+        alt={s.title}
+        kicker={s.kicker}
+        title={s.title.toUpperCase()}
+        intro={<p>{s.description}</p>}
       >
-        <div className="grid grid-cols-1 gap-4 gap-y-6 lg:grid-cols-3 lg:gap-8">
-          {service.plans.map((p) => (
-            <ServicePlanCard
-              key={p.title}
-              title={p.title}
-              price={p.price}
-              features={p.features}
-              type={p.type}
-            />
+        <Stagger className={`grid grid-cols-1 gap-4 gap-y-6 lg:gap-8 ${cols}`}>
+          {s.plans.map((p) => (
+            <StaggerItem key={p.title}>
+              <ServicePlanCard
+                title={p.title}
+                price={p.price}
+                features={p.features}
+                type={p.type}
+                highlighted={p.highlighted}
+              />
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
 
-        <div className="mt-10 flex flex-col items-center gap-6 text-center">
-          <Link href="/contact" className="btn-yellow-fill">
-            {lang === 'fr' ? 'Réserver un coaching !' : 'Book coaching!'}
-          </Link>
-
+        <Reveal className="mt-10 flex flex-col items-center gap-6 text-center">
+          <Magnetic>
+            <Link href="/contact" className="btn-yellow-fill">
+              {s.ctaLabel || g.ui.bookLabel}
+            </Link>
+          </Magnetic>
           <Link href="/services" className="link-black text-cta-l">
-            {lang === 'fr' ? 'Retour aux prestations' : 'Back to services'}
+            {g.ui.backToServices}
           </Link>
-        </div>
+        </Reveal>
       </StickyHeroSection>
     </>
   )

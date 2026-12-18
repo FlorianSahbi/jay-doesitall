@@ -1,31 +1,47 @@
 // @path: src/content/schemas/globals.ts
-
 import { z } from 'zod'
+import { Text } from './common'
 
 export const SocialIconSchema = z.enum(['instagram', 'youtube', 'tiktok'])
 
-export const NavMenuItemSchema = z.object({
-  href: z.string().min(1),
-  label: z.string().min(1),
-})
+export const NavMenuItemSchema = z.object({ href: Text, label: Text })
 
 export const SocialLinkSchema = z.object({
-  href: z.string().min(1),
-  label: z.string().min(1),
+  href: Text,
+  label: Text,
   icon: SocialIconSchema,
 })
 
 export const GlobalsContentSchema = z.object({
   menu: z.array(NavMenuItemSchema).min(1),
   socials: z.array(SocialLinkSchema).min(1),
-  followLabel: z.string().min(1),
-  copyright: z.string().min(1),
-  openLabel: z.string().min(1),
-  closeLabel: z.string().min(1),
-  brand: z.string().min(1),
+  followLabel: Text,
+  copyright: Text,
+  openLabel: Text,
+  closeLabel: Text,
+  brand: Text,
+  identity: z.object({
+    fullName: Text,
+    jobTitle: Text,
+    email: z.string().default(''),
+    city: z.string().default(''),
+    linkedin: z.string().default(''),
+    image: z.string().default(''),
+  }),
+  keywordLinks: z.array(z.object({ keyword: Text, href: Text })).default([]),
+  ui: z.object({
+    bookLabel: Text,
+    backToServices: Text,
+    websiteLabel: Text,
+    homeLabel: Text,
+    notFoundTitle: Text,
+    notFoundSubtitle: Text,
+    notFoundCta: Text,
+  }),
 })
 
 export type GlobalsContent = z.infer<typeof GlobalsContentSchema>
 export type NavMenuItem = z.infer<typeof NavMenuItemSchema>
 export type SocialLink = z.infer<typeof SocialLinkSchema>
 export type SocialIcon = z.infer<typeof SocialIconSchema>
+export type KeywordLink = GlobalsContent['keywordLinks'][number]

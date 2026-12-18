@@ -1,8 +1,7 @@
 // @path: src/components/shared/StickyHeroSection.tsx
-'use client'
-
-import Image from 'next/image'
 import type { ReactNode } from 'react'
+import CoverImage from './CoverImage'
+import SplitText from '@/components/motion/SplitText'
 
 type StickyHeroSectionProps = {
   coverDesktop: string
@@ -11,11 +10,16 @@ type StickyHeroSectionProps = {
   topOverlapClass?: string
   kicker: string
   title: string
-  intro: string
+  intro: ReactNode
   children?: ReactNode
   overlay?: boolean
 }
 
+/**
+ * Visuel collé en haut de l'écran, recouvert au scroll par une carte blanche.
+ * Arrivée : dézoom du visuel, la carte monte (sans fondu, pour rester visible dès le premier rendu)
+ * et le titre se révèle lettre par lettre.
+ */
 export default function StickyHeroSection({
   coverDesktop,
   coverMobile,
@@ -29,28 +33,14 @@ export default function StickyHeroSection({
 }: StickyHeroSectionProps) {
   return (
     <section className="lg:grid-layout col-span-full">
-      <div className="sticky top-0 h-screen lg:col-span-full">
-        <div className="relative h-full">
-          {/* Mobile */}
-          <Image
-            src={coverMobile}
+      <div className="sticky top-0 h-screen overflow-hidden lg:col-span-full">
+        <div className="animate-ken-burns relative h-full">
+          <CoverImage
+            desktop={coverDesktop}
+            mobile={coverMobile}
             alt={alt}
-            fill
             priority
-            sizes="100vw"
-            className="block object-cover md:hidden"
           />
-
-          {/* Desktop */}
-          <Image
-            src={coverDesktop}
-            alt={alt}
-            fill
-            priority
-            sizes="100vw"
-            className="hidden object-cover md:block"
-          />
-
           {overlay && <div className="absolute inset-0 bg-black/40" />}
         </div>
       </div>
@@ -58,15 +48,19 @@ export default function StickyHeroSection({
       <div
         className={`relative z-10 lg:col-span-10 lg:col-start-5 ${topOverlapClass}`}
       >
-        <div className="md:pt-px-16 rounded-t-2xl bg-white px-8 pt-8 pb-16 text-black md:px-16 md:pt-16 md:pb-20 lg:px-20">
-          <div>
-            <p className="text-caption text-yellow mb-2">{kicker}</p>
-            <h1 className="text-title-1 lg:text-display-s mb-8">{title}</h1>
-            <p
-              className="text-body-l-reg mb-6"
-              dangerouslySetInnerHTML={{ __html: intro }}
-            />
-          </div>
+        <div
+          className="animate-rise rounded-t-2xl bg-white px-8 pt-8 pb-16 text-black md:px-16 md:pt-16 md:pb-20 lg:px-20"
+          style={{ ['--d' as string]: '150ms' }}
+        >
+          <p className="text-caption text-yellow mb-2">{kicker}</p>
+          <SplitText
+            as="h1"
+            text={title}
+            className="text-title-1 lg:text-display-s mb-8 block"
+            delay={450}
+            step={18}
+          />
+          <div className="text-body-l-reg mb-6">{intro}</div>
           {children}
         </div>
       </div>

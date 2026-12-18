@@ -28,7 +28,7 @@ export default function NavHeader({
         scrolled ? 'bg-white shadow-sm' : 'bg-transparent',
       ].join(' ')}
     >
-      <div className="grid-layout grid items-center py-6 transition-colors duration-300">
+      <div className="grid-layout animate-header-in grid items-center py-6 transition-colors duration-300">
         <div className="col-span-4 col-start-2 flex items-center justify-between md:col-span-12 md:col-start-2">
           <Link
             href="/"

@@ -2,71 +2,120 @@
 'use client'
 
 import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
-import Image from 'next/image'
-import type { HomeHeroContent } from '@/content/types/home'
-import Link from 'next/link'
+import { m, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { Link } from '@/i18n/navigation'
+import type { HomeHeroContent } from '@/content/schemas/home'
+import SplitText from '@/components/motion/SplitText'
+import Magnetic from '@/components/motion/Magnetic'
+import ScrollTextReveal from '@/components/motion/ScrollTextReveal'
 
 type HomeHeroProps = {
   data: HomeHeroContent
+  videoSources: { src: string; type: string; media?: string }[]
 }
 
-export default function HomeHero({ data }: HomeHeroProps) {
-  const ref = useRef<HTMLDivElement | null>(null)
+/**
+ * Arrivée : la vidéo s'ouvre depuis une carte arrondie jusqu'au plein écran,
+ * le titre se révèle lettre par lettre, puis sous-titre et bouton.
+ * Scroll : la vidéo zoome et descend (parallax), le titre s'efface en montant,
+ * la carte « À propos » remonte par-dessus et son texte s'éclaire mot à mot.
+ */
+export default function HomeHero({ data, videoSources }: HomeHeroProps) {
+  const ref = useRef<HTMLElement | null>(null)
+  const reduce = useReducedMotion()
 
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start start', 'end start'],
   })
-
+  const videoScale = useTransform(scrollYProgress, [0, 0.6], [1, 1.15])
+  const videoY = useTransform(scrollYProgress, [0, 0.6], ['0%', '18%'])
+  const titleY = useTransform(scrollYProgress, [0, 0.4], ['0%', '-40%'])
+  const titleOpacity = useTransform(scrollYProgress, [0, 0.3], [1, 0])
   const cardY = useTransform(
     scrollYProgress,
     [0, 0.25, 0.35, 1],
     ['140px', '0px', '-6px', '-8px'],
-    { clamp: true },
   )
 
   return (
     <section ref={ref} className="grid-layout col-span-full bg-black">
-      <div className="grid-layout relative col-span-full h-screen">
-        <video
-          width="1440"
-          height="900"
-          controls={false}
-          preload="auto"
-          className="absolute h-full w-full object-cover"
-          autoPlay
-          muted
-          playsInline
-          loop
-        >
-          <source src={data.backgroundVideo} type="video/mp4" />
-        </video>
+      <div className="grid-layout relative col-span-full h-screen overflow-hidden">
+        <div className="animate-clip-open absolute inset-0">
+          <m.div
+            className="absolute inset-0"
+            style={reduce ? undefined : { scale: videoScale, y: videoY }}
+          >
+            <video
+              className="absolute h-full w-full object-cover"
+              poster={data.backgroundImage}
+              preload="metadata"
+              autoPlay
+              muted
+              playsInline
+              loop
+              aria-hidden="true"
+            >
+              {videoSources.map((v) => (
+                <source key={v.src} src={v.src} type={v.type} media={v.media} />
+              ))}
+            </video>
+            <div className="absolute inset-0 bg-black/25" />
+          </m.div>
+        </div>
 
-        <div className="relative z-10 col-span-4 col-start-2 flex h-full items-center justify-center text-center text-white md:col-span-12 md:col-start-2 lg:col-span-12 lg:col-start-2">
+        <m.div
+          style={reduce ? undefined : { y: titleY, opacity: titleOpacity }}
+          className="relative z-10 col-span-4 col-start-2 flex h-full items-center justify-center text-center text-white md:col-span-12 md:col-start-2"
+        >
           <div>
-            <h1 className="text-display-xl md:text-home-hero-md lg:text-home-hero-lg">
-              {data.title}
-            </h1>
-            <p className="text-title-4 md:text-title-2 mb-6">{data.subtitle}</p>
-            <Link href="/contact" className="btn-yellow-fill">
-              {data.ctaLabel}
-            </Link>
+            <SplitText
+              as="h1"
+              text={data.title}
+              className="text-display-xl md:text-home-hero-md lg:text-home-hero-lg block"
+              delay={700}
+              step={45}
+            />
+            <p
+              className="text-title-4 md:text-title-2 animate-intro mb-6"
+              style={{ ['--d' as string]: '1250ms' }}
+            >
+              {data.subtitle}
+            </p>
+            <div
+              className="animate-intro"
+              style={{ ['--d' as string]: '1400ms' }}
+            >
+              <Magnetic>
+                <Link href="/contact" className="btn-yellow-fill">
+                  {data.ctaLabel}
+                </Link>
+              </Magnetic>
+            </div>
           </div>
+        </m.div>
+
+        <div
+          aria-hidden="true"
+          className="animate-intro absolute bottom-24 left-1/2 z-10 h-12 w-px -translate-x-1/2 overflow-hidden bg-white/25 md:bottom-28"
+          style={{ ['--d' as string]: '1800ms' }}
+        >
+          <span className="animate-scroll-hint bg-yellow block h-full w-full" />
         </div>
       </div>
 
-      <motion.div
+      <m.div
         style={{ y: cardY }}
-        className="grid-layout col-span-full -mt-14 rounded-t-4xl bg-white pt-10 pb-20 will-change-transform md:col-span-12 md:col-start-2 md:rounded-4xl md:py-12 lg:col-span-12 lg:col-start-2 lg:py-20"
+        className="grid-layout relative z-10 col-span-full -mt-14 rounded-t-4xl bg-white pt-10 pb-20 will-change-transform md:col-span-12 md:col-start-2 md:rounded-4xl md:py-12 lg:py-20"
       >
         <p className="text-caption text-yellow col-span-4 col-start-2 mb-2">
           {data.about.kicker}
         </p>
 
-        <p className="text-heading-s md:text-heading-m lg:text-heading-l col-span-4 col-start-2 mb-6 md:col-span-12 md:col-start-2 lg:mb-10">
-          {data.about.text}
-        </p>
+        <ScrollTextReveal
+          text={data.about.text}
+          className="text-heading-s md:text-heading-m lg:text-heading-l col-span-4 col-start-2 mb-6 md:col-span-12 md:col-start-2 lg:mb-10"
+        />
 
         <Link
           href="/about"
@@ -74,7 +123,7 @@ export default function HomeHero({ data }: HomeHeroProps) {
         >
           {data.about.ctaLabel}
         </Link>
-      </motion.div>
+      </m.div>
     </section>
   )
 }

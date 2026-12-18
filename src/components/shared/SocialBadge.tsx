@@ -1,10 +1,8 @@
 // @path: src/components/shared/SocialBadge.tsx
 
-'use client'
-
 import { Instagram, Youtube } from 'lucide-react'
 import type { SVGProps } from 'react'
-import type { SocialIcon } from '@/content/types/globals'
+import type { SocialIcon } from '@/content/schemas/globals'
 
 function TikTokIcon(props: SVGProps<SVGSVGElement>) {
   return (
@@ -31,7 +29,7 @@ export default function SocialBadge({
   className = '',
 }: SocialBadgeProps) {
   const base =
-    'inline-flex h-9 w-9 items-center justify-center rounded-[12px] bg-yellow text-black hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow/70'
+    'inline-flex h-9 w-9 items-center justify-center rounded-[12px] bg-yellow text-black transition-transform duration-300 hover:-translate-y-0.5 hover:rotate-[-6deg] focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow/70'
 
   const Icon =
     icon === 'instagram' ? Instagram : icon === 'youtube' ? Youtube : undefined

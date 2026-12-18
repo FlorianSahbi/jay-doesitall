@@ -10,9 +10,9 @@ import {
   useOverlay,
   usePreventScroll,
 } from 'react-aria'
-import { motion, type Variants } from 'framer-motion'
+import { m, type Variants } from 'framer-motion'
 import { useRef } from 'react'
-import type { NavMenuItem } from '@/content/types/globals'
+import type { NavMenuItem } from '@/content/schemas/globals'
 
 const backdropVariants: Variants = {
   hidden: { opacity: 0 },
@@ -63,7 +63,7 @@ export default function NavOverlay({
       ref={ref}
       className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden"
     >
-      <motion.div
+      <m.div
         initial="hidden"
         animate="visible"
         variants={backdropVariants}
@@ -84,7 +84,7 @@ export default function NavOverlay({
           </div>
 
           <nav aria-label="Navigation principale">
-            <motion.ul
+            <m.ul
               className="flex flex-col items-center gap-4 md:gap-6"
               initial="hidden"
               animate="visible"
@@ -93,7 +93,7 @@ export default function NavOverlay({
               {menu.map((l) => {
                 const active = pathname === l.href
                 return (
-                  <motion.li key={l.href} variants={itemVariants}>
+                  <m.li key={l.href} variants={itemVariants}>
                     <Link
                       href={l.href}
                       className={[
@@ -107,10 +107,10 @@ export default function NavOverlay({
                     >
                       {l.label}
                     </Link>
-                  </motion.li>
+                  </m.li>
                 )
               })}
-            </motion.ul>
+            </m.ul>
           </nav>
         </div>
       </FocusScope>

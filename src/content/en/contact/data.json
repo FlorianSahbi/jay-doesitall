@@ -1,15 +1,20 @@
 {
   "hero": {
     "cover": {
-      "desktop": "/seed/contact/contact_hero.png",
-      "mobile": "/seed/contact/contact_hero_mobile.png"
+      "desktop": "/seed/contact/contact_hero.jpg",
+      "mobile": "/seed/contact/contact_hero_mobile.jpg"
     }
   },
   "kicker": "CONTACT",
   "title": "GOT A SPECIFIC REQUEST?",
-  "intro": "Contact me directly at <a href=\"mailto:jaydoesitall95@gmail.com\">jaydoesitall95@gmail.com</a> or fill out the form below.",
+  "intro": "Contact me directly at {email} or fill out the form below.",
   "cta": {
     "label": "FILL OUT THE FORM",
     "href": "https://form.typeform.com/to/HxbP3pwi"
+  },
+  "email": "jaydoesitall95@gmail.com",
+  "seo": {
+    "title": "Contact - Jay Doesitall",
+    "description": "Got a specific request? Reach out via the form or social networks."
   }
 }

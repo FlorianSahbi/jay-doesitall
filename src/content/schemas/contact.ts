@@ -1,18 +1,16 @@
 // @path: src/content/schemas/contact.ts
 import { z } from 'zod'
-import { ServicesIndexHeroSchema } from '@/content/schemas/services' // on réutilise le même type de hero
-
-export const ContactCtaSchema = z.object({
-  label: z.string().min(1),
-  href: z.string().min(1),
-})
+import { HeroCoverSchema, SeoSchema, Text } from './common'
 
 export const ContactPageContentSchema = z.object({
-  hero: ServicesIndexHeroSchema,
-  kicker: z.string().min(1),
-  title: z.string().min(1),
-  intro: z.string().min(1),
-  cta: ContactCtaSchema,
+  hero: z.object({ cover: HeroCoverSchema, alt: z.string().optional() }),
+  kicker: Text,
+  title: Text,
+  /** `{email}` est remplacé par un lien mailto vers `email`. */
+  intro: Text,
+  email: z.string().default(''),
+  cta: z.object({ label: Text, href: Text }),
+  seo: SeoSchema,
 })
 
 export type ContactPageContent = z.infer<typeof ContactPageContentSchema>

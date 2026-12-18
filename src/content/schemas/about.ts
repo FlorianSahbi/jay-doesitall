@@ -1,66 +1,59 @@
 // @path: src/content/schemas/about.ts
 import { z } from 'zod'
-
-const ImageSrc = z.string().min(1)
-
-export const AboutHeroSchema = z.object({
-  cover: ImageSrc,
-  coverMobile: ImageSrc,
-  kicker: z.string().min(1),
-  title: z.string().min(1),
-  paragraphs: z.array(z.string().min(1)).min(1),
-  credo: z.object({
-    kicker: z.string().min(1),
-    title: z.string().min(1),
-    text: z.string().min(1),
-  }),
-  overlap: z.union([z.string().min(1), z.number()]),
-})
-
-export const AboutReasonsSchema = z.object({
-  title: z.string().min(1),
-  items: z.array(z.string().min(1)).min(1),
-  gallery: z.array(z.object({ src: ImageSrc, alt: z.string().min(1) })).min(1),
-  ctaLabel: z.string().min(1),
-})
-
-export const AboutLocationSectionSchema = z.object({
-  title: z.string().min(1),
-  subtitle: z.object({
-    text: z.string().min(1),
-    href: z.string().min(1),
-  }),
-})
+import { ImageSrc, SeoSchema, Text } from './common'
 
 export const AboutPlaceSchema = z.object({
-  name: z.string().min(1),
+  name: Text,
   src: ImageSrc,
-  sections: z.array(AboutLocationSectionSchema).min(1),
-  siteUrl: z.string().min(1),
-})
-
-export const AboutLocationsSchema = z.object({
-  wrapperTitle: z.string().min(1),
-  places: z.array(AboutPlaceSchema).min(1),
+  sections: z
+    .array(
+      z.object({
+        title: Text,
+        subtitle: z.object({ text: Text, href: z.string().default('') }),
+      }),
+    )
+    .min(1),
+  siteUrl: z.string().default(''),
 })
 
 export const AboutPartnerItemSchema = z.object({
   imgSrc: ImageSrc,
-  alt: z.string().min(1),
-  description: z.string().min(1),
-})
-
-export const AboutPartnersSchema = z.object({
-  title: z.string().min(1),
-  intro: z.string().min(1),
-  items: z.array(AboutPartnerItemSchema).min(1),
+  alt: Text,
+  description: Text,
 })
 
 export const AboutPageContentSchema = z.object({
-  hero: AboutHeroSchema,
-  reasons: AboutReasonsSchema,
-  locations: AboutLocationsSchema,
-  partners: AboutPartnersSchema,
+  hero: z.object({
+    cover: ImageSrc,
+    coverMobile: ImageSrc,
+    kicker: Text,
+    title: Text,
+    paragraphs: z.array(Text).min(1),
+    credo: z.object({ kicker: Text, title: Text, text: Text }),
+    overlap: z.union([Text, z.number()]).default('12vh'),
+  }),
+  reasons: z.object({
+    title: Text,
+    items: z.array(Text).min(1),
+    gallery: z.array(z.object({ src: ImageSrc, alt: Text })).min(1),
+    ctaLabel: Text,
+  }),
+  locations: z.object({
+    wrapperTitle: Text,
+    places: z.array(AboutPlaceSchema).min(1),
+  }),
+  partners: z.object({
+    title: Text,
+    intro: Text,
+    items: z.array(AboutPartnerItemSchema).min(1),
+  }),
+  seo: SeoSchema,
 })
 
 export type AboutPageContent = z.infer<typeof AboutPageContentSchema>
+export type AboutHeroContent = AboutPageContent['hero']
+export type AboutReasonsContent = AboutPageContent['reasons']
+export type AboutLocationsContent = AboutPageContent['locations']
+export type AboutPartnersContent = AboutPageContent['partners']
+export type AboutPlace = z.infer<typeof AboutPlaceSchema>
+export type AboutPartnerItem = z.infer<typeof AboutPartnerItemSchema>

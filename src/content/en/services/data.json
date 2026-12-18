@@ -1,25 +1,15 @@
 {
   "hero": {
     "cover": {
-      "desktop": "/seed/services/services_hero.png",
-      "mobile": "/seed/services/services_hero_mobile.png"
+      "desktop": "/seed/services/services_hero.jpg",
+      "mobile": "/seed/services/services_hero_mobile.jpg"
     }
   },
   "kicker": "SERVICES",
   "title": "PROGRAMS TAILORED TO YOU",
   "intro": "My programs are fully personalized, focused on sustainable progress, injury prevention and improving overall fitness.",
-  "cards": [
-    {
-      "href": "/services/coaching",
-      "title": "PERSONALIZED COACHING",
-      "ctaLabel": "View program",
-      "cover": "/seed/home_coaching.png"
-    },
-    {
-      "href": "/services/running",
-      "title": "RUNNING PROGRAMS",
-      "ctaLabel": "View program",
-      "cover": "/seed/home_running.png"
-    }
-  ]
+  "seo": {
+    "title": "Services - Coaching & Running Programs",
+    "description": "Explore tailored coaching and 3-month running plans. Progress with structure, injury prevention and clear goals."
+  }
 }

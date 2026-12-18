@@ -2,7 +2,7 @@
 
 import { Link } from '@/i18n/navigation'
 import SocialBadge from '@/components/shared/SocialBadge'
-import type { NavMenuItem, SocialLink } from '@/content/types/globals'
+import type { NavMenuItem, SocialLink } from '@/content/schemas/globals'
 
 type FooterProps = {
   menu: NavMenuItem[]
@@ -22,7 +22,11 @@ export default function Footer({
       <div className="col-span-4 col-start-2 md:col-span-12 md:col-start-2 lg:mb-16 lg:flex lg:items-end lg:justify-between">
         <nav className="text-title-3 lg:text-title-2 mt-16 flex flex-col gap-6 text-white uppercase md:gap-4">
           {menu.map((item) => (
-            <Link key={item.href} href={item.href}>
+            <Link
+              key={item.href}
+              href={item.href}
+              className="hover:text-yellow w-max transition-[color,transform] duration-300 hover:translate-x-2"
+            >
               {item.label}
             </Link>
           ))}

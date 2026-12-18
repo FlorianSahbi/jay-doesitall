@@ -1,25 +1,15 @@
 {
   "hero": {
     "cover": {
-      "desktop": "/seed/services/services_hero.png",
-      "mobile": "/seed/services/services_hero_mobile.png"
+      "desktop": "/seed/services/services_hero.jpg",
+      "mobile": "/seed/services/services_hero_mobile.jpg"
     }
   },
   "kicker": "PRESTATIONS",
   "title": "DES PROGRAMMES ADAPTÉS À VOUS",
   "intro": "Mes programmes sont entièrement personnalisés, axés sur la progression durable, la prévention des blessures et l’amélioration globale de la condition physique.",
-  "cards": [
-    {
-      "href": "/services/coaching",
-      "title": "COACHING PERSONNALISÉS",
-      "ctaLabel": "Voir le programme",
-      "cover": "/seed/services/services_coaching_card.png"
-    },
-    {
-      "href": "/services/running",
-      "title": "PROGRAMMES RUNNING",
-      "ctaLabel": "Voir le programme",
-      "cover": "/seed/services/services_running_card.png"
-    }
-  ]
+  "seo": {
+    "title": "Prestations - Coaching & Plans Running",
+    "description": "Découvre mes prestations : coaching personnalisé et plans de course 3 mois. Structure, prévention des blessures, objectifs clairs."
+  }
 }

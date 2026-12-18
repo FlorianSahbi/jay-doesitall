@@ -1,72 +1,42 @@
 // @path: src/components/home/HomeTestimonials.tsx
-'use client'
+import Marquee from '@/components/motion/Marquee'
+import { Reveal } from '@/components/motion'
+import type { HomeTestimonialsContent } from '@/content/schemas/home'
 
-import { Swiper, SwiperSlide } from 'swiper/react'
-import { Pagination } from 'swiper/modules'
-import 'swiper/css'
-import 'swiper/css/pagination'
-import type { HomeTestimonialsContent } from '@/content/types/home'
-import type React from 'react'
+type HomeTestimonialsProps = { data: HomeTestimonialsContent }
 
-type HomeTestimonialsProps = {
-  data: HomeTestimonialsContent
+function TestimonialCard({ text, author }: { text: string; author: string }) {
+  return (
+    <figure className="flex w-[280px] flex-none flex-col justify-between rounded-3xl bg-white p-6 text-black transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:rotate-[-1deg] md:w-[340px] xl:w-[400px]">
+      <blockquote className="text-body-s-reg mb-6 text-center">
+        {text}
+      </blockquote>
+      <figcaption className="text-caption text-center">{author}</figcaption>
+    </figure>
+  )
 }
 
+/** Témoignages en défilement infini, en pause au survol (CSS uniquement, sans Swiper). */
 export default function HomeTestimonials({ data }: HomeTestimonialsProps) {
+  const items = data.items
   return (
-    <section className="grid-layout col-span-full bg-white lg:py-20">
+    <section className="grid-layout col-span-full overflow-hidden bg-white lg:py-20">
       <div className="bg-yellow col-span-full py-10 md:py-20 lg:col-span-12 lg:col-start-2 lg:rounded-2xl">
-        <h2 className="text-title-2 md:text-title-1 lg:text-display-s text-center">
-          {data.title}
-        </h2>
+        <Reveal>
+          <h2 className="text-title-2 md:text-title-1 lg:text-display-s mb-8 text-center md:mb-12">
+            {data.title}
+          </h2>
+        </Reveal>
 
-        <Swiper
-          modules={[Pagination]}
-          pagination={{ clickable: true, el: '.testimonials-pagination' }}
-          className="my-8 [--slide-w:280px] md:[--slide-w:340px] xl:[--slide-w:400px]"
-          slidesPerView="auto"
-          spaceBetween={16}
-          slidesOffsetBefore={24}
-          slidesOffsetAfter={24}
-          watchOverflow
-          centerInsufficientSlides
-          breakpoints={{
-            768: {
-              spaceBetween: 16,
-              slidesOffsetBefore: 64,
-              slidesOffsetAfter: 64,
-            },
-            1440: {
-              spaceBetween: 32,
-              slidesOffsetBefore: 80,
-              slidesOffsetAfter: 80,
-            },
-          }}
+        <Marquee
+          duration={Math.max(30, items.length * 9)}
+          gap="1rem"
+          className="py-2"
         >
-          {data.items.map((item, i) => (
-            <SwiperSlide key={i} className="!w-auto">
-              <div className="aspect-[327/209] w-[var(--slide-w)] max-w-[85vw] flex-none rounded-3xl bg-white p-6 text-black md:aspect-[367/209]">
-                <p className="text-body-s-reg mb-6 text-center">{item.text}</p>
-                <p className="text-caption text-center">{item.author}</p>
-              </div>
-            </SwiperSlide>
+          {items.map((t, i) => (
+            <TestimonialCard key={i} text={t.text} author={t.author} />
           ))}
-        </Swiper>
-
-        <div
-          className="testimonials-pagination flex justify-center gap-2"
-          style={
-            {
-              '--swiper-pagination-bullet-size': '8px',
-              '--swiper-pagination-color': 'var(--color-black)',
-              '--swiper-pagination-bullet-inactive-color': 'var(--color-black)',
-              '--swiper-pagination-bullet-inactive-opacity': '0.2',
-              position: 'static',
-              display: 'flex',
-              justifyContent: 'center',
-            } as React.CSSProperties
-          }
-        />
+        </Marquee>
       </div>
     </section>
   )

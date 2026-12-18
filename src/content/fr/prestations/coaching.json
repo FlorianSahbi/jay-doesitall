@@ -1,0 +1,70 @@
+{
+  "title": "Coaching personnalisés",
+  "order": 1,
+  "showOnHome": true,
+  "kicker": "Prestations",
+  "description": "Un accompagnement sur-mesure adapté à tes objectifs.",
+  "card": {
+    "title": "COACHING PERSONNALISÉS",
+    "cover": "/seed/prestations/fr/coaching/card/cover.jpg",
+    "ctaLabel": "Voir le programme"
+  },
+  "hero": {
+    "cover": {
+      "desktop": "/seed/prestations/fr/coaching/hero/cover/desktop.jpg",
+      "mobile": "/seed/prestations/fr/coaching/hero/cover/mobile.jpg"
+    }
+  },
+  "plans": [
+    {
+      "type": "Coaching",
+      "title": "Suivi run distanciel personnalisé",
+      "features": [
+        "1 appel visio mensuel",
+        "Hotline WhatsApp 24/7",
+        "Programme de running mensuel adapté à tes objectifs",
+        "Suivi hebdomadaire des progressions",
+        "Réadaptation du plan selon ton évolution et ton planning"
+      ],
+      "price": "110€/mois",
+      "priceAmount": 110,
+      "priceUnit": "month",
+      "highlighted": false
+    },
+    {
+      "type": "Coaching",
+      "title": "Suivi Hybrid distanciel personnalisé",
+      "features": [
+        "1 appel visio mensuel",
+        "Hotline WhatsApp 24/7",
+        "Programme de running mensuel + 2 à 3 séances de renforcement musculaire adaptées à tes objectifs",
+        "Suivi hebdomadaire des progressions",
+        "Réadaptation du plan selon ton évolution et ton planning"
+      ],
+      "price": "160€/mois",
+      "priceAmount": 160,
+      "priceUnit": "month",
+      "highlighted": false
+    },
+    {
+      "type": "Coaching",
+      "title": "Running",
+      "features": [
+        "Séance de course à pieds personnalisée et en relation avec vos objectifs (amélioration de posture, foulée, gestion de vitesse, gestion de course...)",
+        "Accompagnement personnalisé pour atteindre les performances visées",
+        "Pacing à l’allure cible pour progresser efficacement",
+        "Conseils clés pour optimiser la pratique et ta récupération",
+        "10h: 850€ / 20h: 1600€"
+      ],
+      "price": "90€/heure",
+      "priceAmount": 90,
+      "priceUnit": "hour",
+      "highlighted": false
+    }
+  ],
+  "ctaLabel": "Réserver un coaching !",
+  "seo": {
+    "title": "Coaching personnalisés - En ligne & Hybrid",
+    "description": "Coaching 1:1 selon tes objectifs. En ligne 110€/mois, Hybrid 160€/mois, séance running 90€/h. Paris & en ligne."
+  }
+}
