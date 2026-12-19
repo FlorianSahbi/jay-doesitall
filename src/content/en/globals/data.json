@@ -46,7 +46,8 @@
     "email": "jaydoesitall95@gmail.com",
     "city": "Paris",
     "linkedin": "https://www.linkedin.com/in/jeremiseck823807116",
-    "image": "/seed/home/home_hero.jpg"
+    "image": "/seed/home/home_hero.jpg",
+    "description": "BPJEPS-certified personal trainer for 10 years and running expert based in Paris. Over 300 people coached, On head coach and 2:41 marathoner. Running coaching and strength training in person in Paris and online: personalised follow-up, Paris Half Marathon and Paris Marathon preparation plans, Training plan."
   },
   "keywordLinks": [
     {
@@ -86,6 +87,7 @@
     "detailsLabel": "See details",
     "closedLabel": "Registration closed",
     "otherServicesTitle": "Other plans",
-    "compareCurrentLabel": "The one you're viewing"
+    "compareCurrentLabel": "The one you're viewing",
+    "privacyLabel": "Privacy"
   }
 }

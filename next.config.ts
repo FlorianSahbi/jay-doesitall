@@ -35,6 +35,11 @@ const config: NextConfig = {
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
         ],
       },
+      {
+        // Les pages existent aussi en Markdown (Accept: text/markdown) : les caches doivent le savoir.
+        source: '/((?!api|_next|seed|keystatic).*)',
+        headers: [{ key: 'Vary', value: 'Accept' }],
+      },
     ]
   },
 }

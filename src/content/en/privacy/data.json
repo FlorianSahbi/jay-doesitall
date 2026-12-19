@@ -1,0 +1,64 @@
+{
+  "hero": {
+    "cover": {
+      "desktop": "/seed/contact/contact_hero.jpg",
+      "mobile": "/seed/contact/contact_hero_mobile.jpg"
+    }
+  },
+  "kicker": "PRIVACY",
+  "title": "YOUR PERSONAL DATA",
+  "intro": "This page explains what data jaydoesitall.com collects, why, who can access it, how long it is kept and how to exercise your rights.",
+  "updatedAt": "19/12/2026",
+  "updatedLabel": "Last updated",
+  "sections": [
+    {
+      "title": "Who is responsible for your data",
+      "paragraphs": [
+        "The data controller is Jérémie Seck, a Paris-based coach who publishes this website as Jay Doesitall.",
+        "For any question about your data, write to jaydoesitall95@gmail.com."
+      ]
+    },
+    {
+      "title": "What data is collected",
+      "paragraphs": [
+        "When you fill in the contact form: your first name, last name, email address, phone number, the service and plan you are interested in, and your message if you write one.",
+        "When you use the Typeform form: the answers you enter, collected by Typeform on Jay's behalf.",
+        "When you visit: the technical data needed to run the site (IP address, browser type, requested pages), logged by the hosting provider. Your IP address is also kept in memory for a few minutes to block automated form submissions.",
+        "The site uses no advertising cookies, no audience measurement tool and no social media trackers."
+      ]
+    },
+    {
+      "title": "Why it is used",
+      "paragraphs": [
+        "Your contact details and message are only used to answer your request, suggest a coaching plan and, if you sign up, follow your training. This processing is based on steps taken at your request before entering into a contract (article 6.1.b GDPR).",
+        "Technical data is used to run the site and protect it against abuse, which is the publisher's legitimate interest (article 6.1.f GDPR).",
+        "Your data is never sold or used for marketing without your consent."
+      ]
+    },
+    {
+      "title": "Who can access it",
+      "paragraphs": [
+        "Only Jay reads the requests sent from the site.",
+        "Technical providers act on his behalf: Vercel (website hosting), Resend (delivery of contact form emails) and Typeform (external form). Some are based in the United States; transfers rely on the safeguards provided by the GDPR, such as the EU-US Data Privacy Framework or the European Commission's standard contractual clauses."
+      ]
+    },
+    {
+      "title": "How long it is kept",
+      "paragraphs": [
+        "Contact requests are kept for as long as needed to handle them and follow your coaching, then for at most 3 years after the last exchange.",
+        "The hosting provider's technical logs are kept according to its own policy, for a limited time."
+      ]
+    },
+    {
+      "title": "Your rights",
+      "paragraphs": [
+        "You can ask to access, correct or delete your data, restrict or object to its processing, or receive it in a readable format. Write to jaydoesitall95@gmail.com: you will get an answer within one month.",
+        "If you believe your rights are not respected, you can file a complaint with the CNIL, the French data protection authority (www.cnil.fr)."
+      ]
+    }
+  ],
+  "seo": {
+    "title": "Privacy policy - Jay Doesitall",
+    "description": "Data collected by the Jay Doesitall website, how it is used, who receives it, how long it is kept and how to exercise your rights (GDPR)."
+  }
+}

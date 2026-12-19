@@ -96,6 +96,7 @@ export default async function RootLayout({
                 socials={g.socials}
                 followLabel={g.followLabel}
                 copyright={g.copyright}
+                privacyLabel={g.ui.privacyLabel}
               />
             </div>
           </MotionProvider>
