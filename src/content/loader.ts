@@ -12,6 +12,7 @@ import { GlobalsContentSchema } from './schemas/globals'
 import { HomePageContentSchema } from './schemas/home'
 import { AboutPageContentSchema } from './schemas/about'
 import { ContactPageContentSchema } from './schemas/contact'
+import { PrivacyPageContentSchema } from './schemas/privacy'
 import {
   ServiceContentSchema,
   ServicesIndexContentSchema,
@@ -64,6 +65,9 @@ export const getHomePageContent = cache(page('home', HomePageContentSchema))
 export const getAboutPageContent = cache(page('about', AboutPageContentSchema))
 export const getContactPageContent = cache(
   page('contact', ContactPageContentSchema),
+)
+export const getPrivacyPageContent = cache(
+  page('privacy', PrivacyPageContentSchema),
 )
 export const getServicesPageContent = cache(
   page('services', ServicesIndexContentSchema),

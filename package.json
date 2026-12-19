@@ -11,7 +11,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "images:optimize": "node scripts/optimize-images.mjs",
-    "contact:test": "node scripts/test-contact-email.mjs"
+    "contact:test": "node scripts/test-contact-email.mjs",
+    "test": "vitest run",
+    "verify:agents": "node scripts/verify-agent-readiness.mjs"
   },
   "dependencies": {
     "@keystar/ui": "~0.10.1",
@@ -39,6 +41,7 @@
     "eslint-config-next": "15.5.4",
     "eslint-plugin-i18next": "^6.1.3",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "3.2.4"
   }
 }

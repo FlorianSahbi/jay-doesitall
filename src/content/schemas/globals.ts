@@ -28,6 +28,8 @@ export const GlobalsContentSchema = z.object({
     city: z.string().default(''),
     linkedin: z.string().default(''),
     image: z.string().default(''),
+    /** Présentation courte (données structurées Person, llms.txt). */
+    description: z.string().default(''),
   }),
   keywordLinks: z.array(z.object({ keyword: Text, href: Text })).default([]),
   ui: z.object({
@@ -47,6 +49,7 @@ export const GlobalsContentSchema = z.object({
     closedLabel: Text.default('Inscriptions closes'),
     otherServicesTitle: Text.default('Les autres formules'),
     compareCurrentLabel: Text.default('Formule consultée'),
+    privacyLabel: Text.default('Confidentialité'),
   }),
 })
 

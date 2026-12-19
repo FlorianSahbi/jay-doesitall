@@ -132,6 +132,10 @@ const globals = (lang: Lang) =>
           city: optText('Ville'),
           linkedin: optText('Profil LinkedIn'),
           image: image('Photo de profil', 'home'),
+          description: longText(
+            'Présentation courte',
+            'Deux ou trois phrases factuelles : métier, diplômes, expérience, lieu.',
+          ),
         },
         {
           label: 'Identité',
@@ -170,6 +174,7 @@ const globals = (lang: Lang) =>
           compareCurrentLabel: text(
             'Mention de la formule consultée (comparateur)',
           ),
+          privacyLabel: text('Lien « Confidentialité » (pied de page)'),
         },
         { label: 'Libellés d’interface' },
       ),
@@ -627,6 +632,35 @@ const storage: Config['storage'] =
       ? { kind: 'cloud' }
       : { kind: 'local' }
 
+const privacy = (lang: Lang) =>
+  singleton({
+    label: `Confidentialité (${LANG_LABEL[lang]})`,
+    path: pagePath(lang, 'privacy'),
+    format: { data: 'json' },
+    schema: {
+      hero: fields.object(
+        { cover: cover('contact'), alt: optText('Description du visuel') },
+        { label: 'Visuel' },
+      ),
+      kicker: text('Surtitre'),
+      title: text('Titre'),
+      intro: longText('Introduction'),
+      updatedAt: optText('Date de mise à jour', 'Ex. 19/12/2026'),
+      updatedLabel: optText('Libellé « Dernière mise à jour »'),
+      sections: fields.array(
+        fields.object({
+          title: text('Titre de la section'),
+          paragraphs: fields.array(longText('Paragraphe'), {
+            label: 'Paragraphes',
+            itemLabel: (p) => p.value.slice(0, 60),
+          }),
+        }),
+        { label: 'Sections', itemLabel: (p) => p.fields.title.value },
+      ),
+      seo: seo(),
+    },
+  })
+
 const byLang = <T,>(make: (l: Lang) => T, key: string) =>
   Object.fromEntries(LANGS.map((l) => [`${key}_${l}`, make(l)])) as Record<
     string,
@@ -652,6 +686,7 @@ export default config({
           `about_${l}`,
           `servicesIndex_${l}`,
           `contact_${l}`,
+          `privacy_${l}`,
           '---',
           `globals_${l}`,
         ],
@@ -665,5 +700,6 @@ export default config({
     ...byLang(about, 'about'),
     ...byLang(servicesIndex, 'servicesIndex'),
     ...byLang(contact, 'contact'),
+    ...byLang(privacy, 'privacy'),
   },
 })

@@ -84,6 +84,7 @@ export function personLd(g: GlobalsContent, locale: Locale) {
     name: g.identity.fullName,
     alternateName: SITE_NAME,
     jobTitle: g.identity.jobTitle,
+    ...(g.identity.description && { description: g.identity.description }),
     url: pageUrl(locale),
     ...(g.identity.image && { image: absoluteUrl(g.identity.image) }),
     ...(g.identity.email && { email: `mailto:${g.identity.email}` }),

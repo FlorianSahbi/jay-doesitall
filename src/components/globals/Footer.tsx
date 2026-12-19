@@ -9,6 +9,7 @@ type FooterProps = {
   socials: SocialLink[]
   followLabel: string
   copyright: string
+  privacyLabel: string
 }
 
 export default function Footer({
@@ -16,6 +17,7 @@ export default function Footer({
   socials,
   followLabel,
   copyright,
+  privacyLabel,
 }: FooterProps) {
   return (
     <footer className="grid-layout col-span-full bg-black">
@@ -52,6 +54,13 @@ export default function Footer({
 
           <p className="text-dark-grey font-sans text-[12px] font-light normal-case">
             {copyright}
+            {' · '}
+            <Link
+              href="/privacy"
+              className="underline-offset-2 transition-colors duration-500 hover:text-white hover:underline"
+            >
+              {privacyLabel}
+            </Link>
           </p>
         </div>
       </div>

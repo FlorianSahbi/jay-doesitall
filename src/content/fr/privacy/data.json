@@ -1,0 +1,64 @@
+{
+  "hero": {
+    "cover": {
+      "desktop": "/seed/contact/contact_hero.jpg",
+      "mobile": "/seed/contact/contact_hero_mobile.jpg"
+    }
+  },
+  "kicker": "CONFIDENTIALITÉ",
+  "title": "TES DONNÉES PERSONNELLES",
+  "intro": "Cette page explique quelles données le site jaydoesitall.com collecte, pourquoi, qui y a accès, combien de temps elles sont gardées et comment exercer tes droits.",
+  "updatedAt": "19/12/2026",
+  "updatedLabel": "Dernière mise à jour",
+  "sections": [
+    {
+      "title": "Qui est responsable de tes données",
+      "paragraphs": [
+        "Le responsable du traitement est Jérémie Seck, coach sportif à Paris, qui édite ce site sous le nom Jay Doesitall.",
+        "Pour toute question sur tes données, écris à jaydoesitall95@gmail.com."
+      ]
+    },
+    {
+      "title": "Les données collectées",
+      "paragraphs": [
+        "Quand tu remplis le formulaire de contact : ton prénom, ton nom, ton adresse e-mail, ton numéro de téléphone, la prestation et la formule qui t'intéressent, et ton message si tu en écris un.",
+        "Quand tu passes par le formulaire Typeform : les réponses que tu y saisis, collectées par Typeform pour le compte de Jay.",
+        "Lors de ta visite : les données techniques nécessaires au fonctionnement du site (adresse IP, type de navigateur, pages demandées), enregistrées par l'hébergeur. Ton adresse IP est aussi gardée en mémoire quelques minutes pour bloquer les envois de formulaire automatisés.",
+        "Le site n'utilise ni cookie publicitaire, ni outil de mesure d'audience, ni traceur de réseau social."
+      ]
+    },
+    {
+      "title": "Pourquoi elles sont utilisées",
+      "paragraphs": [
+        "Tes coordonnées et ton message servent uniquement à répondre à ta demande, à te proposer une formule de coaching et, si tu t'inscris, à assurer ton suivi. Ce traitement repose sur les mesures précontractuelles prises à ta demande (article 6.1.b du RGPD).",
+        "Les données techniques servent à faire fonctionner le site et à le protéger contre les abus, ce qui relève de l'intérêt légitime de l'éditeur (article 6.1.f du RGPD).",
+        "Tes données ne sont jamais vendues ni utilisées pour de la prospection sans ton accord."
+      ]
+    },
+    {
+      "title": "Qui y a accès",
+      "paragraphs": [
+        "Seul Jay lit les demandes envoyées depuis le site.",
+        "Des prestataires techniques interviennent pour son compte : Vercel (hébergement du site), Resend (acheminement des e-mails du formulaire) et Typeform (formulaire externe). Certains sont établis aux États-Unis ; les transferts se font dans le cadre des garanties prévues par le RGPD, notamment le cadre de protection des données UE-États-Unis ou les clauses contractuelles types de la Commission européenne."
+      ]
+    },
+    {
+      "title": "Combien de temps elles sont gardées",
+      "paragraphs": [
+        "Les demandes de contact sont gardées le temps de les traiter et d'assurer le suivi du coaching, puis au plus 3 ans après le dernier échange.",
+        "Les journaux techniques de l'hébergeur sont conservés selon sa propre politique, pour une durée limitée."
+      ]
+    },
+    {
+      "title": "Tes droits",
+      "paragraphs": [
+        "Tu peux demander à accéder à tes données, à les corriger, à les effacer, à en limiter l'usage, à t'opposer à leur traitement ou à les récupérer dans un format lisible. Écris à jaydoesitall95@gmail.com : une réponse t'est faite dans un délai d'un mois.",
+        "Si tu estimes que tes droits ne sont pas respectés, tu peux adresser une réclamation à la CNIL (www.cnil.fr)."
+      ]
+    }
+  ],
+  "seo": {
+    "title": "Politique de confidentialité - Jay Doesitall",
+    "description": "Données collectées par le site Jay Doesitall, usage, destinataires, durée de conservation et exercice de tes droits (RGPD)."
+  }
+}
