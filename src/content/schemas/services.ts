@@ -6,7 +6,19 @@ export const ServicesIndexContentSchema = z.object({
   hero: z.object({ cover: HeroCoverSchema, alt: z.string().optional() }),
   kicker: Text,
   title: Text,
+  /** Paragraphes séparés par une ligne vide. */
   intro: Text,
+  compare: z
+    .object({
+      title: z.string().default(''),
+      formula: Text.default('Formule'),
+      price: Text.default('Prix'),
+      commitment: Text.default('Engagement'),
+      followUp: Text.default('Suivi'),
+      contact: Text.default('Contact'),
+      seats: Text.default('Places'),
+    })
+    .prefault({}),
   seo: SeoSchema,
 })
 
@@ -22,6 +34,31 @@ export const ServicePlanSchema = z.object({
   priceAmount: z.number().nullish(),
   priceUnit: PriceUnitSchema.default('once'),
   highlighted: z.boolean().default(false),
+  /** Ligne courte sous le titre (ex. « Sans engagement », « 10 places »). */
+  tagline: z.string().default(''),
+  /** Avantages en plus des points inclus. */
+  extras: z.array(z.string()).default([]),
+  /** Conditions (engagement, tarif). */
+  note: z.string().default(''),
+  /** Conseil mis en valeur (ex. orienter vers une autre formule). */
+  tip: z.string().default(''),
+  ctaLabel: z.string().default(''),
+  /** Date limite d'inscription (AAAA-MM-JJ). Passée, le bouton est remplacé. */
+  availableUntil: z
+    .string()
+    .regex(/^(\d{4}-\d{2}-\d{2})?$/)
+    .default(''),
+  /** Formule masquée du site sans être supprimée. */
+  hidden: z.boolean().default(false),
+  /** Valeurs du tableau comparatif. */
+  compare: z
+    .object({
+      commitment: z.string().default(''),
+      followUp: z.string().default(''),
+      contact: z.string().default(''),
+      seats: z.string().default(''),
+    })
+    .prefault({}),
 })
 
 export const ServiceContentSchema = z.object({
@@ -29,6 +66,8 @@ export const ServiceContentSchema = z.object({
   title: Text,
   order: z.number().default(100),
   showOnHome: z.boolean().default(true),
+  /** Décoché : la prestation disparaît du site, son adresse renvoie vers la page Prestations. */
+  published: z.boolean().default(true),
   kicker: Text,
   description: Text,
   card: z.object({

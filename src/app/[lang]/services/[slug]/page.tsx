@@ -1,9 +1,9 @@
 // @path: src/app/[lang]/services/[slug]/page.tsx
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
-import ServicePlanCard from '@/components/shared/ServicePlanCard'
+import FormulaCard from '@/components/services/FormulaCard'
 import StickyHeroSection from '@/components/shared/StickyHeroSection'
 import JsonLd from '@/components/seo/JsonLd'
 import { Reveal, Stagger, StaggerItem } from '@/components/motion'
@@ -12,6 +12,7 @@ import {
   getServiceContent,
   getServicesPageContent,
   listServiceSlugs,
+  visibleService,
 } from '@/content/loader'
 import { LOCALES, normalizeLocale } from '@/i18n/locales'
 import {
@@ -26,6 +27,7 @@ import {
 type Props = { params: Promise<{ lang: string; slug: string }> }
 
 export const dynamicParams = false
+export const revalidate = 43200 // 12 h : état des inscriptions (dates limites)
 
 export async function generateStaticParams() {
   const slugs = await listServiceSlugs()
@@ -35,7 +37,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang: raw, slug } = await params
   const lang = normalizeLocale(raw)
-  const s = await getServiceContent(slug, lang)
+  const s = visibleService(await getServiceContent(slug, lang))
   if (!s) return {}
   return buildMetadata({
     locale: lang,
@@ -52,19 +54,24 @@ export default async function ServiceSlugPage({ params }: Props) {
   const lang = normalizeLocale(raw)
   setRequestLocale(lang)
 
-  const [s, g, index] = await Promise.all([
+  const [content, g, index] = await Promise.all([
     getServiceContent(slug, lang),
     getGlobalsContent(lang),
     getServicesPageContent(lang),
   ])
-  if (!s) notFound()
+  if (!content) notFound()
+  const s = visibleService(content)
+  // Prestation retirée du site : son ancienne adresse mène à la page Prestations.
+  if (!s) permanentRedirect(`/${lang}/services`)
   const path = `/services/${slug}`
-  const cols =
-    s.plans.length >= 3
-      ? 'lg:grid-cols-3'
-      : s.plans.length === 2
-        ? 'md:grid-cols-2'
-        : ''
+  const labels = {
+    included: g.ui.includedLabel,
+    extras: g.ui.extrasLabel,
+    details: g.ui.detailsLabel,
+    closed: g.ui.closedLabel,
+    cta: s.ctaLabel || g.ui.choosePlanLabel,
+  }
+  const single = s.plans.length === 1
 
   return (
     <>
@@ -95,29 +102,21 @@ export default async function ServiceSlugPage({ params }: Props) {
         title={s.title.toUpperCase()}
         intro={<p>{s.description}</p>}
       >
-        <Stagger className={`grid grid-cols-1 gap-4 gap-y-6 lg:gap-8 ${cols}`}>
+        <Stagger
+          className={`grid grid-cols-1 gap-6 lg:gap-8 ${single ? 'mx-auto max-w-2xl' : 'lg:grid-cols-2'}`}
+        >
           {s.plans.map((p, i) => (
             <StaggerItem key={p.title}>
-              <ServicePlanCard
+              <FormulaCard
+                plan={p}
                 href={`/contact?prestation=${slug}&formule=${i + 1}#formulaire`}
-                ctaLabel={g.ui.choosePlanLabel}
-                title={p.title}
-                price={p.price}
-                features={p.features}
-                type={p.type}
-                highlighted={p.highlighted}
+                labels={labels}
               />
             </StaggerItem>
           ))}
         </Stagger>
 
-        <Reveal className="mt-10 flex flex-col items-center gap-6 text-center">
-          <Link
-            href={`/contact?prestation=${slug}#formulaire`}
-            className="btn-yellow-fill"
-          >
-            {s.ctaLabel || g.ui.bookLabel}
-          </Link>
+        <Reveal className="mt-10 flex justify-center">
           <Link href="/services" className="link-black text-cta-l">
             {g.ui.backToServices}
           </Link>

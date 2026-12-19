@@ -7,9 +7,18 @@
   },
   "kicker": "PRESTATIONS",
   "title": "DES PROGRAMMES ADAPTÉS À VOUS",
-  "intro": "Mes programmes sont entièrement personnalisés, axés sur la progression durable, la prévention des blessures et l’amélioration globale de la condition physique.",
+  "intro": "Courir plus vite, réussir ton semi ou ton marathon, ou simplement rester en forme toute l’année : chaque formule est construite pour toi, par un coach qui court lui aussi.\n\nCoach diplômé BPJEPS depuis 10 ans, plus de 300 personnes accompagnées, head coach On et marathonien en 2h41 : je t’accompagne à Paris et en ligne.",
+  "compare": {
+    "title": "Tableau comparatif",
+    "formula": "Formule",
+    "price": "Prix",
+    "commitment": "Engagement",
+    "followUp": "Suivi",
+    "contact": "Contact",
+    "seats": "Places"
+  },
   "seo": {
-    "title": "Prestations - Coaching & Plans Running",
-    "description": "Découvre mes prestations : coaching personnalisé et plans de course 3 mois. Structure, prévention des blessures, objectifs clairs."
+    "title": "Prestations - Coaching running, Prépa Semi et Marathon de Paris",
+    "description": "Coaching running à Paris et en ligne : Suivi Run 110 €/mois, Prépa Semi de Paris 100 €/mois, Prépa Marathon de Paris 120 €/mois, Training 80 €/mois."
   }
 }

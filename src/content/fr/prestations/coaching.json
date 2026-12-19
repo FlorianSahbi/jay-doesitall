@@ -1,6 +1,7 @@
 {
   "title": "Coaching personnalisés",
-  "order": 1,
+  "order": 91,
+  "published": false,
   "showOnHome": true,
   "kicker": "Prestations",
   "description": "Un accompagnement sur-mesure adapté à tes objectifs.",

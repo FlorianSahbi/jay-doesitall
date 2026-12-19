@@ -159,7 +159,11 @@ const globals = (lang: Lang) =>
           notFoundCta: text('Page 404 : bouton'),
           previousLabel: text('Bouton « Précédent » (sliders)'),
           nextLabel: text('Bouton « Suivant » (sliders)'),
-          choosePlanLabel: text('Bouton sous chaque formule'),
+          choosePlanLabel: text('Bouton sous chaque formule (par défaut)'),
+          includedLabel: text('Titre « Ce qui est inclus »'),
+          extrasLabel: text('Mention « En plus »'),
+          detailsLabel: text('Lien « Voir le détail » (formules)'),
+          closedLabel: text('Mention « Inscriptions closes »'),
         },
         { label: 'Libellés d’interface' },
       ),
@@ -360,7 +364,25 @@ const servicesIndex = (lang: Lang) =>
       ),
       kicker: text('Surtitre'),
       title: text('Titre'),
-      intro: longText('Introduction'),
+      intro: longText(
+        'Introduction',
+        'Séparer les paragraphes par une ligne vide.',
+      ),
+      compare: fields.object(
+        {
+          title: optText(
+            'Titre du tableau',
+            'Laisser vide pour masquer le tableau comparatif.',
+          ),
+          formula: text('Colonne « Formule »'),
+          price: text('Colonne « Prix »'),
+          commitment: text('Colonne « Engagement »'),
+          followUp: text('Colonne « Suivi »'),
+          contact: text('Colonne « Contact »'),
+          seats: text('Colonne « Places »'),
+        },
+        { label: 'Tableau comparatif' },
+      ),
       seo: seo(),
     },
   })
@@ -454,6 +476,12 @@ const services = (lang: Lang) =>
         description: '1 = en premier.',
         defaultValue: 10,
       }),
+      published: fields.checkbox({
+        label: 'Visible sur le site',
+        description:
+          'Décocher pour retirer la prestation sans la supprimer : son adresse renvoie alors vers la page Prestations.',
+        defaultValue: true,
+      }),
       showOnHome: fields.checkbox({
         label: 'Afficher sur l’accueil',
         defaultValue: true,
@@ -479,9 +507,48 @@ const services = (lang: Lang) =>
         fields.object({
           type: optText('Type', 'Petit surtitre jaune (ex. Coaching, Plan).'),
           title: text('Nom de la formule'),
+          tagline: optText(
+            'Ligne sous le titre',
+            'Ex. « Sans engagement » ou « 10 places · Inscriptions jusqu’au 10 janvier 2027 ».',
+          ),
           features: fields.array(longText('Point'), {
-            label: 'Contenu de la formule',
+            label: 'Ce qui est inclus',
             itemLabel: (p) => p.value.slice(0, 60),
+          }),
+          extras: fields.array(longText('Point'), {
+            label: 'En plus',
+            itemLabel: (p) => p.value.slice(0, 60),
+          }),
+          note: fields.text({
+            label: 'Conditions',
+            description: 'Engagement, conditions du tarif. Affiché en petit.',
+            multiline: true,
+          }),
+          tip: fields.text({
+            label: 'Conseil mis en valeur',
+            description: 'Ex. orienter vers une autre formule.',
+            multiline: true,
+          }),
+          ctaLabel: optText(
+            'Bouton',
+            'Ex. « Je réserve ma place ». Mène au formulaire de contact pré-rempli.',
+          ),
+          availableUntil: optText(
+            'Inscriptions jusqu’au',
+            'Date au format AAAA-MM-JJ. Une fois passée, le bouton affiche « Inscriptions closes ».',
+          ),
+          compare: fields.object(
+            {
+              commitment: optText('Engagement'),
+              followUp: optText('Suivi'),
+              contact: optText('Contact'),
+              seats: optText('Places'),
+            },
+            { label: 'Tableau comparatif' },
+          ),
+          hidden: fields.checkbox({
+            label: 'Masquer cette formule',
+            description: 'Retirée du site sans être supprimée.',
           }),
           price: optText(
             'Prix affiché',

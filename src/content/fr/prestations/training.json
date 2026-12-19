@@ -1,0 +1,52 @@
+{
+  "title": "Training",
+  "order": 4,
+  "published": true,
+  "showOnHome": true,
+  "kicker": "Prestations",
+  "description": "Pas de course en vue, juste l’envie de bouger régulièrement et de rester en forme toute l’année ? Cette formule te donne un cadre simple pour t’entraîner avec régularité.",
+  "card": {
+    "title": "TRAINING",
+    "cover": "/seed/prestations/fr/training/card/cover.jpg",
+    "ctaLabel": "Voir la formule"
+  },
+  "hero": {
+    "cover": {
+      "desktop": "/seed/prestations/fr/training/hero/cover/desktop.jpg",
+      "mobile": "/seed/prestations/fr/training/hero/cover/mobile.jpg"
+    }
+  },
+  "plans": [
+    {
+      "type": "",
+      "tagline": "Sans engagement",
+      "title": "Training",
+      "features": [
+        "Un plan d’entraînement mensuel adapté à ton niveau et à tes disponibilités",
+        "1 point par mois pour faire le bilan et ajuster",
+        "Des réponses à tes questions sous 24 h"
+      ],
+      "extras": [],
+      "note": "",
+      "tip": "",
+      "price": "80 €/mois",
+      "priceAmount": 80,
+      "priceUnit": "month",
+      "highlighted": false,
+      "ctaLabel": "Je commence",
+      "availableUntil": "",
+      "hidden": false,
+      "compare": {
+        "commitment": "Aucun",
+        "followUp": "1 point par mois",
+        "contact": "Réponse sous 24 h",
+        "seats": "Illimité"
+      }
+    }
+  ],
+  "ctaLabel": "Je commence",
+  "seo": {
+    "title": "Training - plan d’entraînement mensuel, 80 €/mois",
+    "description": "Un plan d’entraînement mensuel adapté à ton niveau, un point par mois et des réponses sous 24 h pour rester en forme toute l’année. 80 €/mois, sans engagement."
+  }
+}

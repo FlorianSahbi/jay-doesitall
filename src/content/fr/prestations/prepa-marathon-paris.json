@@ -1,0 +1,57 @@
+{
+  "title": "Prépa Marathon de Paris",
+  "order": 3,
+  "published": true,
+  "showOnHome": true,
+  "kicker": "Prestations",
+  "description": "Objectif : le Marathon de Paris, dimanche 4 avril 2027. Que ce soit ton premier ou que tu vises un chrono, on construit ensemble une prépa complète, du premier entraînement à la ligne d’arrivée.",
+  "card": {
+    "title": "PRÉPA MARATHON DE PARIS",
+    "cover": "/seed/prestations/fr/prepa-marathon-paris/card/cover.jpg",
+    "ctaLabel": "Voir la formule"
+  },
+  "hero": {
+    "cover": {
+      "desktop": "/seed/prestations/fr/prepa-marathon-paris/hero/cover/desktop.png",
+      "mobile": "/seed/prestations/fr/prepa-marathon-paris/hero/cover/mobile.png"
+    }
+  },
+  "plans": [
+    {
+      "type": "",
+      "tagline": "10 places · Inscriptions jusqu’au 15 janvier 2027",
+      "title": "Prépa Marathon de Paris",
+      "features": [
+        "Un programme running spécifique marathon, réajusté selon ton évolution et ton planning",
+        "Un suivi hebdomadaire de tes séances et de tes progrès",
+        "1 appel visio par mois",
+        "Une hotline WhatsApp 24/7"
+      ],
+      "extras": [
+        "ton plan d’allure pour le jour J",
+        "un guide nutrition et hydratation pour la course",
+        "le Semi de Paris (7 mars) intégré comme course test, 4 semaines avant le marathon"
+      ],
+      "note": "Engagement jusqu’à la course : 120 € par mois, jusqu’au 4 avril 2027.",
+      "tip": "",
+      "price": "120 €/mois",
+      "priceAmount": 120,
+      "priceUnit": "month",
+      "highlighted": false,
+      "ctaLabel": "Je réserve ma place",
+      "availableUntil": "2027-01-15",
+      "hidden": false,
+      "compare": {
+        "commitment": "Jusqu’au 4 avril 2027",
+        "followUp": "Hebdomadaire + 1 visio par mois + plan d’allure, guide nutrition, semi test",
+        "contact": "WhatsApp 24/7",
+        "seats": "10"
+      }
+    }
+  ],
+  "ctaLabel": "Je réserve ma place",
+  "seo": {
+    "title": "Prépa Marathon de Paris 2027 - 120 €/mois, 10 places",
+    "description": "Préparation au Marathon de Paris du 4 avril 2027 : plan marathon, plan d’allure, guide nutrition, semi test, suivi hebdomadaire et WhatsApp 24/7. 120 €/mois."
+  }
+}

@@ -80,6 +80,10 @@
     "notFoundCta": "Back to home",
     "previousLabel": "Previous testimonial",
     "nextLabel": "Next testimonial",
-    "choosePlanLabel": "Choose this plan"
+    "choosePlanLabel": "Choose this plan",
+    "includedLabel": "What’s included",
+    "extrasLabel": "Extra",
+    "detailsLabel": "See details",
+    "closedLabel": "Registration closed"
   }
 }

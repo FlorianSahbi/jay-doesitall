@@ -41,6 +41,10 @@ export const GlobalsContentSchema = z.object({
     previousLabel: Text.default('Précédent'),
     nextLabel: Text.default('Suivant'),
     choosePlanLabel: Text.default('Choisir cette formule'),
+    includedLabel: Text.default('Ce qui est inclus'),
+    extrasLabel: Text.default('En plus'),
+    detailsLabel: Text.default('Voir le détail'),
+    closedLabel: Text.default('Inscriptions closes'),
   }),
 })
 

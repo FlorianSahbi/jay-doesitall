@@ -1,6 +1,7 @@
 {
   "title": "Plans d’entraînement",
-  "order": 2,
+  "order": 92,
+  "published": false,
   "showOnHome": true,
   "kicker": "Prestations",
   "description": "Programmes de 3 mois adaptés à ton niveau et tes objectifs.",

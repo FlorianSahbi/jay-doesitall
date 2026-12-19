@@ -98,11 +98,21 @@ export const getServiceContent = cache(
   },
 )
 
-/** Prestations triées par ordre d'affichage. */
+/** Prestation visible sur le site, sans ses formules masquées (null sinon). */
+export function visibleService(
+  s: ServiceContent | null,
+): ServiceContent | null {
+  if (!s || !s.published) return null
+  const plans = s.plans.filter((p) => !p.hidden)
+  return plans.length ? { ...s, plans } : null
+}
+
+/** Prestations visibles, triées par ordre d'affichage. */
 export const getServices = cache(async (locale: Locale = DEFAULT_LOCALE) => {
   const slugs = await listServiceSlugs()
   const all = await Promise.all(slugs.map((s) => getServiceContent(s, locale)))
   return all
+    .map(visibleService)
     .filter((s): s is ServiceContent => s !== null)
     .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title))
 })

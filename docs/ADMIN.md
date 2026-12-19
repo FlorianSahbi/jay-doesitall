@@ -148,3 +148,11 @@ Liste complète, valeurs par défaut et commentaires : `.env.example`. Les vari
 | `RESEND_API_URL`                          | Point d'accès de l'API               | `https://api.resend.com`                 |
 
 Les variables du mode GitHub de l'admin sont décrites plus haut.
+
+## Prestations et formules
+
+- Une prestation = une page (`/services/<adresse>`) et une carte sur l'accueil. Ses formules s'affichent en détail sur la page Prestations, suivies du tableau comparatif (de la moins chère à la plus chère).
+- « Visible sur le site » décoché : la prestation disparaît (accueil, page Prestations, formulaire, sitemap, llms.txt) et son adresse redirige vers la page Prestations. C'est le cas de « Coaching personnalisés » et « Plans d'entraînement », conservés pour mémoire.
+- « Masquer cette formule » : même chose pour une seule formule.
+- « Inscriptions jusqu'au » (AAAA-MM-JJ) : le lendemain de la date, le bouton devient « Inscriptions closes ». Les pages sont régénérées toutes les 12 h.
+- Bouton d'une formule : mène au formulaire de contact avec la prestation déjà choisie.

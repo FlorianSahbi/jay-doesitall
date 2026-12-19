@@ -1,0 +1,53 @@
+{
+  "title": "Paris Half Marathon Prep",
+  "order": 2,
+  "published": true,
+  "showOnHome": true,
+  "kicker": "Services",
+  "description": "Goal: the Paris Half Marathon, Sunday March 7, 2027. Your plan is built backwards from race day, so you reach the start line ready, confident and injury-free.",
+  "card": {
+    "title": "PARIS HALF MARATHON PREP",
+    "cover": "/seed/prestations/en/prepa-semi-paris/card/cover.jpg",
+    "ctaLabel": "See the plan"
+  },
+  "hero": {
+    "cover": {
+      "desktop": "/seed/prestations/en/prepa-semi-paris/hero/cover/desktop.png",
+      "mobile": "/seed/prestations/en/prepa-semi-paris/hero/cover/mobile.png"
+    }
+  },
+  "plans": [
+    {
+      "type": "",
+      "tagline": "10 spots · Sign up by January 10, 2027",
+      "title": "Paris Half Marathon Prep",
+      "features": [
+        "A half-marathon-specific running program, adjusted to your progress and schedule",
+        "Weekly follow-up of your sessions and progress",
+        "1 video call per month",
+        "24/7 WhatsApp hotline"
+      ],
+      "extras": [],
+      "note": "Commitment until race day: €100 per month, until March 7, 2027. This price is reserved for this commitment.",
+      "tip": "Also running the Paris Marathon? Choose the Marathon Prep instead: the half is included as a test race.",
+      "price": "€100/month",
+      "priceAmount": 100,
+      "priceUnit": "month",
+      "highlighted": false,
+      "ctaLabel": "Book my spot",
+      "availableUntil": "2027-01-10",
+      "hidden": false,
+      "compare": {
+        "commitment": "Until March 7, 2027",
+        "followUp": "Weekly + 1 video call per month",
+        "contact": "24/7 WhatsApp",
+        "seats": "10"
+      }
+    }
+  ],
+  "ctaLabel": "Book my spot",
+  "seo": {
+    "title": "Paris Half Marathon Prep 2027 - €100/month, 10 spots",
+    "description": "Training for the Paris Half Marathon on March 7, 2027: half-marathon plan, weekly follow-up, monthly video call and 24/7 WhatsApp. €100/month, 10 spots."
+  }
+}

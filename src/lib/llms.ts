@@ -25,7 +25,14 @@ function plansMd(s: ServiceContent, locale: Locale) {
       const price = p.price
         ? ` : ${p.price}${p.priceAmount != null ? ` (${p.priceAmount} EUR, ${priceUnitLabel(p.priceUnit, locale)})` : ''}`
         : ''
-      const feats = p.features.map((f) => `  - ${f}`).join('\n')
+      const lines = [
+        p.tagline,
+        ...p.features,
+        ...p.extras.map((e) => `+ ${e}`),
+        p.note,
+        p.tip,
+      ].filter(Boolean)
+      const feats = lines.map((f) => `  - ${f}`).join('\n')
       return `- **${p.title}**${price}${feats ? `\n${feats}` : ''}`
     })
     .join('\n')
@@ -43,7 +50,7 @@ export async function buildLlmsTxt() {
   const lines = [
     `# ${SITE_NAME}`,
     '',
-    `> ${g.identity.fullName}, alias « ${SITE_NAME} », ${g.identity.jobTitle.toLowerCase()} basé à ${g.identity.city}. Coaching running et préparation physique, en présentiel à Paris et à distance. Plans d'entraînement 10 km, semi-marathon et marathon. Site bilingue français / anglais.`,
+    `> ${g.identity.fullName}, alias « ${SITE_NAME} », ${g.identity.jobTitle.toLowerCase()} basé à ${g.identity.city}. Coaching running et préparation physique, en présentiel à Paris et à distance. Suivi running mensuel, préparations au Semi et au Marathon de Paris, formule Training. Site bilingue français / anglais.`,
     '',
     home.hero.about.text,
     '',

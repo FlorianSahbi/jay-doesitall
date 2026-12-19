@@ -116,7 +116,9 @@ function Form({
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const f = new FormData(e.currentTarget)
-    const planObj = plan !== null ? plans[plan] : undefined
+    // Une prestation à formule unique : la formule est implicite.
+    const planObj =
+      plans.length === 1 ? plans[0] : plan !== null ? plans[plan] : undefined
     const data = {
       locale,
       service:
@@ -204,7 +206,7 @@ function Form({
       )}
 
       <AnimatePresence initial={false}>
-        {plans.length > 0 && (
+        {plans.length > 1 && (
           <m.div
             key={service}
             initial={{ opacity: 0, height: 0 }}

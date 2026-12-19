@@ -1,6 +1,7 @@
 {
   "title": "Training plans",
-  "order": 2,
+  "order": 92,
+  "published": false,
   "showOnHome": true,
   "kicker": "Services",
   "description": "3-month programs tailored to your level and goals.",

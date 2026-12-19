@@ -1,6 +1,7 @@
 {
   "title": "Personalized Coaching",
-  "order": 1,
+  "order": 91,
+  "published": false,
   "showOnHome": true,
   "kicker": "Services",
   "description": "Tailor-made support aligned with your goals.",

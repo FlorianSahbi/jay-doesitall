@@ -1,15 +1,15 @@
 // @path: src/app/[lang]/services/page.tsx
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
-import ServiceCard from '@/components/shared/ServiceCard'
+import CompareTable from '@/components/services/CompareTable'
+import FormulaCard from '@/components/services/FormulaCard'
 import StickyHeroSection from '@/components/shared/StickyHeroSection'
 import JsonLd from '@/components/seo/JsonLd'
-import { Stagger, StaggerItem } from '@/components/motion'
+import { Reveal, Stagger, StaggerItem } from '@/components/motion'
 import {
   getGlobalsContent,
   getServices,
   getServicesPageContent,
-  toServiceCard,
 } from '@/content/loader'
 import { normalizeLocale } from '@/i18n/locales'
 import {
@@ -24,6 +24,15 @@ import { pageUrl } from '@/lib/site'
 type Props = { params: Promise<{ lang: string }> }
 const PATH = '/services'
 
+// État des inscriptions (dates limites) recalculé régulièrement
+export const revalidate = 43200 // 12 h : état des inscriptions (dates limites)
+
+const paragraphs = (text: string) =>
+  text
+    .split(/\n\s*\n/)
+    .map((t) => t.trim())
+    .filter(Boolean)
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = normalizeLocale((await params).lang)
   const d = await getServicesPageContent(lang)
@@ -32,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: PATH,
     seo: d.seo,
     fallbackTitle: d.title,
-    fallbackDescription: d.intro,
+    fallbackDescription: paragraphs(d.intro)[0],
     image: d.hero.cover.desktop,
   })
 }
@@ -45,7 +54,13 @@ export default async function ServicesPage({ params }: Props) {
     getServices(lang),
     getGlobalsContent(lang),
   ])
-  const cards = services.map(toServiceCard)
+  const labels = {
+    included: g.ui.includedLabel,
+    extras: g.ui.extrasLabel,
+    details: g.ui.detailsLabel,
+    closed: g.ui.closedLabel,
+    cta: g.ui.choosePlanLabel,
+  }
 
   return (
     <>
@@ -57,7 +72,7 @@ export default async function ServicesPage({ params }: Props) {
               locale: lang,
               path: PATH,
               name: d.seo.title || d.title,
-              description: d.seo.description || d.intro,
+              description: d.seo.description || paragraphs(d.intro)[0],
               image: d.hero.cover.desktop,
             }),
             mainEntity: {
@@ -84,22 +99,33 @@ export default async function ServicesPage({ params }: Props) {
         alt={d.hero.alt ?? ''}
         kicker={d.kicker}
         title={d.title}
-        intro={<p>{d.intro}</p>}
+        intro={
+          <div className="space-y-4">
+            {paragraphs(d.intro).map((t) => (
+              <p key={t}>{t}</p>
+            ))}
+          </div>
+        }
       >
-        <Stagger className="grid grid-cols-1 gap-4 gap-y-6 md:mt-16 md:grid-cols-2 lg:gap-8">
-          {cards.map((c) => (
-            <StaggerItem key={c.href}>
-              <ServiceCard
-                className="aspect-[311/420] lg:aspect-square"
-                headingLevel="h2"
-                href={c.href}
-                title={c.title}
-                cover={c.cover}
-                ctaLabel={c.ctaLabel}
-              />
-            </StaggerItem>
-          ))}
+        <Stagger className="grid grid-cols-1 gap-6 md:mt-12 lg:grid-cols-2 lg:gap-8">
+          {services.flatMap((s) =>
+            s.plans.map((p, i) => (
+              <StaggerItem key={`${s.slug}-${p.title}`}>
+                <FormulaCard
+                  plan={p}
+                  description={s.plans.length === 1 ? s.description : undefined}
+                  href={`/contact?prestation=${s.slug}&formule=${i + 1}#formulaire`}
+                  detailsHref={`/services/${s.slug}`}
+                  labels={labels}
+                />
+              </StaggerItem>
+            )),
+          )}
         </Stagger>
+
+        <Reveal>
+          <CompareTable services={services} labels={d.compare} />
+        </Reveal>
       </StickyHeroSection>
     </>
   )

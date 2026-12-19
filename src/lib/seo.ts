@@ -209,9 +209,10 @@ export function serviceLd(s: ServiceContent, locale: Locale) {
       itemListElement: s.plans.map((p) => ({
         '@type': 'Offer',
         name: p.title,
-        description: p.features.join(' · '),
+        description: [...p.features, ...p.extras].join(' · '),
         url,
         availability: 'https://schema.org/InStock',
+        ...(p.availableUntil && { validThrough: p.availableUntil }),
         ...(p.priceAmount != null && {
           price: p.priceAmount,
           priceCurrency: 'EUR',

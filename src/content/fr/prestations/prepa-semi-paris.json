@@ -1,0 +1,53 @@
+{
+  "title": "Prépa Semi de Paris",
+  "order": 2,
+  "published": true,
+  "showOnHome": true,
+  "kicker": "Prestations",
+  "description": "Objectif : le Semi de Paris, dimanche 7 mars 2027. Ton plan est construit à rebours depuis la course, pour arriver au départ prêt(e), en confiance et sans blessure.",
+  "card": {
+    "title": "PRÉPA SEMI DE PARIS",
+    "cover": "/seed/prestations/fr/prepa-semi-paris/card/cover.jpg",
+    "ctaLabel": "Voir la formule"
+  },
+  "hero": {
+    "cover": {
+      "desktop": "/seed/prestations/fr/prepa-semi-paris/hero/cover/desktop.png",
+      "mobile": "/seed/prestations/fr/prepa-semi-paris/hero/cover/mobile.png"
+    }
+  },
+  "plans": [
+    {
+      "type": "",
+      "tagline": "10 places · Inscriptions jusqu’au 10 janvier 2027",
+      "title": "Prépa Semi de Paris",
+      "features": [
+        "Un programme running spécifique semi-marathon, réajusté selon ton évolution et ton planning",
+        "Un suivi hebdomadaire de tes séances et de tes progrès",
+        "1 appel visio par mois",
+        "Une hotline WhatsApp 24/7"
+      ],
+      "extras": [],
+      "note": "Engagement jusqu’à la course : 100 € par mois, jusqu’au 7 mars 2027. Ce tarif est réservé à cet engagement.",
+      "tip": "Tu cours aussi le marathon de Paris ? Choisis plutôt la Prépa Marathon : le semi y est inclus comme course test.",
+      "price": "100 €/mois",
+      "priceAmount": 100,
+      "priceUnit": "month",
+      "highlighted": false,
+      "ctaLabel": "Je réserve ma place",
+      "availableUntil": "2027-01-10",
+      "hidden": false,
+      "compare": {
+        "commitment": "Jusqu’au 7 mars 2027",
+        "followUp": "Hebdomadaire + 1 visio par mois",
+        "contact": "WhatsApp 24/7",
+        "seats": "10"
+      }
+    }
+  ],
+  "ctaLabel": "Je réserve ma place",
+  "seo": {
+    "title": "Prépa Semi de Paris 2027 - 100 €/mois, 10 places",
+    "description": "Préparation au Semi de Paris du 7 mars 2027 : plan spécifique semi-marathon, suivi hebdomadaire, visio mensuelle et WhatsApp 24/7. 100 €/mois, 10 places."
+  }
+}

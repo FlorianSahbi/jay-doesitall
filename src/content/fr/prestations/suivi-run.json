@@ -1,0 +1,53 @@
+{
+  "title": "Suivi Run personnalisé",
+  "order": 1,
+  "published": true,
+  "showOnHome": true,
+  "kicker": "Prestations",
+  "description": "Tu veux progresser toute l’année, avec un ou plusieurs objectifs de course ? Ce suivi s’adapte à ta vie, pas l’inverse.",
+  "card": {
+    "title": "SUIVI RUN PERSONNALISÉ",
+    "cover": "/seed/prestations/fr/suivi-run/card/cover.jpg",
+    "ctaLabel": "Voir la formule"
+  },
+  "hero": {
+    "cover": {
+      "desktop": "/seed/prestations/fr/suivi-run/hero/cover/desktop.jpg",
+      "mobile": "/seed/prestations/fr/suivi-run/hero/cover/mobile.jpg"
+    }
+  },
+  "plans": [
+    {
+      "type": "",
+      "tagline": "Sans engagement",
+      "title": "Suivi Run personnalisé",
+      "features": [
+        "Un programme running mensuel adapté à tes objectifs, réajusté selon ton évolution et ton planning",
+        "Un suivi hebdomadaire de tes séances et de tes progrès",
+        "1 appel visio par mois",
+        "Une hotline WhatsApp 24/7"
+      ],
+      "extras": [],
+      "note": "",
+      "tip": "",
+      "price": "110 €/mois",
+      "priceAmount": 110,
+      "priceUnit": "month",
+      "highlighted": false,
+      "ctaLabel": "Je démarre mon suivi",
+      "availableUntil": "",
+      "hidden": false,
+      "compare": {
+        "commitment": "Aucun",
+        "followUp": "Hebdomadaire + 1 visio par mois",
+        "contact": "WhatsApp 24/7",
+        "seats": "Illimité"
+      }
+    }
+  ],
+  "ctaLabel": "Je démarre mon suivi",
+  "seo": {
+    "title": "Suivi Run personnalisé - 110 €/mois sans engagement",
+    "description": "Coaching running personnalisé à Paris et en ligne : programme mensuel, suivi hebdomadaire, visio mensuelle et WhatsApp 24/7. 110 €/mois, sans engagement."
+  }
+}

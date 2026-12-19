@@ -1,12 +1,13 @@
 // @path: src/app/sitemap.ts
 import type { MetadataRoute } from 'next'
-import { listServiceSlugs } from '@/content/loader'
+import { getServices } from '@/content/loader'
 import { DEFAULT_LOCALE, LOCALES } from '@/i18n/locales'
 import { HTML_LANG, pageUrl } from '@/lib/site'
 
 /** Généré au build : chaque prestation ajoutée dans l'admin y apparaît automatiquement. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const slugs = await listServiceSlugs()
+  // Prestations visibles seulement (les prestations retirées redirigent)
+  const slugs = (await getServices(DEFAULT_LOCALE)).map((s) => s.slug)
   const paths: { path: string; priority: number }[] = [
     { path: '', priority: 1 },
     { path: '/services', priority: 0.9 },
