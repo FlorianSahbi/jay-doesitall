@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { getGlobalsContent, getPrivacyPageContent } from '@/content/loader'
+import {
+  getGlobalsContent,
+  getLegalPageContent,
+  getPrivacyPageContent,
+} from '@/content/loader'
 import { personLd } from '@/lib/seo'
 import { LOCALES } from '@/i18n/locales'
 
@@ -23,5 +27,14 @@ describe.each(LOCALES)('content (%s)', (locale) => {
 
   it('has a footer label for the privacy link', async () => {
     expect((await getGlobalsContent(locale)).ui.privacyLabel).toBeTruthy()
+  })
+
+  it('has a legal notice naming the publisher and the host, without placeholders', async () => {
+    const d = await getLegalPageContent(locale)
+    const text = d.sections.flatMap((s) => [s.title, ...s.paragraphs]).join(' ')
+    expect(text).toContain('Jérémie Seck')
+    expect(text).toContain('Vercel Inc.')
+    expect(text).not.toMatch(/à (confirmer|valider)|TBD|TODO/i)
+    expect((await getGlobalsContent(locale)).ui.legalLabel).toBeTruthy()
   })
 })

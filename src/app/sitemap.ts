@@ -15,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/about', priority: 0.7 },
     { path: '/contact', priority: 0.6 },
     { path: '/privacy', priority: 0.3 },
+    { path: '/legal', priority: 0.2 },
   ]
   const lastModified = new Date()
 

@@ -22,6 +22,8 @@ describe('resolveMarkdown', () => {
     '/en/services',
     '/fr/contact',
     '/en/privacy',
+    '/fr/legal',
+    '/en/legal',
     '/fr/services/prepa-semi-paris',
     '/en/services/training',
     '/about',
