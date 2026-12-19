@@ -50,6 +50,7 @@ export const GlobalsContentSchema = z.object({
     otherServicesTitle: Text.default('Les autres formules'),
     compareCurrentLabel: Text.default('Formule consultée'),
     privacyLabel: Text.default('Confidentialité'),
+    legalLabel: Text.default('Mentions légales'),
   }),
 })
 

@@ -10,6 +10,7 @@ type FooterProps = {
   followLabel: string
   copyright: string
   privacyLabel: string
+  legalLabel: string
 }
 
 export default function Footer({
@@ -18,6 +19,7 @@ export default function Footer({
   followLabel,
   copyright,
   privacyLabel,
+  legalLabel,
 }: FooterProps) {
   return (
     <footer className="grid-layout col-span-full bg-black">
@@ -60,6 +62,13 @@ export default function Footer({
               className="underline-offset-2 transition-colors duration-500 hover:text-white hover:underline"
             >
               {privacyLabel}
+            </Link>
+            {' · '}
+            <Link
+              href="/legal"
+              className="underline-offset-2 transition-colors duration-500 hover:text-white hover:underline"
+            >
+              {legalLabel}
             </Link>
           </p>
         </div>

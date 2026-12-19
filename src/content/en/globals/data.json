@@ -88,6 +88,7 @@
     "closedLabel": "Registration closed",
     "otherServicesTitle": "Other plans",
     "compareCurrentLabel": "The one you're viewing",
-    "privacyLabel": "Privacy"
+    "privacyLabel": "Privacy",
+    "legalLabel": "Legal notice"
   }
 }

@@ -16,6 +16,7 @@ import {
   contactSection,
   homeSection,
   privacySection,
+  legalSection,
   servicesSection,
 } from './markdown'
 import { serverEnv } from './env'
@@ -64,6 +65,7 @@ export async function buildLlmsTxt() {
     ),
     `- [Contact](${pageUrl(L, '/contact')}) : formulaire et e-mail`,
     `- [Confidentialité](${pageUrl(L, '/privacy')}) : données collectées et droits (RGPD)`,
+    `- [Mentions légales](${pageUrl(L, '/legal')}) : éditeur et hébergeur du site`,
     '',
     '## Prestations et tarifs',
     '',
@@ -106,6 +108,7 @@ async function localeFullMd(L: Locale) {
     servicesSection(L),
     contactSection(L),
     privacySection(L),
+    legalSection(L),
   ])
   return parts.join('\n')
 }

@@ -97,6 +97,7 @@ export default async function RootLayout({
                 followLabel={g.followLabel}
                 copyright={g.copyright}
                 privacyLabel={g.ui.privacyLabel}
+                legalLabel={g.ui.legalLabel}
               />
             </div>
           </MotionProvider>

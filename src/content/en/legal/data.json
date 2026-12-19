@@ -1,0 +1,48 @@
+{
+  "hero": {
+    "cover": {
+      "desktop": "/seed/contact/contact_hero.jpg",
+      "mobile": "/seed/contact/contact_hero_mobile.jpg"
+    }
+  },
+  "kicker": "LEGAL NOTICE",
+  "title": "LEGAL NOTICE",
+  "intro": "Information about the publisher and the host of jaydoesitall.com.",
+  "updatedAt": "19/12/2026",
+  "updatedLabel": "Last updated",
+  "sections": [
+    {
+      "title": "Publisher",
+      "paragraphs": [
+        "jaydoesitall.com is published by Jérémie Seck, a sports coach based in Paris, working under the name Jay Doesitall.",
+        "Contact: jaydoesitall95@gmail.com."
+      ]
+    },
+    {
+      "title": "Publication director",
+      "paragraphs": ["Jérémie Seck."]
+    },
+    {
+      "title": "Hosting",
+      "paragraphs": [
+        "The website is hosted by Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, United States (vercel.com)."
+      ]
+    },
+    {
+      "title": "Intellectual property",
+      "paragraphs": [
+        "The texts, photos, videos and logo on this website belong to Jérémie Seck unless stated otherwise. Any reproduction, even partial, without written permission is prohibited."
+      ]
+    },
+    {
+      "title": "Personal data",
+      "paragraphs": [
+        "The data sent through the contact form and how it is handled are described on the Privacy page."
+      ]
+    }
+  ],
+  "seo": {
+    "title": "Legal notice | Jay Doesitall",
+    "description": "Legal notice for jaydoesitall.com: publisher, publication director and host."
+  }
+}

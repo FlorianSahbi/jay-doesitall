@@ -9,6 +9,7 @@ import {
   getGlobalsContent,
   getHomePageContent,
   getPrivacyPageContent,
+  getLegalPageContent,
   getServiceContent,
   getServices,
   getServicesPageContent,
@@ -151,10 +152,13 @@ export async function contactSection(L: Locale) {
   ].join('\n')
 }
 
-export async function privacySection(L: Locale) {
-  const d = await getPrivacyPageContent(L)
+async function textPageSection(
+  d: Awaited<ReturnType<typeof getPrivacyPageContent>>,
+  L: Locale,
+  path: string,
+) {
   return [
-    `## ${cap(d.kicker)} (${pageUrl(L, '/privacy')})`,
+    `## ${cap(d.kicker)} (${pageUrl(L, path)})`,
     '',
     d.intro,
     '',
@@ -165,6 +169,14 @@ export async function privacySection(L: Locale) {
     ]),
     ...(d.updatedAt ? [`${d.updatedLabel} : ${d.updatedAt}`, ''] : []),
   ].join('\n')
+}
+
+export async function privacySection(L: Locale) {
+  return textPageSection(await getPrivacyPageContent(L), L, '/privacy')
+}
+
+export async function legalSection(L: Locale) {
+  return textPageSection(await getLegalPageContent(L), L, '/legal')
 }
 
 /* ------------------------------------------------------------------ */
@@ -180,6 +192,7 @@ const UI = {
     about: 'À propos',
     contact: 'Contact',
     privacy: 'Confidentialité',
+    legal: 'Mentions légales',
     index: 'Résumé pour les agents (llms.txt)',
     sitemap: 'Plan du site',
     notFoundTitle: 'Page introuvable (404)',
@@ -194,6 +207,7 @@ const UI = {
     about: 'About',
     contact: 'Contact',
     privacy: 'Privacy',
+    legal: 'Legal notice',
     index: 'Summary for agents (llms.txt)',
     sitemap: 'Sitemap',
     notFoundTitle: 'Page not found (404)',
@@ -213,6 +227,7 @@ function navMd(L: Locale) {
     `- [${t.about}](${pageUrl(L, '/about')})`,
     `- [${t.contact}](${pageUrl(L, '/contact')})`,
     `- [${t.privacy}](${pageUrl(L, '/privacy')})`,
+    `- [${t.legal}](${pageUrl(L, '/legal')})`,
     `- [${t.other}](${pageUrl(other)})`,
     `- [${t.index}](${SITE_URL}/llms.txt)`,
     `- [${t.sitemap}](${SITE_URL}/sitemap.xml)`,
@@ -272,6 +287,7 @@ export async function resolveMarkdown(
       if (page === 'services') return ok(UI[L].services, servicesSection(L))
       if (page === 'contact') return ok(UI[L].contact, contactSection(L))
       if (page === 'privacy') return ok(UI[L].privacy, privacySection(L))
+      if (page === 'legal') return ok(UI[L].legal, legalSection(L))
     } else if (page === 'services') {
       const content = await getServiceContent(slug, L)
       if (content) {

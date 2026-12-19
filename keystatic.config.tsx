@@ -175,6 +175,7 @@ const globals = (lang: Lang) =>
             'Mention de la formule consultée (comparateur)',
           ),
           privacyLabel: text('Lien « Confidentialité » (pied de page)'),
+          legalLabel: text('Lien « Mentions légales » (pied de page)'),
         },
         { label: 'Libellés d’interface' },
       ),
@@ -632,10 +633,10 @@ const storage: Config['storage'] =
       ? { kind: 'cloud' }
       : { kind: 'local' }
 
-const privacy = (lang: Lang) =>
+const textPage = (key: string, name: string) => (lang: Lang) =>
   singleton({
-    label: `Confidentialité (${LANG_LABEL[lang]})`,
-    path: pagePath(lang, 'privacy'),
+    label: `${name} (${LANG_LABEL[lang]})`,
+    path: pagePath(lang, key),
     format: { data: 'json' },
     schema: {
       hero: fields.object(
@@ -660,6 +661,9 @@ const privacy = (lang: Lang) =>
       seo: seo(),
     },
   })
+
+const privacy = textPage('privacy', 'Confidentialité')
+const legal = textPage('legal', 'Mentions légales')
 
 const byLang = <T,>(make: (l: Lang) => T, key: string) =>
   Object.fromEntries(LANGS.map((l) => [`${key}_${l}`, make(l)])) as Record<
@@ -687,6 +691,7 @@ export default config({
           `servicesIndex_${l}`,
           `contact_${l}`,
           `privacy_${l}`,
+          `legal_${l}`,
           '---',
           `globals_${l}`,
         ],
@@ -701,5 +706,6 @@ export default config({
     ...byLang(servicesIndex, 'servicesIndex'),
     ...byLang(contact, 'contact'),
     ...byLang(privacy, 'privacy'),
+    ...byLang(legal, 'legal'),
   },
 })

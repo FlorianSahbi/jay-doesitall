@@ -69,6 +69,9 @@ export const getContactPageContent = cache(
 export const getPrivacyPageContent = cache(
   page('privacy', PrivacyPageContentSchema),
 )
+export const getLegalPageContent = cache(
+  page('legal', PrivacyPageContentSchema),
+)
 export const getServicesPageContent = cache(
   page('services', ServicesIndexContentSchema),
 )

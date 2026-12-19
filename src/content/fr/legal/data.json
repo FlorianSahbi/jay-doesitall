@@ -1,0 +1,48 @@
+{
+  "hero": {
+    "cover": {
+      "desktop": "/seed/contact/contact_hero.jpg",
+      "mobile": "/seed/contact/contact_hero_mobile.jpg"
+    }
+  },
+  "kicker": "MENTIONS LÉGALES",
+  "title": "MENTIONS LÉGALES",
+  "intro": "Informations sur l'éditeur et l'hébergeur du site jaydoesitall.com.",
+  "updatedAt": "19/12/2026",
+  "updatedLabel": "Dernière mise à jour",
+  "sections": [
+    {
+      "title": "Éditeur du site",
+      "paragraphs": [
+        "Le site jaydoesitall.com est édité par Jérémie Seck, coach sportif à Paris, qui exerce sous le nom Jay Doesitall.",
+        "Contact : jaydoesitall95@gmail.com."
+      ]
+    },
+    {
+      "title": "Directeur de la publication",
+      "paragraphs": ["Jérémie Seck."]
+    },
+    {
+      "title": "Hébergement",
+      "paragraphs": [
+        "Le site est hébergé par Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis (vercel.com)."
+      ]
+    },
+    {
+      "title": "Propriété intellectuelle",
+      "paragraphs": [
+        "Les textes, photos, vidéos et le logo de ce site appartiennent à Jérémie Seck, sauf mention contraire. Toute reproduction, même partielle, sans autorisation écrite est interdite."
+      ]
+    },
+    {
+      "title": "Données personnelles",
+      "paragraphs": [
+        "Les données envoyées par le formulaire de contact et leur traitement sont décrits dans la page Confidentialité."
+      ]
+    }
+  ],
+  "seo": {
+    "title": "Mentions légales | Jay Doesitall",
+    "description": "Mentions légales du site jaydoesitall.com : éditeur, directeur de la publication et hébergeur."
+  }
+}
