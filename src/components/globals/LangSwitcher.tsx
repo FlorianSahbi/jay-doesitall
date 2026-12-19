@@ -5,7 +5,10 @@ import { useMemo } from 'react'
 import { useLocale } from 'next-intl'
 import { Link, usePathname } from '@/i18n/navigation'
 
-/** Libellé dans la langue cible, comme le veut l'usage pour un sélecteur de langue. */
+/**
+ * Libellé dans la langue cible, comme le veut l'usage pour un sélecteur de langue.
+ * Le nom accessible commence par le texte affiché (« EN ») : WCAG 2.5.3.
+ */
 const SWITCH_LABEL: Record<string, string> = {
   fr: 'Version française',
   en: 'English version',
@@ -31,7 +34,7 @@ export default function LangSwitcher({ className }: { className?: string }) {
       href={href}
       locale={otherLocale}
       scroll={false}
-      aria-label={SWITCH_LABEL[otherLocale]}
+      aria-label={`${otherLocale.toUpperCase()}, ${SWITCH_LABEL[otherLocale]}`}
       lang={otherLocale}
       hrefLang={otherLocale}
       className={finalClassName}

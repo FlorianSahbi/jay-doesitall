@@ -3,13 +3,16 @@ import type { Metadata } from 'next'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
+import CompareTable from '@/components/services/CompareTable'
 import FormulaCard from '@/components/services/FormulaCard'
+import OtherServices from '@/components/services/OtherServices'
 import StickyHeroSection from '@/components/shared/StickyHeroSection'
 import JsonLd from '@/components/seo/JsonLd'
 import { Reveal, Stagger, StaggerItem } from '@/components/motion'
 import {
   getGlobalsContent,
   getServiceContent,
+  getServices,
   getServicesPageContent,
   listServiceSlugs,
   visibleService,
@@ -54,10 +57,11 @@ export default async function ServiceSlugPage({ params }: Props) {
   const lang = normalizeLocale(raw)
   setRequestLocale(lang)
 
-  const [content, g, index] = await Promise.all([
+  const [content, g, index, services] = await Promise.all([
     getServiceContent(slug, lang),
     getGlobalsContent(lang),
     getServicesPageContent(lang),
+    getServices(lang),
   ])
   if (!content) notFound()
   const s = visibleService(content)
@@ -116,7 +120,24 @@ export default async function ServiceSlugPage({ params }: Props) {
           ))}
         </Stagger>
 
-        <Reveal className="mt-10 flex justify-center">
+        <Reveal>
+          <CompareTable
+            services={services}
+            labels={index.compare}
+            currentSlug={slug}
+            currentLabel={g.ui.compareCurrentLabel}
+          />
+        </Reveal>
+
+        <OtherServices
+          services={services.filter((o) => o.slug !== slug)}
+          title={g.ui.otherServicesTitle}
+          closedLabel={g.ui.closedLabel}
+          previousLabel={g.ui.previousLabel}
+          nextLabel={g.ui.nextLabel}
+        />
+
+        <Reveal className="mt-16 flex justify-center">
           <Link href="/services" className="link-black text-cta-l">
             {g.ui.backToServices}
           </Link>

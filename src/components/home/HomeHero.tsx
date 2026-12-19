@@ -1,8 +1,9 @@
 // @path: src/components/home/HomeHero.tsx
 'use client'
 
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { m, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import type { HomeHeroContent } from '@/content/schemas/home'
 import SplitText from '@/components/motion/SplitText'
@@ -22,6 +23,20 @@ type HomeHeroProps = {
 export default function HomeHero({ data, videoSources }: HomeHeroProps) {
   const ref = useRef<HTMLElement | null>(null)
   const reduce = useReducedMotion()
+  // La vidéo ne se charge qu'une fois la page chargée : elle ne dispute plus
+  // la bande passante à l'image d'attente, qui fait le LCP.
+  const [loadVideo, setLoadVideo] = useState(false)
+  useEffect(() => {
+    const start = () => {
+      const idle =
+        window.requestIdleCallback ??
+        ((cb: () => void) => window.setTimeout(cb, 200))
+      idle(() => setLoadVideo(true))
+    }
+    if (document.readyState === 'complete') start()
+    else window.addEventListener('load', start, { once: true })
+    return () => window.removeEventListener('load', start)
+  }, [])
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -45,20 +60,37 @@ export default function HomeHero({ data, videoSources }: HomeHeroProps) {
             className="absolute inset-0"
             style={reduce ? undefined : { scale: videoScale, y: videoY }}
           >
-            <video
-              className="absolute h-full w-full object-cover"
-              poster={data.backgroundImage}
-              preload="metadata"
-              autoPlay
-              muted
-              playsInline
-              loop
-              aria-hidden="true"
-            >
-              {videoSources.map((v) => (
-                <source key={v.src} src={v.src} type={v.type} media={v.media} />
-              ))}
-            </video>
+            {/* Image d'attente servie par next/image (AVIF/WebP, préchargée) : c'est elle qui
+                fait le LCP, la vidéo la recouvre dès sa première image. */}
+            <Image
+              src={data.backgroundImage}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              quality={75}
+              className="object-cover"
+            />
+            {loadVideo && (
+              <video
+                className="absolute h-full w-full object-cover"
+                preload="auto"
+                autoPlay
+                muted
+                playsInline
+                loop
+                aria-hidden="true"
+              >
+                {videoSources.map((v) => (
+                  <source
+                    key={v.src}
+                    src={v.src}
+                    type={v.type}
+                    media={v.media}
+                  />
+                ))}
+              </video>
+            )}
             <div className="absolute inset-0 bg-black/25" />
           </m.div>
         </div>

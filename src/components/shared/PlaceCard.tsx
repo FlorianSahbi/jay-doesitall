@@ -36,7 +36,7 @@ export default function PlaceCard({
       <div className="mt-6 space-y-6">
         {sections.map((s, i) => (
           <div key={i}>
-            <h4 className="text-title-3 uppercase">{s.title}</h4>
+            <h3 className="text-title-3 uppercase">{s.title}</h3>
             {s.subtitle.href ? (
               <a
                 href={s.subtitle.href}

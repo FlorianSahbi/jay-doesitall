@@ -5,5 +5,5 @@ import { routing } from './i18n/routing'
 export default createMiddleware(routing)
 
 export const config = {
-  matcher: '/((?!api|keystatic|trpc|_next|_vercel|.*\\..*).*)',
+  matcher: '/((?!api|keystatic|trpc|_next|_vercel|icon|apple-icon|.*\\..*).*)',
 }

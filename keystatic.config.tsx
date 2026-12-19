@@ -164,6 +164,12 @@ const globals = (lang: Lang) =>
           extrasLabel: text('Mention « En plus »'),
           detailsLabel: text('Lien « Voir le détail » (formules)'),
           closedLabel: text('Mention « Inscriptions closes »'),
+          otherServicesTitle: text(
+            'Titre des encarts « Les autres formules » (bas des pages prestation)',
+          ),
+          compareCurrentLabel: text(
+            'Mention de la formule consultée (comparateur)',
+          ),
         },
         { label: 'Libellés d’interface' },
       ),

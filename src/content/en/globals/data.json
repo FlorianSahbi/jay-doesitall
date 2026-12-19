@@ -84,6 +84,8 @@
     "includedLabel": "What’s included",
     "extrasLabel": "Extra",
     "detailsLabel": "See details",
-    "closedLabel": "Registration closed"
+    "closedLabel": "Registration closed",
+    "otherServicesTitle": "Other plans",
+    "compareCurrentLabel": "The one you're viewing"
   }
 }

@@ -1,4 +1,5 @@
 // @path: src/components/services/CompareTable.tsx
+import { Link } from '@/i18n/navigation'
 import type {
   ServiceContent,
   ServicesIndexContent,
@@ -7,12 +8,20 @@ import type {
 type Props = {
   services: ServiceContent[]
   labels: ServicesIndexContent['compare']
+  /** Prestation consultée : ses lignes sont mises en avant, les autres mènent à leur page. */
+  currentSlug?: string
+  currentLabel?: string
 }
 
 /** Tableau comparatif des formules, de la moins chère à la plus chère. */
-export default function CompareTable({ services, labels: l }: Props) {
+export default function CompareTable({
+  services,
+  labels: l,
+  currentSlug,
+  currentLabel,
+}: Props) {
   const rows = services
-    .flatMap((s) => s.plans)
+    .flatMap((s) => s.plans.map((p) => ({ ...p, slug: s.slug })))
     .filter((p) => Object.values(p.compare).some(Boolean))
     .sort(
       (a, b) =>
@@ -40,26 +49,44 @@ export default function CompareTable({ services, labels: l }: Props) {
             </tr>
           </thead>
           <tbody>
-            {rows.map((p) => (
-              <tr
-                key={p.title}
-                className="hover:bg-yellow/15 border-b border-black/10 align-top transition-colors duration-500"
-              >
-                <th
-                  scope="row"
-                  className="text-body-s-bold py-4 pr-4 uppercase"
+            {rows.map((p) => {
+              const current =
+                currentSlug !== undefined && p.slug === currentSlug
+              return (
+                <tr
+                  key={`${p.slug}-${p.title}`}
+                  aria-current={current ? 'true' : undefined}
+                  className={`border-b border-black/10 align-top transition-colors duration-500 ${
+                    current ? 'bg-yellow/40' : 'hover:bg-yellow/15'
+                  }`}
                 >
-                  {p.title}
-                </th>
-                <td className="px-4 py-4 font-bold whitespace-nowrap">
-                  {p.price}
-                </td>
-                <td className="px-4 py-4">{p.compare.commitment}</td>
-                <td className="px-4 py-4">{p.compare.followUp}</td>
-                <td className="px-4 py-4">{p.compare.contact}</td>
-                <td className="px-4 py-4">{p.compare.seats}</td>
-              </tr>
-            ))}
+                  <th
+                    scope="row"
+                    className={`text-body-s-bold py-4 pr-4 uppercase ${current ? 'pl-4' : ''}`}
+                  >
+                    {currentSlug && !current ? (
+                      <Link href={`/services/${p.slug}`} className="btn-link">
+                        {p.title}
+                      </Link>
+                    ) : (
+                      p.title
+                    )}
+                    {current && currentLabel && (
+                      <span className="text-caption mt-1 block normal-case">
+                        {currentLabel}
+                      </span>
+                    )}
+                  </th>
+                  <td className="px-4 py-4 font-bold whitespace-nowrap">
+                    {p.price}
+                  </td>
+                  <td className="px-4 py-4">{p.compare.commitment}</td>
+                  <td className="px-4 py-4">{p.compare.followUp}</td>
+                  <td className="px-4 py-4">{p.compare.contact}</td>
+                  <td className="px-4 py-4">{p.compare.seats}</td>
+                </tr>
+              )
+            })}
           </tbody>
         </table>
       </div>

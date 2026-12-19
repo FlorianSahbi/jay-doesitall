@@ -45,6 +45,8 @@ export const GlobalsContentSchema = z.object({
     extrasLabel: Text.default('En plus'),
     detailsLabel: Text.default('Voir le détail'),
     closedLabel: Text.default('Inscriptions closes'),
+    otherServicesTitle: Text.default('Les autres formules'),
+    compareCurrentLabel: Text.default('Formule consultée'),
   }),
 })
 

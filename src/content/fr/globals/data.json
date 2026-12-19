@@ -84,6 +84,8 @@
     "includedLabel": "Ce qui est inclus",
     "extrasLabel": "En plus",
     "detailsLabel": "Voir le détail",
-    "closedLabel": "Inscriptions closes"
+    "closedLabel": "Inscriptions closes",
+    "otherServicesTitle": "Les autres formules",
+    "compareCurrentLabel": "Formule consultée"
   }
 }
