@@ -1,7 +1,7 @@
 /* Même rendu visuel, composition simplifiée */
 
 @utility btn {
-  @apply text-cta-s lg:text-cta-l inline-flex cursor-pointer items-center justify-center rounded-[var(--radius-sm)] px-4 py-[14px] font-sans font-bold transition select-none lg:rounded-[var(--radius-md)] lg:px-6 lg:py-[16px];
+  @apply text-cta-s lg:text-cta-l inline-flex cursor-pointer items-center justify-center rounded-[var(--radius-sm)] px-4 py-[14px] font-sans font-bold transition duration-500 ease-out select-none lg:rounded-[var(--radius-md)] lg:px-6 lg:py-[16px];
 }
 
 /* FILL */

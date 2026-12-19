@@ -1,6 +1,6 @@
 {
   "hero": {
-    "backgroundImage": "/seed/home/home_hero.png",
+    "backgroundImage": "/seed/home/home_hero_poster.jpg",
     "backgroundVideo": "/seed/home/home_hero_video.mp4",
     "imageAlt": "Hero background",
     "title": "JAY DOESITALL",
@@ -12,24 +12,18 @@
       "ctaLabel": "LEARN MORE ABOUT ME"
     }
   },
+  "marquee": [
+    "Personal trainer",
+    "Running",
+    "Marathon",
+    "Hyrox",
+    "Strength",
+    "Paris & online"
+  ],
   "services": {
     "title": "MY SERVICES",
     "ctaLabel": "Discover",
-    "ctaHref": "/services",
-    "cards": [
-      {
-        "href": "/services/coaching",
-        "title": "PERSONALIZED COACHING",
-        "ctaLabel": "View program",
-        "cover": "/seed/home/home_coaching.png"
-      },
-      {
-        "href": "/services/running",
-        "title": "RUNNING PROGRAMS",
-        "ctaLabel": "View program",
-        "cover": "/seed/home/home_running.png"
-      }
-    ]
+    "ctaHref": "/services"
   },
   "testimonials": {
     "title": "TRUSTED BY",
@@ -58,7 +52,7 @@
   },
   "whyMe": {
     "title": "WHY CHOOSE ME?",
-    "backgroundImage": "/seed/home/home_why_me_cover.png",
+    "backgroundImage": "/seed/home/home_why_me_cover.webp",
     "backgroundAlt": "Why section background",
     "ctaLabel": "BOOK COACHING!",
     "items": [
@@ -83,5 +77,9 @@
         "desc": "I consider your life, not just your training."
       }
     ]
+  },
+  "seo": {
+    "title": "Jay Doesitall – Personal Trainer & Running Coach",
+    "description": "Personal training and running coaching in Paris & online. Tailor-made programs, injury prevention and sustainable performance."
   }
 }

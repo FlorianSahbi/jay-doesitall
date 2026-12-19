@@ -23,12 +23,12 @@ export default function NavHeader({
     <header
       className={[
         'fixed inset-x-0 top-0 z-[1000]',
-        'transition-all duration-300 will-change-transform',
+        'transition-all duration-500 ease-out will-change-transform',
         hidden ? '-translate-y-full' : 'translate-y-0',
         scrolled ? 'bg-white shadow-sm' : 'bg-transparent',
       ].join(' ')}
     >
-      <div className="grid-layout grid items-center py-6 transition-colors duration-300">
+      <div className="grid-layout animate-header-in grid items-center py-6 transition-colors duration-300">
         <div className="col-span-4 col-start-2 flex items-center justify-between md:col-span-12 md:col-start-2">
           <Link
             href="/"

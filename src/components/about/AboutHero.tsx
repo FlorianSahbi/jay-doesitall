@@ -1,63 +1,34 @@
 // @path: src/components/about/AboutHero.tsx
-'use client'
-
-import Image from 'next/image'
-import { useEffect, useRef, useState } from 'react'
-import type { AboutHeroContent } from '@/content/types/about'
+import type { AboutHeroContent } from '@/content/schemas/about'
+import type { KeywordLink } from '@/content/schemas/globals'
 import { linkifyKeywords } from '@/lib/linkifyKeywords'
+import CoverImage from '@/components/shared/CoverImage'
+import SplitText from '@/components/motion/SplitText'
+import { ParallaxMedia, Reveal, ScrollTextReveal } from '@/components/motion'
 
-type Props = { data: AboutHeroContent }
+type Props = { data: AboutHeroContent; keywordLinks: KeywordLink[] }
 
-export default function AboutHero({ data }: Props) {
-  const sectionRef = useRef<HTMLDivElement | null>(null)
-  const [imgOpacity, setImgOpacity] = useState(1)
+export default function AboutHero({ data, keywordLinks }: Props) {
   const overlap =
     typeof data.overlap === 'number' ? `${data.overlap}px` : data.overlap
 
-  useEffect(() => {
-    // const onScroll = () => {
-    //   const el = sectionRef.current
-    //   if (!el) return
-    //   const rect = el.getBoundingClientRect()
-    //   const fadeDist = Math.max(1, window.innerHeight * 0.18)
-    //   const progress = Math.min(Math.max(-rect.top / fadeDist, 0), 1)
-    //   setImgOpacity(1 - progress)
-    // }
-    // onScroll()
-    // window.addEventListener('scroll', onScroll, { passive: true })
-    // return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
   return (
-    <section
-      ref={sectionRef}
-      className="grid-layout relative col-span-full bg-black text-white"
-    >
-      <div className="absolute h-[600px] w-full md:h-[100%]">
-        <Image
-          src={data.coverMobile}
-          alt={data.title}
-          fill
-          priority
-          sizes="100vw"
-          className="block object-cover md:hidden"
-        />
-        <Image
-          src={data.cover}
-          alt={data.title}
-          fill
-          priority
-          sizes="100vw"
-          className="m-[auto] hidden max-w-370 object-cover object-top md:block"
-        />
+    <section className="grid-layout relative col-span-full overflow-hidden bg-black text-white">
+      <div className="absolute h-[600px] w-full md:h-full">
+        <ParallaxMedia strength={6} scale={1.1} className="animate-ken-burns">
+          <CoverImage
+            desktop={data.cover}
+            mobile={data.coverMobile}
+            alt={data.title}
+            priority
+            className="m-auto object-top md:max-w-370"
+          />
+        </ParallaxMedia>
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black to-transparent" />
       </div>
-      <div
-        className="pointer-events-none top-0 z-0 col-span-full transition-opacity duration-500"
-        style={{ opacity: imgOpacity }}
-      >
-        <div className="relative h-[400px] max-h-[1080px] w-full md:h-[84vh] lg:h-[800px]">
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3" />
-        </div>
+
+      <div className="pointer-events-none col-span-full">
+        <div className="relative h-[400px] max-h-[1080px] w-full md:h-[84vh] lg:h-[800px]" />
       </div>
 
       <div className="col-span-4 col-start-2 md:col-span-12 md:col-start-2 lg:col-span-8 lg:col-start-4 xl:col-span-4 xl:col-start-6">
@@ -65,33 +36,50 @@ export default function AboutHero({ data }: Props) {
           className="relative z-10 pb-20 lg:pb-32"
           style={{ marginTop: `calc(-1 * ${overlap})` }}
         >
-          <p className="text-caption text-yellow mb-2">{data.kicker}</p>
+          <p
+            className="text-caption text-yellow animate-intro mb-2"
+            style={{ ['--d' as string]: '300ms' }}
+          >
+            {data.kicker}
+          </p>
 
-          <h1 className="text-title-1 md:text-display-s lg:text-display-xl mb-6 leading-tight">
-            {data.title}
-          </h1>
+          <SplitText
+            as="h1"
+            text={data.title}
+            className="text-title-1 md:text-display-s lg:text-display-xl mb-6 block leading-tight"
+            delay={450}
+            step={22}
+          />
 
           <div>
             {data.paragraphs.map((p, i) => (
-              <p
-                key={i}
-                className="text-body-s-reg lg:text-body-l-reg mt-4 leading-relaxed"
-              >
-                {p}
-              </p>
+              <Reveal key={i} delay={i * 0.08}>
+                <p className="text-body-s-reg lg:text-body-l-reg mt-4 leading-relaxed">
+                  {p}
+                </p>
+              </Reveal>
             ))}
           </div>
 
           <div className="mt-16 text-center lg:mt-20">
-            <p className="text-caption mb-2 text-white">{data.credo.kicker}</p>
+            <Reveal>
+              <p className="text-caption mb-2 text-white">
+                {data.credo.kicker}
+              </p>
+            </Reveal>
 
-            <h2 className="text-display-s lg:text-display-xl text-yellow mb-16 justify-self-center text-center lg:mb-20 lg:max-w-9/12">
-              {data.credo.title}
-            </h2>
+            <ScrollTextReveal
+              as="h2"
+              text={data.credo.title}
+              dim={0.12}
+              className="text-display-s lg:text-display-xl text-yellow mx-auto mb-16 text-center lg:mb-20 lg:max-w-9/12"
+            />
 
-            <p className="text-body-l-reg text-white">
-              {linkifyKeywords(data.credo.text)}
-            </p>
+            <Reveal>
+              <p className="text-body-l-reg text-white">
+                {linkifyKeywords(data.credo.text, keywordLinks)}
+              </p>
+            </Reveal>
           </div>
         </div>
       </div>

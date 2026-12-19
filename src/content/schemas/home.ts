@@ -1,65 +1,37 @@
 // @path: src/content/schemas/home.ts
 import { z } from 'zod'
-
-const ImageSrc = z.string().min(1, 'image src required')
-
-export const HomeHeroSchema = z.object({
-  backgroundImage: ImageSrc,
-  backgroundVideo: z.string().min(1),
-  imageAlt: z.string().min(1),
-  title: z.string().min(1),
-  subtitle: z.string().min(1),
-  ctaLabel: z.string().min(1),
-  about: z.object({
-    kicker: z.string().min(1),
-    text: z.string().min(1),
-    ctaLabel: z.string().min(1),
-  }),
-})
-
-export const HomeServiceCardSchema = z.object({
-  href: z.string().min(1),
-  title: z.string().min(1),
-  cover: ImageSrc,
-  ctaLabel: z.string().min(1),
-})
-
-export const HomeServicesSchema = z.object({
-  title: z.string().min(1),
-  ctaLabel: z.string().min(1),
-  ctaHref: z.string().min(1),
-  cards: z.array(HomeServiceCardSchema).min(1, 'at least one service card'),
-})
-
-export const HomeTestimonialItemSchema = z.object({
-  text: z.string().min(1),
-  author: z.string().min(1),
-})
-
-export const HomeTestimonialsSchema = z.object({
-  title: z.string().min(1),
-  items: z.array(HomeTestimonialItemSchema).min(1, 'at least one testimonial'),
-})
-
-export const HomeWhyMeItemSchema = z.object({
-  num: z.string().min(1),
-  title: z.string().min(1),
-  desc: z.string().min(1),
-})
-
-export const HomeWhyMeSchema = z.object({
-  title: z.string().min(1),
-  backgroundImage: ImageSrc,
-  backgroundAlt: z.string().min(1),
-  ctaLabel: z.string().min(1),
-  items: z.array(HomeWhyMeItemSchema).min(1, 'at least one reason'),
-})
+import { ImageSrc, SeoSchema, Text } from './common'
 
 export const HomePageContentSchema = z.object({
-  hero: HomeHeroSchema,
-  services: HomeServicesSchema,
-  testimonials: HomeTestimonialsSchema,
-  whyMe: HomeWhyMeSchema,
+  hero: z.object({
+    backgroundImage: ImageSrc,
+    backgroundVideo: Text,
+    imageAlt: Text,
+    title: Text,
+    subtitle: Text,
+    ctaLabel: Text,
+    about: z.object({ kicker: Text, text: Text, ctaLabel: Text }),
+  }),
+  /** Mots du bandeau défilant entre le hero et les prestations (vide = masqué). */
+  marquee: z.array(z.string().min(1)).default([]),
+  services: z.object({ title: Text, ctaLabel: Text, ctaHref: Text }),
+  testimonials: z.object({
+    title: Text,
+    items: z
+      .array(z.object({ text: Text, author: z.string().trim().min(1) }))
+      .min(1),
+  }),
+  whyMe: z.object({
+    title: Text,
+    backgroundImage: ImageSrc,
+    backgroundAlt: Text,
+    ctaLabel: Text,
+    items: z.array(z.object({ num: Text, title: Text, desc: Text })).min(1),
+  }),
+  seo: SeoSchema,
 })
 
 export type HomePageContent = z.infer<typeof HomePageContentSchema>
+export type HomeHeroContent = HomePageContent['hero']
+export type HomeTestimonialsContent = HomePageContent['testimonials']
+export type HomeWhyMeContent = HomePageContent['whyMe']

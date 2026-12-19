@@ -1,0 +1,65 @@
+{
+  "title": "Plans d’entraînement",
+  "order": 92,
+  "published": false,
+  "showOnHome": true,
+  "kicker": "Prestations",
+  "description": "Programmes de 3 mois adaptés à ton niveau et tes objectifs.",
+  "card": {
+    "title": "PROGRAMMES RUNNING",
+    "cover": "/seed/prestations/fr/running/card/cover.png",
+    "ctaLabel": "Voir le programme"
+  },
+  "hero": {
+    "cover": {
+      "desktop": "/seed/prestations/fr/running/hero/cover/desktop.png",
+      "mobile": "/seed/prestations/fr/running/hero/cover/mobile.png"
+    }
+  },
+  "plans": [
+    {
+      "type": "Plan",
+      "title": "10 km",
+      "features": [
+        "3 mois / 12 semaines de plan structurées",
+        "Incluant progressivité et variations jusqu'a l'objectif",
+        "Sans accompagnement ou personnalisation"
+      ],
+      "price": "69€",
+      "priceAmount": 69,
+      "priceUnit": "once",
+      "highlighted": false
+    },
+    {
+      "type": "Plan",
+      "title": "Semi-marathon",
+      "features": [
+        "3 mois / 12 semaines de plan structurées",
+        "Incluant progressivité et variations jusqu'a l'objectif",
+        "Sans accompagnement ou personnalisation"
+      ],
+      "price": "89€",
+      "priceAmount": 89,
+      "priceUnit": "once",
+      "highlighted": false
+    },
+    {
+      "type": "Plan",
+      "title": "Marathon",
+      "features": [
+        "3 mois / 12 semaines de plan structurées",
+        "Incluant progressivité et variations jusqu'a l'objectif",
+        "Sans accompagnement ou personnalisation"
+      ],
+      "price": "109€",
+      "priceAmount": 109,
+      "priceUnit": "once",
+      "highlighted": false
+    }
+  ],
+  "ctaLabel": "Réserver un coaching !",
+  "seo": {
+    "title": "Plans d’entraînement - 10 km, Semi, Marathon (3 mois)",
+    "description": "Plans de 3 mois selon ton niveau : 10 km 69€, semi 89€, marathon 109€. Orientés chrono visé."
+  }
+}

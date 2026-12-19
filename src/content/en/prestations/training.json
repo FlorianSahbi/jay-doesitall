@@ -1,0 +1,52 @@
+{
+  "title": "Training",
+  "order": 4,
+  "published": true,
+  "showOnHome": true,
+  "kicker": "Services",
+  "description": "No race in sight, just the urge to move regularly and stay fit all year? This plan gives you a simple framework to train consistently.",
+  "card": {
+    "title": "TRAINING",
+    "cover": "/seed/prestations/en/training/card/cover.jpg",
+    "ctaLabel": "See the plan"
+  },
+  "hero": {
+    "cover": {
+      "desktop": "/seed/prestations/en/training/hero/cover/desktop.jpg",
+      "mobile": "/seed/prestations/en/training/hero/cover/mobile.jpg"
+    }
+  },
+  "plans": [
+    {
+      "type": "",
+      "tagline": "No commitment",
+      "title": "Training",
+      "features": [
+        "A monthly training plan tailored to your level and availability",
+        "1 check-in per month to review and adjust",
+        "Answers to your questions within 24 hours"
+      ],
+      "extras": [],
+      "note": "",
+      "tip": "",
+      "price": "€80/month",
+      "priceAmount": 80,
+      "priceUnit": "month",
+      "highlighted": false,
+      "ctaLabel": "Get started",
+      "availableUntil": "",
+      "hidden": false,
+      "compare": {
+        "commitment": "None",
+        "followUp": "1 check-in per month",
+        "contact": "Reply within 24 hours",
+        "seats": "Unlimited"
+      }
+    }
+  ],
+  "ctaLabel": "Get started",
+  "seo": {
+    "title": "Training - monthly training plan, €80/month",
+    "description": "A monthly training plan tailored to your level, a monthly check-in and answers within 24 hours to stay fit all year. €80/month, no commitment."
+  }
+}

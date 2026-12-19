@@ -1,25 +1,24 @@
 {
   "hero": {
     "cover": {
-      "desktop": "/seed/services/services_hero.png",
-      "mobile": "/seed/services/services_hero_mobile.png"
+      "desktop": "/seed/services/services_hero.jpg",
+      "mobile": "/seed/services/services_hero_mobile.jpg"
     }
   },
   "kicker": "SERVICES",
   "title": "PROGRAMS TAILORED TO YOU",
-  "intro": "My programs are fully personalized, focused on sustainable progress, injury prevention and improving overall fitness.",
-  "cards": [
-    {
-      "href": "/services/coaching",
-      "title": "PERSONALIZED COACHING",
-      "ctaLabel": "View program",
-      "cover": "/seed/home_coaching.png"
-    },
-    {
-      "href": "/services/running",
-      "title": "RUNNING PROGRAMS",
-      "ctaLabel": "View program",
-      "cover": "/seed/home_running.png"
-    }
-  ]
+  "intro": "Run faster, nail your half or full marathon, or simply stay fit all year round: every plan is built for you, by a coach who runs too.\n\nBPJEPS-certified coach for 10 years, over 300 people coached, On head coach and 2:41 marathoner: I coach you in Paris and online.",
+  "compare": {
+    "title": "Compare the plans",
+    "formula": "Plan",
+    "price": "Price",
+    "commitment": "Commitment",
+    "followUp": "Follow-up",
+    "contact": "Contact",
+    "seats": "Spots"
+  },
+  "seo": {
+    "title": "Services - Running coaching, Paris Half and Marathon Prep",
+    "description": "Running coaching in Paris and online: Run Coaching €110/month, Paris Half Marathon Prep €100/month, Paris Marathon Prep €120/month, Training €80/month."
+  }
 }

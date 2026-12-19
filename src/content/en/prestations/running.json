@@ -1,0 +1,65 @@
+{
+  "title": "Training plans",
+  "order": 92,
+  "published": false,
+  "showOnHome": true,
+  "kicker": "Services",
+  "description": "3-month programs tailored to your level and goals.",
+  "card": {
+    "title": "RUNNING PROGRAMS",
+    "cover": "/seed/prestations/en/running/card/cover.png",
+    "ctaLabel": "View program"
+  },
+  "hero": {
+    "cover": {
+      "desktop": "/seed/prestations/en/running/hero/cover/desktop.png",
+      "mobile": "/seed/prestations/en/running/hero/cover/mobile.png"
+    }
+  },
+  "plans": [
+    {
+      "type": "Plan",
+      "title": "10K",
+      "features": [
+        "3 months / 12 weeks of structured training plan",
+        "Including gradual progression and variations up to the target goal",
+        "Without coaching support or personalization"
+      ],
+      "price": "€69",
+      "priceAmount": 69,
+      "priceUnit": "once",
+      "highlighted": false
+    },
+    {
+      "type": "Plan",
+      "title": "Half Marathon",
+      "features": [
+        "3 months / 12 weeks of structured training plan",
+        "Including gradual progression and variations up to the target goal",
+        "Without coaching support or personalization"
+      ],
+      "price": "€89",
+      "priceAmount": 89,
+      "priceUnit": "once",
+      "highlighted": false
+    },
+    {
+      "type": "Plan",
+      "title": "Marathon",
+      "features": [
+        "3 months / 12 weeks of structured training plan",
+        "Including gradual progression and variations up to the target goal",
+        "Without coaching support or personalization"
+      ],
+      "price": "€109",
+      "priceAmount": 109,
+      "priceUnit": "once",
+      "highlighted": false
+    }
+  ],
+  "ctaLabel": "Book coaching!",
+  "seo": {
+    "title": "Training Plans - 10K, Half, Marathon (3 months)",
+    "description": "Level-based 3-month plans: 10K €69, Half Marathon €89, Marathon €109. Built for your target time."
+  }
+}

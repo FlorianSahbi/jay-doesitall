@@ -1,46 +1,29 @@
 // @path: src/lib/linkifyKeywords.tsx
 import type { ReactNode } from 'react'
+import type { KeywordLink } from '@/content/schemas/globals'
 
-const KEYWORD_LINKS: Record<string, string> = {
-  Instagram: 'https://www.instagram.com/jay_doesitall',
-  TikTok: 'https://www.tiktok.com/@jayallthewayup',
-  YouTube: 'https://www.youtube.com/@jay_doesitall',
-  On: 'https://www.on.com',
-  Powerbar: 'https://www.powerbar.com',
-}
-
-export function linkifyKeywords(content: ReactNode): ReactNode {
-  if (typeof content !== 'string') {
-    return content
-  }
-
-  const text = content
-
-  const keywords = Object.keys(KEYWORD_LINKS)
-  if (keywords.length === 0) {
-    return text
-  }
-
-  const escaped = keywords
-    .map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+/**
+ * Transforme les mots-clés (Instagram, On, Powerbar…) en liens.
+ * La liste est éditable dans l'admin : Réglages globaux > Liens automatiques.
+ */
+export function linkifyKeywords(text: string, links: KeywordLink[]): ReactNode {
+  if (!links.length) return text
+  const map = new Map(links.map((l) => [l.keyword, l.href]))
+  const escaped = links
+    .map((l) => l.keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
     .join('|')
-
-  const pattern = new RegExp(`(${escaped})`, 'g')
-  const parts = text.split(pattern)
-
-  return parts.map((part, index) => {
-    const href = KEYWORD_LINKS[part]
-    if (!href) {
-      return <span key={index}>{part}</span>
-    }
-
+  // \b évite de transformer « On » à l'intérieur de « Ontario » ou « bonjour ».
+  const parts = text.split(new RegExp(`\\b(${escaped})\\b`, 'g'))
+  return parts.map((part, i) => {
+    const href = map.get(part)
+    if (!href) return part
     return (
       <a
-        key={index}
+        key={i}
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-yellow inline-block font-bold hover:opacity-80"
+        className="text-yellow inline-block font-bold transition-opacity hover:opacity-80"
       >
         {part}
       </a>

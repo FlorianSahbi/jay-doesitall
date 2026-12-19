@@ -7,12 +7,13 @@ import NavHeader from './NavHeader'
 import NavOverlay from './NavOverlay'
 import { OverlayContainer } from 'react-aria'
 import { useScroll, useMotionValueEvent } from 'framer-motion'
-import type { NavMenuItem } from '@/content/types/globals'
+import type { NavMenuItem } from '@/content/schemas/globals'
 
 type NavigationProps = {
   menu: NavMenuItem[]
   openLabel: string
   closeLabel: string
+  navLabel: string
   brand: string
   hideOnScroll?: boolean
 }
@@ -21,13 +22,14 @@ export default function Navigation({
   menu,
   openLabel,
   closeLabel,
+  navLabel,
   brand,
   hideOnScroll = true,
 }: NavigationProps) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
-  const [scrolled, setScrolled] = useState(false) // 👈 nouvel état
+  const [scrolled, setScrolled] = useState(false)
 
   const { scrollY } = useScroll()
   const lastY = useRef(0)
@@ -40,7 +42,7 @@ export default function Navigation({
   }, [scrollY])
 
   useMotionValueEvent(scrollY, 'change', (y) => {
-    // 👇 fond blanc dès qu'on a un peu scroll
+    // Fond blanc dès qu'on a un peu scrollé
     setScrolled(y > 8)
 
     if (!hideOnScroll || open) {
@@ -75,6 +77,8 @@ export default function Navigation({
           <NavOverlay
             menu={menu}
             closeLabel={closeLabel}
+            openLabel={openLabel}
+            navLabel={navLabel}
             onClose={() => setOpen(false)}
           />
         </OverlayContainer>

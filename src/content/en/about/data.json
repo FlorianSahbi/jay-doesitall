@@ -1,7 +1,7 @@
 {
   "hero": {
-    "cover": "/seed/about/about_hero.png",
-    "coverMobile": "/seed/about/about_hero_mobile.png",
+    "cover": "/seed/about/about_hero.jpg",
+    "coverMobile": "/seed/about/about_hero_mobile.webp",
     "kicker": "ABOUT",
     "title": "PERSONAL TRAINER & RUNNING EXPERT",
     "paragraphs": [
@@ -12,7 +12,8 @@
       "kicker": "MY CREDO",
       "title": "“MOVE FORWARD WITH HIGH STANDARD, EVOLVE WITH PLEASURE”",
       "text": "On my social channels (Instagram, TikTok and YouTube), I also share tips, experiences and inspiration to promote a healthy, demanding and accessible approach to sport."
-    }
+    },
+    "overlap": "12vh"
   },
   "reasons": {
     "title": "WHY WORK WITH ME?",
@@ -24,21 +25,66 @@
       "Together, we build a clear, motivating and tailored roadmap so you can move forward with confidence and results."
     ],
     "gallery": [
-      { "src": "/seed/about/about_1.jpg", "alt": "TBD" },
-      { "src": "/seed/about/about_2.jpg", "alt": "TBD" },
-      { "src": "/seed/about/about_3.jpg", "alt": "TBD" },
-      { "src": "/seed/about/about_4.jpg", "alt": "TBD" },
-      { "src": "/seed/about/about_5.jpg", "alt": "TBD" },
-      { "src": "/seed/about/about_6.jpg", "alt": "TBD" },
-      { "src": "/seed/about/about_7.jpg", "alt": "TBD" },
-      { "src": "/seed/about/about_8.jpg", "alt": "TBD" },
-      { "src": "/seed/about/about_9.jpg", "alt": "TBD" },
-      { "src": "/seed/about/about_10.jpg", "alt": "TBD" },
-      { "src": "/seed/about/about_11.jpg", "alt": "TBD" },
-      { "src": "/seed/about/about_12.jpg", "alt": "TBD" },
-      { "src": "/seed/about/about_13.jpg", "alt": "TBD" },
-      { "src": "/seed/about/about_14.jpg", "alt": "TBD" },
-      { "src": "/seed/about/about_15.jpg", "alt": "TBD" }
+      {
+        "src": "/seed/about/about_1.jpg",
+        "alt": "TBD"
+      },
+      {
+        "src": "/seed/about/about_2.jpg",
+        "alt": "TBD"
+      },
+      {
+        "src": "/seed/about/about_3.jpg",
+        "alt": "TBD"
+      },
+      {
+        "src": "/seed/about/about_4.jpg",
+        "alt": "TBD"
+      },
+      {
+        "src": "/seed/about/about_5.jpg",
+        "alt": "TBD"
+      },
+      {
+        "src": "/seed/about/about_6.jpg",
+        "alt": "TBD"
+      },
+      {
+        "src": "/seed/about/about_7.jpg",
+        "alt": "TBD"
+      },
+      {
+        "src": "/seed/about/about_8.jpg",
+        "alt": "TBD"
+      },
+      {
+        "src": "/seed/about/about_9.jpg",
+        "alt": "TBD"
+      },
+      {
+        "src": "/seed/about/about_10.jpg",
+        "alt": "TBD"
+      },
+      {
+        "src": "/seed/about/about_11.jpg",
+        "alt": "TBD"
+      },
+      {
+        "src": "/seed/about/about_12.jpg",
+        "alt": "TBD"
+      },
+      {
+        "src": "/seed/about/about_13.jpg",
+        "alt": "TBD"
+      },
+      {
+        "src": "/seed/about/about_14.jpg",
+        "alt": "TBD"
+      },
+      {
+        "src": "/seed/about/about_15.jpg",
+        "alt": "TBD"
+      }
     ],
     "ctaLabel": "EXPLORE MY SERVICES"
   },
@@ -47,7 +93,7 @@
     "places": [
       {
         "name": "LA MONTGOLFIÈRE",
-        "src": "/seed/about/about_place_1.png",
+        "src": "/seed/about/about_place_1.webp",
         "sections": [
           {
             "title": "LA MONTGOLFIÈRE",
@@ -68,7 +114,7 @@
       },
       {
         "name": "CAPITAL 8",
-        "src": "/seed/about/about_place_2.png",
+        "src": "/seed/about/about_place_2.jpg",
         "sections": [
           {
             "title": "CAPITAL 8",
@@ -82,7 +128,7 @@
       },
       {
         "name": "ANNETTE K",
-        "src": "/seed/about/about_place_3.png",
+        "src": "/seed/about/about_place_3.webp",
         "sections": [
           {
             "title": "ANNETTE K",
@@ -101,15 +147,19 @@
     "intro": "I’m grateful that certain brands are willing to support me in my sporting challenges. I make sure to accept partnerships that align with my values and my vision of sport, and that are connected to my athletic project or my lifestyle.",
     "items": [
       {
-        "imgSrc": "/seed/about/about_partners_1.png",
+        "imgSrc": "/seed/about/about_partners_1.webp",
         "alt": "Partner 1",
         "description": "I have been an On ambassador for 4 years and have also been a running and fitness coach for the brand for the past 2 years. I am convinced by its values, its vision of performance, its design, and its inclusive approach."
       },
       {
-        "imgSrc": "/seed/about/about_partners_2.png",
+        "imgSrc": "/seed/about/about_partners_2.webp",
         "alt": "Partner 2",
         "description": "Powerbar was the first brand to trust me at the very beginning and has supported my sports nutrition for 5 years."
       }
     ]
+  },
+  "seo": {
+    "title": "About Jay Doesitall - Personal Trainer & Running Expert",
+    "description": "Meet Jérémie “Jay” Seck: certified personal trainer and running coach. Vision, values and training philosophy."
   }
 }

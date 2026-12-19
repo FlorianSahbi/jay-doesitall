@@ -1,14 +1,13 @@
 // @path: src/components/shared/PlaceCard.tsx
-'use client'
 import Image from 'next/image'
-import type { AboutPlace } from '@/content/types/about'
+import type { AboutPlace } from '@/content/schemas/about'
 
 type PlaceCardProps = {
   name: AboutPlace['name']
   imgSrc: AboutPlace['src']
   sections: AboutPlace['sections']
   siteUrl?: AboutPlace['siteUrl']
-  priority?: boolean
+  websiteLabel: string
   sizes?: string
   className?: string
 }
@@ -18,41 +17,38 @@ export default function PlaceCard({
   imgSrc,
   sections,
   siteUrl,
+  websiteLabel,
   className = '',
-  priority = false,
-  sizes = '100vw',
+  sizes = '(min-width: 768px) 30vw, 90vw',
 }: PlaceCardProps) {
   return (
-    <article className={`rounded-2xl ${className}`}>
+    <article className={`group rounded-2xl ${className}`}>
       <div className="relative aspect-square w-full overflow-hidden rounded-2xl">
         <Image
           src={imgSrc}
           alt={name}
           fill
           sizes={sizes}
-          className="object-cover"
-          priority={priority}
+          className="object-cover grayscale-[35%] transition-[scale,filter] duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:grayscale-0"
         />
       </div>
 
       <div className="mt-6 space-y-6">
         {sections.map((s, i) => (
           <div key={i}>
-            <h4 className="text-title-3 uppercase">{s.title}</h4>
-            {s.subtitle ? (
-              s.subtitle.href ? (
-                <a
-                  href={s.subtitle.href}
-                  className="text-body-s-reg btn-link inline-block font-light text-white"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {s.subtitle.text}
-                </a>
-              ) : (
-                <p className="text-body-s-reg text-white">{s.subtitle.text}</p>
-              )
-            ) : null}
+            <h3 className="text-title-3 uppercase">{s.title}</h3>
+            {s.subtitle.href ? (
+              <a
+                href={s.subtitle.href}
+                className="text-body-s-reg btn-link inline-block font-light text-white"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {s.subtitle.text}
+              </a>
+            ) : (
+              <p className="text-body-s-reg text-white">{s.subtitle.text}</p>
+            )}
           </div>
         ))}
 
@@ -62,9 +58,8 @@ export default function PlaceCard({
             className="text-caption text-yellow inline-block"
             target="_blank"
             rel="noopener noreferrer"
-            // eslint-disable-next-line i18next/no-literal-string
           >
-            SITE INTERNET
+            {websiteLabel}
           </a>
         )}
       </div>

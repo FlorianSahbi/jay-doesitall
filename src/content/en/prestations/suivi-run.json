@@ -1,0 +1,53 @@
+{
+  "title": "Personalized Run Coaching",
+  "order": 1,
+  "published": true,
+  "showOnHome": true,
+  "kicker": "Services",
+  "description": "Want to improve all year round, with one or more race goals? This coaching adapts to your life, not the other way around.",
+  "card": {
+    "title": "PERSONALIZED RUN COACHING",
+    "cover": "/seed/prestations/en/suivi-run/card/cover.jpg",
+    "ctaLabel": "See the plan"
+  },
+  "hero": {
+    "cover": {
+      "desktop": "/seed/prestations/en/suivi-run/hero/cover/desktop.jpg",
+      "mobile": "/seed/prestations/en/suivi-run/hero/cover/mobile.jpg"
+    }
+  },
+  "plans": [
+    {
+      "type": "",
+      "tagline": "No commitment",
+      "title": "Personalized Run Coaching",
+      "features": [
+        "A monthly running program tailored to your goals, adjusted to your progress and schedule",
+        "Weekly follow-up of your sessions and progress",
+        "1 video call per month",
+        "24/7 WhatsApp hotline"
+      ],
+      "extras": [],
+      "note": "",
+      "tip": "",
+      "price": "€110/month",
+      "priceAmount": 110,
+      "priceUnit": "month",
+      "highlighted": false,
+      "ctaLabel": "Start my coaching",
+      "availableUntil": "",
+      "hidden": false,
+      "compare": {
+        "commitment": "None",
+        "followUp": "Weekly + 1 video call per month",
+        "contact": "24/7 WhatsApp",
+        "seats": "Unlimited"
+      }
+    }
+  ],
+  "ctaLabel": "Start my coaching",
+  "seo": {
+    "title": "Personalized Run Coaching - €110/month, no commitment",
+    "description": "Personalized running coaching in Paris and online: monthly program, weekly follow-up, monthly video call and 24/7 WhatsApp. €110/month, no commitment."
+  }
+}

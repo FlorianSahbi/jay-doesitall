@@ -10,9 +10,9 @@ import {
   useOverlay,
   usePreventScroll,
 } from 'react-aria'
-import { motion, type Variants } from 'framer-motion'
+import { m, type Variants } from 'framer-motion'
 import { useRef } from 'react'
-import type { NavMenuItem } from '@/content/types/globals'
+import type { NavMenuItem } from '@/content/schemas/globals'
 
 const backdropVariants: Variants = {
   hidden: { opacity: 0 },
@@ -33,12 +33,16 @@ const itemVariants: Variants = {
 type NavOverlayProps = {
   menu: NavMenuItem[]
   closeLabel: string
+  openLabel: string
+  navLabel: string
   onClose: () => void
 }
 
 export default function NavOverlay({
   menu,
   closeLabel,
+  openLabel,
+  navLabel,
   onClose,
 }: NavOverlayProps) {
   const pathname = usePathname()
@@ -50,7 +54,7 @@ export default function NavOverlay({
     ref,
   )
   const { modalProps } = useModal()
-  const { dialogProps } = useDialog({ 'aria-label': 'Site menu' }, ref)
+  const { dialogProps } = useDialog({ 'aria-label': openLabel }, ref)
 
   return (
     <div
@@ -63,7 +67,7 @@ export default function NavOverlay({
       ref={ref}
       className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden"
     >
-      <motion.div
+      <m.div
         initial="hidden"
         animate="visible"
         variants={backdropVariants}
@@ -83,8 +87,8 @@ export default function NavOverlay({
             </button>
           </div>
 
-          <nav aria-label="Navigation principale">
-            <motion.ul
+          <nav aria-label={navLabel}>
+            <m.ul
               className="flex flex-col items-center gap-4 md:gap-6"
               initial="hidden"
               animate="visible"
@@ -93,7 +97,7 @@ export default function NavOverlay({
               {menu.map((l) => {
                 const active = pathname === l.href
                 return (
-                  <motion.li key={l.href} variants={itemVariants}>
+                  <m.li key={l.href} variants={itemVariants}>
                     <Link
                       href={l.href}
                       className={[
@@ -107,10 +111,10 @@ export default function NavOverlay({
                     >
                       {l.label}
                     </Link>
-                  </motion.li>
+                  </m.li>
                 )
               })}
-            </motion.ul>
+            </m.ul>
           </nav>
         </div>
       </FocusScope>

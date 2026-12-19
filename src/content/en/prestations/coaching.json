@@ -1,0 +1,71 @@
+{
+  "title": "Personalized Coaching",
+  "order": 91,
+  "published": false,
+  "showOnHome": true,
+  "kicker": "Services",
+  "description": "Tailor-made support aligned with your goals.",
+  "card": {
+    "title": "PERSONALIZED COACHING",
+    "cover": "/seed/prestations/en/coaching/card/cover.jpg",
+    "ctaLabel": "View program"
+  },
+  "hero": {
+    "cover": {
+      "desktop": "/seed/prestations/en/coaching/hero/cover/desktop.jpg",
+      "mobile": "/seed/prestations/en/coaching/hero/cover/mobile.jpg"
+    }
+  },
+  "plans": [
+    {
+      "type": "Coaching",
+      "title": "Personalized remote running coaching",
+      "features": [
+        "1 video call per month",
+        "WhatsApp hotline 24/7",
+        "Monthly running plan tailored to your goals",
+        "Weekly progress tracking",
+        "Plan readjustments based on your evolution and schedule"
+      ],
+      "price": "€110/month",
+      "priceAmount": 110,
+      "priceUnit": "month",
+      "highlighted": false
+    },
+    {
+      "type": "Coaching",
+      "title": "Personalized remote hybrid coaching",
+      "features": [
+        "1 video call per month",
+        "WhatsApp hotline 24/7",
+        "Monthly running plan + 2–3 strength sessions tailored to your goals",
+        "Weekly progress tracking",
+        "Plan readjustments based on your evolution and schedule"
+      ],
+      "price": "€160/month",
+      "priceAmount": 160,
+      "priceUnit": "month",
+      "highlighted": false
+    },
+    {
+      "type": "Coaching",
+      "title": "Running",
+      "features": [
+        "Customized running sessions tailored to your goals (posture improvement, running form, pace management, race strategy, etc.)",
+        "Tailored guidance to reach your target performance",
+        "Pacing at target speed to progress effectively",
+        "Key advice to optimize training and recovery",
+        "10h: €850 / 20h: €1600"
+      ],
+      "price": "€90/hour",
+      "priceAmount": 90,
+      "priceUnit": "hour",
+      "highlighted": false
+    }
+  ],
+  "ctaLabel": "Book coaching!",
+  "seo": {
+    "title": "Personalized Coaching - Online & Hybrid Plans",
+    "description": "1:1 coaching aligned with your goals. Online €110/mo, Hybrid €160/mo, Running session €90/h. Paris & online."
+  }
+}
