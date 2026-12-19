@@ -130,7 +130,14 @@ export default async function ServiceSlugPage({ params }: Props) {
         </Reveal>
 
         <OtherServices
-          services={services.filter((o) => o.slug !== slug)}
+          services={(() => {
+            // Ordre du site, en commençant par la prestation suivante : on enchaîne de l'une à l'autre.
+            const i = services.findIndex((o) => o.slug === slug)
+            return [
+              ...services.slice(i + 1),
+              ...services.slice(0, Math.max(i, 0)),
+            ]
+          })()}
           title={g.ui.otherServicesTitle}
           closedLabel={g.ui.closedLabel}
           previousLabel={g.ui.previousLabel}
