@@ -410,6 +410,17 @@ const contact = (lang: Lang) =>
         'Écrire {email} à l’endroit où doit apparaître le lien vers l’adresse e-mail.',
       ),
       email: optText('E-mail'),
+      cta: fields.object(
+        {
+          label: text('Libellé du bouton'),
+          href: text('Lien du formulaire externe (Typeform)'),
+        },
+        {
+          label: 'Formulaire externe',
+          description:
+            'Affiché à la place du formulaire intégré tant que RESEND_API_KEY n’est pas configurée.',
+        },
+      ),
       form: fields.object(
         {
           title: text('Titre du formulaire'),

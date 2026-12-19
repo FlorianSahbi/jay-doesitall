@@ -34,6 +34,10 @@
     "autoReplyText": "Hi {firstName},\n\nThanks for your message, it came through. I’ll get back to you within 48 hours.\n\nSpeak soon,\nJay"
   },
   "email": "jaydoesitall95@gmail.com",
+  "cta": {
+    "label": "FILL OUT THE FORM",
+    "href": "https://form.typeform.com/to/HxbP3pwi"
+  },
   "seo": {
     "title": "Contact - Jay Doesitall",
     "description": "Got a specific request? Reach out via the form or social networks."

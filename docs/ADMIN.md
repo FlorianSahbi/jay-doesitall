@@ -103,6 +103,8 @@ Le formulaire est sur la page contact (`/contact#formulaire`). Tous les boutons 
 
 Les textes, les questions et l'e-mail de confirmation se modifient dans l'admin, page Contact, bloc « Formulaire ». Les prestations et formules viennent de la collection.
 
+Tant que `RESEND_API_KEY` n'est pas configurée, la page Contact affiche à la place le bouton vers le formulaire externe (Typeform), comme avant. Son libellé et son lien se modifient dans l'admin, page Contact, bloc « Formulaire externe ». Ajouter la clé demande un nouveau déploiement pour que le formulaire intégré apparaisse.
+
 À chaque demande :
 
 - Jay reçoit un e-mail récapitulatif ; « Répondre » écrit directement à l'internaute, avec liens téléphone et WhatsApp ;
@@ -136,7 +138,7 @@ Liste complète, valeurs par défaut et commentaires : `.env.example`. Les vari
 | `ALLOW_AI_BOTS`                           | Robots des assistants IA autorisés   | `true`                                   |
 | `NEXT_PUBLIC_KEYSTATIC_STORAGE`           | Stockage de l'admin                  | `local`                                  |
 | `NEXT_PUBLIC_KEYSTATIC_CLOUD_PROJECT`     | Projet Keystatic Cloud               | -                                        |
-| `RESEND_API_KEY`                          | Clé d'envoi des e-mails              | - (repli messagerie)                     |
+| `RESEND_API_KEY`                          | Clé d'envoi des e-mails              | - (bouton Typeform)                      |
 | `CONTACT_TO_EMAIL`                        | Destinataires (virgules)             | e-mail du site                           |
 | `CONTACT_CC_EMAIL`, `CONTACT_BCC_EMAIL`   | Copie, copie cachée                  | -                                        |
 | `CONTACT_FROM_EMAIL`, `CONTACT_FROM_NAME` | Expéditeur                           | `onboarding@resend.dev`, `Jay Doesitall` |

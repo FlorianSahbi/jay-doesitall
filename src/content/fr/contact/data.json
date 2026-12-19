@@ -34,6 +34,10 @@
     "autoReplyText": "Bonjour {firstName},\n\nMerci pour ton message, il est bien arrivé. Je reviens vers toi sous 48 h pour en parler.\n\nÀ très vite,\nJay"
   },
   "email": "jaydoesitall95@gmail.com",
+  "cta": {
+    "label": "REMPLIR LE FORMULAIRE",
+    "href": "https://form.typeform.com/to/HxbP3pwi"
+  },
   "seo": {
     "title": "Contact - Jay Doesitall",
     "description": "Une demande particulière ? Écris-moi via le formulaire ou les réseaux."

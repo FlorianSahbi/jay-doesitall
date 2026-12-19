@@ -10,6 +10,7 @@ import {
   getServices,
 } from '@/content/loader'
 import { normalizeLocale } from '@/i18n/locales'
+import { serverEnv } from '@/lib/env'
 import { breadcrumbLd, buildMetadata, ldGraph, webPageLd } from '@/lib/seo'
 
 type Props = { params: Promise<{ lang: string }> }
@@ -79,16 +80,31 @@ export default async function ContactPage({ params }: Props) {
         title={d.title}
         intro={<IntroWithEmail text={d.intro} email={d.email} />}
       >
-        <ContactForm
-          content={d.form}
-          locale={lang}
-          email={d.email || g.identity.email}
-          services={services.map((s) => ({
-            slug: s.slug,
-            title: s.title,
-            plans: s.plans.map((p) => ({ title: p.title, price: p.price })),
-          }))}
-        />
+        {/* Sans clé Resend, le formulaire intégré ne peut rien envoyer :
+            on renvoie vers le formulaire externe, comme avant. */}
+        {serverEnv().RESEND_API_KEY ? (
+          <ContactForm
+            content={d.form}
+            locale={lang}
+            email={d.email || g.identity.email}
+            services={services.map((s) => ({
+              slug: s.slug,
+              title: s.title,
+              plans: s.plans.map((p) => ({ title: p.title, price: p.price })),
+            }))}
+          />
+        ) : (
+          <div id="formulaire">
+            <a
+              href={d.cta.href}
+              className="btn-yellow-fill"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {d.cta.label}
+            </a>
+          </div>
+        )}
       </StickyHeroSection>
     </>
   )

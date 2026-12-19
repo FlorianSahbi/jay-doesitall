@@ -9,6 +9,13 @@ export const ContactPageContentSchema = z.object({
   /** `{email}` est remplacé par un lien mailto vers `email`. */
   intro: Text,
   email: z.string().default(''),
+  /** Formulaire externe (Typeform), affiché tant que l'envoi par Resend n'est pas configuré. */
+  cta: z
+    .object({
+      label: z.string().default('Remplir le formulaire'),
+      href: z.string().default('https://form.typeform.com/to/HxbP3pwi'),
+    })
+    .prefault({}),
   form: z.object({
     title: Text,
     serviceLabel: Text,
