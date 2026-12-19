@@ -104,18 +104,18 @@ export default function HomeHero({ data, videoSources }: HomeHeroProps) {
               as="h1"
               text={data.title}
               className="text-display-xl md:text-home-hero-md lg:text-home-hero-lg block"
-              delay={700}
-              step={45}
+              delay={150}
+              step={30}
             />
             <p
               className="text-title-4 md:text-title-2 animate-intro mb-6"
-              style={{ ['--d' as string]: '1250ms' }}
+              style={{ ['--d' as string]: '600ms' }}
             >
               {data.subtitle}
             </p>
             <div
               className="animate-intro"
-              style={{ ['--d' as string]: '1400ms' }}
+              style={{ ['--d' as string]: '750ms' }}
             >
               <Link href="/contact#formulaire" className="btn-yellow-fill">
                 {data.ctaLabel}
@@ -127,7 +127,7 @@ export default function HomeHero({ data, videoSources }: HomeHeroProps) {
         <div
           aria-hidden="true"
           className="animate-intro absolute bottom-24 left-1/2 z-10 h-12 w-px -translate-x-1/2 overflow-hidden bg-white/25 md:bottom-28"
-          style={{ ['--d' as string]: '1800ms' }}
+          style={{ ['--d' as string]: '1000ms' }}
         >
           <span className="animate-scroll-hint bg-yellow block h-full w-full" />
         </div>
