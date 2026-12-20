@@ -50,12 +50,12 @@ export default function OtherServices({
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
+                  <h3 className="text-title-3 mb-2 uppercase">{s.title}</h3>
                   {(closed || plan?.tagline) && (
-                    <p className="text-caption text-yellow mb-2">
+                    <p className="text-caption text-yellow order-first mb-2">
                       {closed ? closedLabel : plan?.tagline}
                     </p>
                   )}
-                  <h3 className="text-title-3 mb-2 uppercase">{s.title}</h3>
                   {plan?.price && (
                     <p className="text-body-l-bold text-yellow mb-6 uppercase">
                       {plan.price}

@@ -43,10 +43,11 @@ export default function FormulaCard({
         p.highlighted ? 'border-beam' : ''
       }`}
     >
-      {p.tagline && (
-        <p className="text-caption text-yellow mb-3">{p.tagline}</p>
-      )}
+      {/* Titre d'abord dans le DOM (lecteurs d'écran, agents) ; l'accroche reste affichée au-dessus. */}
       <Heading className="text-title-2 mb-3 uppercase">{p.title}</Heading>
+      {p.tagline && (
+        <p className="text-caption text-yellow order-first mb-3">{p.tagline}</p>
+      )}
       {p.price && (
         <p className="text-title-3 text-yellow mb-6 uppercase">{p.price}</p>
       )}

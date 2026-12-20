@@ -125,20 +125,6 @@
           }
         ],
         "siteUrl": "https://capital8.paris/"
-      },
-      {
-        "name": "ANNETTE K",
-        "src": "/seed/about/about_place_3.webp",
-        "sections": [
-          {
-            "title": "ANNETTE K",
-            "subtitle": {
-              "text": "Port de Javel bas, 75015 Paris",
-              "href": "https://maps.app.goo.gl/w2KD1hv94QviZjKm9"
-            }
-          }
-        ],
-        "siteUrl": "https://www.annettek.fr/"
       }
     ]
   },
