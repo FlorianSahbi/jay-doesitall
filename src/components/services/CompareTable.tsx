@@ -30,20 +30,32 @@ export default function CompareTable({
     )
   if (!l.title || rows.length < 2) return null
 
-  const cols = [l.price, l.commitment, l.followUp, l.contact, l.seats]
+  // Sur mobile : Formule, Prix, Engagement. Suivi, contact et places sont détaillés dans les fiches.
+  const cols = [
+    { label: l.price, mobile: true },
+    { label: l.commitment, mobile: true },
+    { label: l.followUp, mobile: false },
+    { label: l.contact, mobile: false },
+    { label: l.seats, mobile: false },
+  ]
+  const desktopOnly = 'hidden md:table-cell'
   return (
     <section className="mt-16 md:mt-24">
       <h2 className="text-title-2 md:text-title-1 mb-8 uppercase">{l.title}</h2>
       <div className="-mx-8 overflow-x-auto px-8 md:mx-0 md:px-0">
-        <table className="text-body-s-reg w-full min-w-[720px] border-collapse text-left">
+        <table className="text-body-s-reg w-full border-collapse text-left md:min-w-[720px]">
           <thead>
             <tr className="border-b-2 border-black">
-              <th scope="col" className="text-caption py-4 pr-4">
+              <th scope="col" className="text-caption py-4 pr-2 md:pr-4">
                 {l.formula}
               </th>
               {cols.map((c) => (
-                <th key={c} scope="col" className="text-caption px-4 py-4">
-                  {c}
+                <th
+                  key={c.label}
+                  scope="col"
+                  className={`text-caption px-2 py-4 md:px-4 ${c.mobile ? '' : desktopOnly}`}
+                >
+                  {c.label}
                 </th>
               ))}
             </tr>
@@ -62,7 +74,7 @@ export default function CompareTable({
                 >
                   <th
                     scope="row"
-                    className={`text-body-s-bold py-4 pr-4 uppercase ${current ? 'pl-4' : ''}`}
+                    className={`text-body-s-bold py-4 pr-2 uppercase md:pr-4 ${current ? 'pl-4' : ''}`}
                   >
                     {currentSlug && !current ? (
                       <Link href={`/services/${p.slug}`} className="btn-link">
@@ -77,13 +89,19 @@ export default function CompareTable({
                       </span>
                     )}
                   </th>
-                  <td className="px-4 py-4 font-bold whitespace-nowrap">
+                  <td className="px-2 py-4 font-bold whitespace-nowrap md:px-4">
                     {p.price}
                   </td>
-                  <td className="px-4 py-4">{p.compare.commitment}</td>
-                  <td className="px-4 py-4">{p.compare.followUp}</td>
-                  <td className="px-4 py-4">{p.compare.contact}</td>
-                  <td className="px-4 py-4">{p.compare.seats}</td>
+                  <td className="px-2 py-4 md:px-4">{p.compare.commitment}</td>
+                  <td className={`px-4 py-4 ${desktopOnly}`}>
+                    {p.compare.followUp}
+                  </td>
+                  <td className={`px-4 py-4 ${desktopOnly}`}>
+                    {p.compare.contact}
+                  </td>
+                  <td className={`px-4 py-4 ${desktopOnly}`}>
+                    {p.compare.seats}
+                  </td>
                 </tr>
               )
             })}

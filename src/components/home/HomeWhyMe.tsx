@@ -40,7 +40,7 @@ export default function HomeWhyMe({ data }: HomeWhyMeProps) {
             >
               {data.items.map((item, i) => (
                 <StaggerItem key={item.num}>
-                  <div className="border-light-grey hover:border-yellow aspect-[312/175] h-full rounded-3xl border bg-white p-8 text-black transition-[translate,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 md:aspect-[312/204] lg:aspect-square">
+                  <div className="border-light-grey hover:border-yellow h-full rounded-3xl border bg-white p-8 text-black transition-[translate,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 lg:aspect-square">
                     <NumberTicker
                       value={item.num}
                       delay={0.2 + i * 0.1}
