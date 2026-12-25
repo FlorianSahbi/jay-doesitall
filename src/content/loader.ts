@@ -8,6 +8,7 @@ import path from 'node:path'
 import { cache } from 'react'
 import type { z } from 'zod'
 import { DEFAULT_LOCALE, LOCALES, type Locale } from '@/i18n/locales'
+import { resolveYearsDeep } from '@/lib/years'
 import { GlobalsContentSchema } from './schemas/globals'
 import { HomePageContentSchema } from './schemas/home'
 import { AboutPageContentSchema } from './schemas/about'
@@ -25,7 +26,10 @@ export const SERVICES_DIR = 'prestations'
 
 async function readJson(file: string): Promise<unknown | null> {
   try {
-    return JSON.parse(await fs.readFile(path.join(CONTENT_DIR, file), 'utf8'))
+    // Les jetons {{n@année}} (durées qui augmentent chaque 1er janvier) sont résolus à la lecture.
+    return resolveYearsDeep(
+      JSON.parse(await fs.readFile(path.join(CONTENT_DIR, file), 'utf8')),
+    )
   } catch (e) {
     if ((e as NodeJS.ErrnoException).code === 'ENOENT') return null
     throw e

@@ -133,6 +133,18 @@ export async function servicesSection(L: Locale) {
     index.intro,
     '',
     ...services.map((s) => serviceSection(s, L)),
+    ...(index.faq.title && index.faq.items.length
+      ? [
+          `### ${index.faq.title}`,
+          '',
+          ...index.faq.items.flatMap((i) => [
+            `**${i.question}**`,
+            '',
+            i.answer,
+            '',
+          ]),
+        ]
+      : []),
   ].join('\n')
 }
 

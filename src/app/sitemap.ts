@@ -2,6 +2,7 @@
 import type { MetadataRoute } from 'next'
 import { getServices } from '@/content/loader'
 import { DEFAULT_LOCALE, LOCALES } from '@/i18n/locales'
+import { contentLastModified } from '@/lib/lastmod'
 import { HTML_LANG, pageUrl } from '@/lib/site'
 
 /** Généré au build : chaque prestation ajoutée dans l'admin y apparaît automatiquement. */
@@ -17,12 +18,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/privacy', priority: 0.3 },
     { path: '/legal', priority: 0.2 },
   ]
-  const lastModified = new Date()
-
-  return paths.flatMap(({ path, priority }) =>
-    LOCALES.map((locale) => ({
+  return paths.flatMap(({ path, priority }) => {
+    // Date réelle du dernier changement de contenu (omise si inconnue)
+    const lastModified = contentLastModified(path)
+    return LOCALES.map((locale) => ({
       url: pageUrl(locale, path),
-      lastModified,
+      ...(lastModified ? { lastModified } : {}),
       changeFrequency: 'monthly' as const,
       priority:
         locale === DEFAULT_LOCALE
@@ -36,6 +37,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           'x-default': pageUrl(DEFAULT_LOCALE, path),
         },
       },
-    })),
-  )
+    }))
+  })
 }

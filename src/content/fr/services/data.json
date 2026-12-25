@@ -7,7 +7,7 @@
   },
   "kicker": "PRESTATIONS",
   "title": "DES PROGRAMMES ADAPTÉS À TOI",
-  "intro": "Courir plus vite, réussir ton semi ou ton marathon, ou simplement rester en forme toute l’année : chaque formule est construite pour toi, par un coach qui court lui aussi.\n\nCoach diplômé BPJEPS depuis 10 ans, plus de 300 personnes accompagnées, head coach On et marathonien en 2h41 : je t’accompagne à Paris et en ligne.",
+  "intro": "Courir plus vite, réussir ton semi ou ton marathon, ou simplement rester en forme toute l’année : chaque formule est construite pour toi, par un coach qui court lui aussi.\n\nCoach diplômé BPJEPS depuis {{11@2027}} ans, plus de 300 personnes accompagnées, head coach du On Run Club Paris et marathonien en 2h41 : je t’accompagne à Paris et en ligne.",
   "compare": {
     "title": "Tableau comparatif",
     "formula": "Formule",
@@ -16,6 +16,39 @@
     "followUp": "Suivi",
     "contact": "Contact",
     "seats": "Places"
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "items": [
+      {
+        "question": "Quelle formule choisir ?",
+        "answer": "Tu as un ou plusieurs objectifs de course dans l'année : le Suivi Run personnalisé. Tu cours le Semi de Paris (7 mars 2027) : la Prépa Semi. Tu cours le Marathon de Paris (4 avril 2027) : la Prépa Marathon, qui inclut aussi le semi comme course test. Pas de course en vue, juste l'envie de rester en forme : la formule Training."
+      },
+      {
+        "question": "Combien coûte un coaching ?",
+        "answer": "Training : 80 €/mois. Prépa Semi de Paris : 100 €/mois. Suivi Run personnalisé : 110 €/mois. Prépa Marathon de Paris : 120 €/mois."
+      },
+      {
+        "question": "Y a-t-il un engagement ?",
+        "answer": "Le Suivi Run personnalisé et la formule Training sont sans engagement. Les prépas engagent jusqu'à la course : jusqu'au 7 mars 2027 pour la Prépa Semi, jusqu'au 4 avril 2027 pour la Prépa Marathon."
+      },
+      {
+        "question": "Comment se déroule le suivi ?",
+        "answer": "Avec le Suivi Run et les prépas, tu reçois un programme adapté à tes objectifs et réajusté selon ton évolution et ton planning. Je suis tes séances et tes progrès chaque semaine, on fait un appel visio par mois et tu peux me joindre sur WhatsApp 24/7.\n\nAvec la formule Training, tu reçois un plan d'entraînement mensuel adapté à ton niveau et à tes disponibilités, on fait un point par mois et je réponds à tes questions sous 24 h."
+      },
+      {
+        "question": "Le coaching se fait-il à Paris ou en ligne ?",
+        "answer": "Les deux : je t'accompagne à Paris et en ligne. Le programme, le suivi et les échanges se font à distance, où que tu t'entraînes."
+      },
+      {
+        "question": "Combien de places pour les prépas ?",
+        "answer": "10 places pour chaque prépa. Les inscriptions sont ouvertes jusqu'au 10 janvier 2027 pour la Prépa Semi et jusqu'au 15 janvier 2027 pour la Prépa Marathon."
+      },
+      {
+        "question": "Comment démarrer ?",
+        "answer": "Choisis ta formule et remplis le formulaire de contact : la prestation est déjà sélectionnée. Je reviens vers toi pour faire le point sur tes objectifs et lancer ton programme."
+      }
+    ]
   },
   "seo": {
     "title": "Prestations - Coaching running, Prépa Semi et Marathon de Paris",

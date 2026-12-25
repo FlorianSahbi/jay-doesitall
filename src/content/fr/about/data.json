@@ -27,63 +27,63 @@
     "gallery": [
       {
         "src": "/seed/about/about_1.jpg",
-        "alt": "TBD"
+        "alt": "Jay, torse nu, médaille Spartan Sprint au cou, après la course"
       },
       {
         "src": "/seed/about/about_2.jpg",
-        "alt": "TBD"
+        "alt": "Jay court sur une route de montagne aride, sous un sommet"
       },
       {
         "src": "/seed/about/about_3.jpg",
-        "alt": "TBD"
+        "alt": "Jay, médaille au cou et couverture de survie sur les épaules, devant le Reichstag à Berlin"
       },
       {
         "src": "/seed/about/about_4.jpg",
-        "alt": "TBD"
+        "alt": "Jay pendant une épreuve HYROX, en salle"
       },
       {
         "src": "/seed/about/about_5.jpg",
-        "alt": "TBD"
+        "alt": "Jay en course sur un marathon en ville, dossard A 3039"
       },
       {
         "src": "/seed/about/about_6.jpg",
-        "alt": "TBD"
+        "alt": "Jay court sur la ligne bleue d'un marathon, dossard 29920"
       },
       {
         "src": "/seed/about/about_7.jpg",
-        "alt": "TBD"
+        "alt": "Jay court en débardeur jaune le long d'un mur de pierre"
       },
       {
         "src": "/seed/about/about_8.jpg",
-        "alt": "TBD"
+        "alt": "Jay porte un médecine-ball de 9 kg sur l'épaule pendant une compétition"
       },
       {
         "src": "/seed/about/about_9.jpg",
-        "alt": "TBD"
+        "alt": "Jay en trail sur un sentier de forêt avec un autre coureur"
       },
       {
         "src": "/seed/about/about_10.jpg",
-        "alt": "TBD"
+        "alt": "Jay à l'arrivée d'un marathon, couverture de survie sur les épaules"
       },
       {
         "src": "/seed/about/about_11.jpg",
-        "alt": "TBD"
+        "alt": "Jay au milieu d'un groupe de coureurs pendant une course"
       },
       {
         "src": "/seed/about/about_12.jpg",
-        "alt": "TBD"
+        "alt": "Selfie de Jay avec un groupe de coureurs après une séance"
       },
       {
         "src": "/seed/about/about_13.jpg",
-        "alt": "TBD"
+        "alt": "Jay pendant un exercice de cordes ondulatoires (battle rope)"
       },
       {
         "src": "/seed/about/about_14.jpg",
-        "alt": "TBD"
+        "alt": "Jay sort de l'eau pendant une Spartan Race"
       },
       {
         "src": "/seed/about/about_15.jpg",
-        "alt": "TBD"
+        "alt": "Jay montre deux médailles devant le logo des Chicago Bulls"
       }
     ],
     "ctaLabel": "DÉCOUVRIR MES PRESTATIONS"
@@ -135,17 +135,17 @@
       {
         "imgSrc": "/seed/about/about_partners_1_2026.webp",
         "alt": "Jay en t-shirt On, lunettes de soleil, devant un mur de graffitis",
-        "description": "Je suis ambassadeur On depuis 4 ans, et suis également coach running et fitness pour la marque depuis 2 ans. Convaincu par les valeurs, la vision de la performance, le design, et le côté inclusif."
+        "description": "Je suis ambassadeur On depuis {{5@2027}} ans, et suis également coach running et fitness pour la marque depuis {{3@2027}} ans. Convaincu par les valeurs, la vision de la performance, le design, et le côté inclusif."
       },
       {
         "imgSrc": "/seed/about/about_partners_2.webp",
-        "alt": "Partenaire 2",
-        "description": "Powerbar a été la première marque à me faire confiance, dès mes débuts, et me soutient depuis 5 ans dans ma nutrition sportive."
+        "alt": "Jay boit à une gourde Powerbar en tenue de course",
+        "description": "Powerbar a été la première marque à me faire confiance, dès mes débuts, et me soutient depuis {{6@2027}} ans dans ma nutrition sportive."
       }
     ]
   },
   "seo": {
-    "title": "À propos - Jay Doesitall",
-    "description": "Découvrez Jérémie « Jay » Seck : coach sportif diplômé et expert running. Vision, valeurs et philosophie d’entraînement."
+    "title": "À propos - Jay Doesitall, coach sportif et running à Paris",
+    "description": "Qui est Jérémie « Jay » Seck : coach sportif diplômé BPJEPS, marathonien en 2h41 et ambassadeur On. Sa vision, ses valeurs et ses lieux d'entraînement à Paris."
   }
 }

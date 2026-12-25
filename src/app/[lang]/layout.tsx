@@ -47,6 +47,8 @@ export const viewport: Viewport = {
 }
 
 export const dynamicParams = false
+// Pages régénérées toutes les 12 h : durées qui augmentent au 1er janvier (jetons {{n@année}}).
+export const revalidate = 43200
 
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }))

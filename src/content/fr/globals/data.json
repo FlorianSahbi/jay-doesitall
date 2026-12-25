@@ -47,7 +47,7 @@
     "city": "Paris",
     "linkedin": "https://www.linkedin.com/in/jeremiseck823807116",
     "image": "/seed/home/home_hero.jpg",
-    "description": "Coach sportif diplômé BPJEPS depuis 10 ans et expert running basé à Paris. Plus de 300 personnes accompagnées, head coach On et marathonien en 2h41. Coaching running et préparation physique en présentiel à Paris et en ligne : suivi personnalisé, préparations au Semi et au Marathon de Paris, formule Training."
+    "description": "Coach sportif diplômé BPJEPS depuis {{11@2027}} ans et expert running basé à Paris. Plus de 300 personnes accompagnées, head coach du On Run Club Paris et marathonien en 2h41. Coaching running et préparation physique en présentiel à Paris et en ligne : suivi personnalisé, préparations au Semi et au Marathon de Paris, formule Training."
   },
   "keywordLinks": [
     {

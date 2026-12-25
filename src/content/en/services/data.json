@@ -7,7 +7,7 @@
   },
   "kicker": "SERVICES",
   "title": "PROGRAMS TAILORED TO YOU",
-  "intro": "Run faster, nail your half or full marathon, or simply stay fit all year round: every plan is built for you, by a coach who runs too.\n\nBPJEPS-certified coach for 10 years, over 300 people coached, On head coach and 2:41 marathoner: I coach you in Paris and online.",
+  "intro": "Run faster, nail your half or full marathon, or simply stay fit all year round: every plan is built for you, by a coach who runs too.\n\nBPJEPS-certified coach for {{11@2027}} years, over 300 people coached, head coach of On Run Club Paris and 2:41 marathoner: I coach you in Paris and online.",
   "compare": {
     "title": "Compare the plans",
     "formula": "Plan",
@@ -16,6 +16,39 @@
     "followUp": "Follow-up",
     "contact": "Contact",
     "seats": "Spots"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": [
+      {
+        "question": "Which plan should I choose?",
+        "answer": "You have one or more race goals during the year: Personalized Run Coaching. You are running the Paris Half Marathon (March 7, 2027): the Half Marathon Prep. You are running the Paris Marathon (April 4, 2027): the Marathon Prep, which also includes the half as a test race. No race in sight, you just want to stay fit: the Training plan."
+      },
+      {
+        "question": "How much does coaching cost?",
+        "answer": "Training: €80/month. Paris Half Marathon Prep: €100/month. Personalized Run Coaching: €110/month. Paris Marathon Prep: €120/month."
+      },
+      {
+        "question": "Is there a commitment?",
+        "answer": "Personalized Run Coaching and the Training plan have no commitment. The preps run until race day: until March 7, 2027 for the Half Marathon Prep, until April 4, 2027 for the Marathon Prep."
+      },
+      {
+        "question": "How does the coaching work?",
+        "answer": "With Run Coaching and the preps, you get a program built around your goals and adjusted to your progress and schedule. I follow your sessions and progress every week, we have one video call a month and you can reach me on WhatsApp 24/7.\n\nWith the Training plan, you get a monthly training plan suited to your level and availability, a monthly check-in, and answers to your questions within 24 hours."
+      },
+      {
+        "question": "Is the coaching in Paris or online?",
+        "answer": "Both: I coach in Paris and online. The program, follow-up and conversations happen remotely, wherever you train."
+      },
+      {
+        "question": "How many spots are there for the preps?",
+        "answer": "10 spots for each prep. Registration is open until January 10, 2027 for the Half Marathon Prep and until January 15, 2027 for the Marathon Prep."
+      },
+      {
+        "question": "How do I get started?",
+        "answer": "Pick your plan and fill in the contact form: the service is already selected. I'll get back to you to talk about your goals and start your program."
+      }
+    ]
   },
   "seo": {
     "title": "Services - Running coaching, Paris Half and Marathon Prep",

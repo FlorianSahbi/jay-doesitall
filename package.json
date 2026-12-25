@@ -13,7 +13,8 @@
     "images:optimize": "node scripts/optimize-images.mjs",
     "contact:test": "node scripts/test-contact-email.mjs",
     "test": "vitest run",
-    "verify:agents": "node scripts/verify-agent-readiness.mjs"
+    "verify:agents": "node scripts/verify-agent-readiness.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@keystar/ui": "~0.10.1",

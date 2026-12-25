@@ -19,6 +19,13 @@ export const ServicesIndexContentSchema = z.object({
       seats: Text.default('Places'),
     })
     .prefault({}),
+  /** Questions fréquentes, affichées sous le tableau comparatif (FAQPage en JSON-LD). */
+  faq: z
+    .object({
+      title: z.string().default(''),
+      items: z.array(z.object({ question: Text, answer: Text })).default([]),
+    })
+    .prefault({}),
   seo: SeoSchema,
 })
 

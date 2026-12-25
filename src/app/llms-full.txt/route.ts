@@ -1,7 +1,8 @@
 // @path: src/app/llms-full.txt/route.ts
 import { buildLlmsFullTxt } from '@/lib/llms'
 
-export const dynamic = 'force-static'
+// Régénéré toutes les 12 h : durées qui changent au 1er janvier.
+export const revalidate = 43200
 
 export async function GET() {
   return new Response(await buildLlmsFullTxt(), {
