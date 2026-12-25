@@ -2,6 +2,7 @@
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
 import CompareTable from '@/components/services/CompareTable'
+import Faq from '@/components/services/Faq'
 import FormulaCard from '@/components/services/FormulaCard'
 import StickyHeroSection from '@/components/shared/StickyHeroSection'
 import JsonLd from '@/components/seo/JsonLd'
@@ -15,6 +16,7 @@ import { normalizeLocale } from '@/i18n/locales'
 import {
   breadcrumbLd,
   buildMetadata,
+  faqLd,
   ldGraph,
   serviceLd,
   webPageLd,
@@ -86,6 +88,7 @@ export default async function ServicesPage({ params }: Props) {
             },
           },
           ...services.map((s) => serviceLd(s, lang)),
+          ...faqLd(d.faq, lang, PATH),
           breadcrumbLd(lang, PATH, [
             { name: g.ui.homeLabel, path: '' },
             { name: d.kicker, path: PATH },
@@ -125,6 +128,10 @@ export default async function ServicesPage({ params }: Props) {
 
         <Reveal>
           <CompareTable services={services} labels={d.compare} />
+        </Reveal>
+
+        <Reveal>
+          <Faq faq={d.faq} />
         </Reveal>
       </StickyHeroSection>
     </>

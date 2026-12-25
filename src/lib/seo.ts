@@ -235,3 +235,24 @@ export const ldGraph = (...nodes: object[]) => ({
   '@context': 'https://schema.org',
   '@graph': nodes,
 })
+
+/** FAQPage (schema.org) à partir des questions de la page ; vide si la FAQ est masquée. */
+export function faqLd(
+  faq: { title: string; items: { question: string; answer: string }[] },
+  locale: Locale,
+  path: string,
+) {
+  if (!faq.title || !faq.items.length) return []
+  return [
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl(locale, path)}#faq`,
+      inLanguage: locale,
+      mainEntity: faq.items.map((i) => ({
+        '@type': 'Question',
+        name: i.question,
+        acceptedAnswer: { '@type': 'Answer', text: i.answer },
+      })),
+    },
+  ]
+}

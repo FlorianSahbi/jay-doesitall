@@ -49,3 +49,21 @@ describe('about content', () => {
     },
   )
 })
+
+describe('durations in content', () => {
+  it('resolves BPJEPS, On and Powerbar durations (fr)', async () => {
+    const { getGlobalsContent, getServicesPageContent } = await import(
+      '@/content/loader'
+    )
+    const all = JSON.stringify([
+      await getGlobalsContent('fr'),
+      await getServicesPageContent('fr'),
+      await getAboutPageContent('fr'),
+    ])
+    expect(all).not.toMatch(/\{\{/)
+    expect(all).toMatch(/BPJEPS depuis \d+ ans/)
+    expect(all).toMatch(/soutient depuis \d+ ans/)
+    expect(all).toContain('head coach du On Run Club Paris')
+    expect(all).not.toContain('head coach On ')
+  })
+})

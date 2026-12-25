@@ -140,7 +140,7 @@
       {
         "imgSrc": "/seed/about/about_partners_2.webp",
         "alt": "Jay boit à une gourde Powerbar en tenue de course",
-        "description": "Powerbar a été la première marque à me faire confiance, dès mes débuts, et me soutient depuis 5 ans dans ma nutrition sportive."
+        "description": "Powerbar a été la première marque à me faire confiance, dès mes débuts, et me soutient depuis {{6@2027}} ans dans ma nutrition sportive."
       }
     ]
   },

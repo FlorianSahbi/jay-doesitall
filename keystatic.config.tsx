@@ -398,6 +398,28 @@ const servicesIndex = (lang: Lang) =>
         },
         { label: 'Tableau comparatif' },
       ),
+      faq: fields.object(
+        {
+          title: optText(
+            'Titre de la FAQ',
+            'Laisser vide pour masquer la FAQ.',
+          ),
+          items: fields.array(
+            fields.object({
+              question: text('Question'),
+              answer: longText(
+                'Réponse',
+                'Séparer les paragraphes par une ligne vide.',
+              ),
+            }),
+            {
+              label: 'Questions',
+              itemLabel: (props) => props.fields.question.value,
+            },
+          ),
+        },
+        { label: 'FAQ' },
+      ),
       seo: seo(),
     },
   })

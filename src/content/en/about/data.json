@@ -140,7 +140,7 @@
       {
         "imgSrc": "/seed/about/about_partners_2.webp",
         "alt": "Jay drinking from a Powerbar bottle in running gear",
-        "description": "Powerbar was the first brand to trust me at the very beginning and has supported my sports nutrition for 5 years."
+        "description": "Powerbar was the first brand to trust me at the very beginning and has supported my sports nutrition for {{6@2027}} years."
       }
     ]
   },
