@@ -12,6 +12,8 @@ import { breadcrumbLd, buildMetadata, ldGraph, webPageLd } from '@/lib/seo'
 import { SITE_URL } from '@/lib/site'
 
 type Props = { params: Promise<{ lang: string }> }
+
+export const revalidate = 43200 // 12 h : durées qui augmentent au 1er janvier
 const PATH = '/about'
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

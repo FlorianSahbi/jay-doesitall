@@ -353,7 +353,10 @@ const about = (lang: Lang) =>
             fields.object({
               imgSrc: image('Visuel', 'about'),
               alt: text('Nom du partenaire'),
-              description: longText('Texte'),
+              description: longText(
+                'Texte',
+                'Durée qui augmente seule chaque 1er janvier : écrire {{5@2027}} (vaut 5 en 2027, 6 en 2028…).',
+              ),
             }),
             { label: 'Partenaires', itemLabel: (p) => p.fields.alt.value },
           ),

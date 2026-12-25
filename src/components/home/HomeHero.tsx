@@ -100,19 +100,21 @@ export default function HomeHero({ data, videoSources }: HomeHeroProps) {
           className="relative z-10 col-span-4 col-start-2 flex h-full items-center justify-center text-center text-white md:col-span-12 md:col-start-2"
         >
           <div>
-            <SplitText
-              as="h1"
-              text={data.title}
-              className="text-display-xl md:text-home-hero-md lg:text-home-hero-lg block"
-              delay={150}
-              step={30}
-            />
-            <p
-              className="text-title-4 md:text-title-2 animate-intro mb-6"
-              style={{ ['--d' as string]: '600ms' }}
-            >
-              {data.subtitle}
-            </p>
+            {/* Le H1 porte le nom et le métier (« Jay Doesitall, coach sportif ») ; rendu identique. */}
+            <h1>
+              <SplitText
+                text={data.title}
+                className="text-display-xl md:text-home-hero-md lg:text-home-hero-lg block"
+                delay={150}
+                step={30}
+              />
+              <span
+                className="text-title-4 md:text-title-2 animate-intro mb-6 block"
+                style={{ ['--d' as string]: '600ms' }}
+              >
+                {data.subtitle}
+              </span>
+            </h1>
             <div
               className="animate-intro"
               style={{ ['--d' as string]: '750ms' }}

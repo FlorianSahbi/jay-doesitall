@@ -27,63 +27,63 @@
     "gallery": [
       {
         "src": "/seed/about/about_1.jpg",
-        "alt": "TBD"
+        "alt": "Jay, shirtless, with a Spartan Sprint medal around his neck after the race"
       },
       {
         "src": "/seed/about/about_2.jpg",
-        "alt": "TBD"
+        "alt": "Jay running up a bare mountain road below a summit"
       },
       {
         "src": "/seed/about/about_3.jpg",
-        "alt": "TBD"
+        "alt": "Jay with a medal and a space blanket in front of the Reichstag in Berlin"
       },
       {
         "src": "/seed/about/about_4.jpg",
-        "alt": "TBD"
+        "alt": "Jay during an indoor HYROX event"
       },
       {
         "src": "/seed/about/about_5.jpg",
-        "alt": "TBD"
+        "alt": "Jay running a city marathon, bib A 3039"
       },
       {
         "src": "/seed/about/about_6.jpg",
-        "alt": "TBD"
+        "alt": "Jay running on the blue line of a marathon, bib 29920"
       },
       {
         "src": "/seed/about/about_7.jpg",
-        "alt": "TBD"
+        "alt": "Jay running in a yellow tank top along a stone wall"
       },
       {
         "src": "/seed/about/about_8.jpg",
-        "alt": "TBD"
+        "alt": "Jay carrying a 9 kg medicine ball on his shoulder during a competition"
       },
       {
         "src": "/seed/about/about_9.jpg",
-        "alt": "TBD"
+        "alt": "Jay trail running on a forest path with another runner"
       },
       {
         "src": "/seed/about/about_10.jpg",
-        "alt": "TBD"
+        "alt": "Jay at a marathon finish with a space blanket over his shoulders"
       },
       {
         "src": "/seed/about/about_11.jpg",
-        "alt": "TBD"
+        "alt": "Jay in a pack of runners during a race"
       },
       {
         "src": "/seed/about/about_12.jpg",
-        "alt": "TBD"
+        "alt": "Jay taking a selfie with a group of runners after a session"
       },
       {
         "src": "/seed/about/about_13.jpg",
-        "alt": "TBD"
+        "alt": "Jay doing a battle rope exercise"
       },
       {
         "src": "/seed/about/about_14.jpg",
-        "alt": "TBD"
+        "alt": "Jay coming out of the water during a Spartan Race"
       },
       {
         "src": "/seed/about/about_15.jpg",
-        "alt": "TBD"
+        "alt": "Jay holding two medals in front of the Chicago Bulls logo"
       }
     ],
     "ctaLabel": "EXPLORE MY SERVICES"
@@ -135,17 +135,17 @@
       {
         "imgSrc": "/seed/about/about_partners_1_2026.webp",
         "alt": "Jay in an On T-shirt and sunglasses, in front of a graffiti wall",
-        "description": "I have been an On ambassador for 4 years and have also been a running and fitness coach for the brand for the past 2 years. I am convinced by its values, its vision of performance, its design, and its inclusive approach."
+        "description": "I have been an On ambassador for {{5@2027}} years and have also been a running and fitness coach for the brand for the past {{3@2027}} years. I am convinced by its values, its vision of performance, its design, and its inclusive approach."
       },
       {
         "imgSrc": "/seed/about/about_partners_2.webp",
-        "alt": "Partner 2",
+        "alt": "Jay drinking from a Powerbar bottle in running gear",
         "description": "Powerbar was the first brand to trust me at the very beginning and has supported my sports nutrition for 5 years."
       }
     ]
   },
   "seo": {
-    "title": "About Jay Doesitall - Personal Trainer & Running Expert",
-    "description": "Meet Jérémie “Jay” Seck: certified personal trainer and running coach. Vision, values and training philosophy."
+    "title": "About Jay Doesitall - Personal Trainer & Running Coach in Paris",
+    "description": "Meet Jérémie “Jay” Seck: BPJEPS-certified personal trainer, 2:41 marathoner and On ambassador. His vision, values and training spots in Paris."
   }
 }

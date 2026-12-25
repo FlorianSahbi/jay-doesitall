@@ -38,3 +38,33 @@ describe.each(LOCALES)('content (%s)', (locale) => {
     expect((await getGlobalsContent(locale)).ui.legalLabel).toBeTruthy()
   })
 })
+
+describe('SEO content', () => {
+  const pages = ['home', 'about', 'contact', 'services', 'privacy', 'legal']
+  it.each(LOCALES)(
+    'has descriptive image alts and no placeholder (%s)',
+    async (l) => {
+      const raw = await import('node:fs/promises').then((fs) =>
+        fs.readFile(`src/content/${l}/about/data.json`, 'utf8'),
+      )
+      expect(raw).not.toMatch(/"alt": "(TBD|Partenaire \d|Partner \d)"/)
+    },
+  )
+  it.each(LOCALES)('has unique titles of sensible length (%s)', async (l) => {
+    const fs = await import('node:fs/promises')
+    const titles = new Set<string>()
+    for (const p of pages) {
+      const d = JSON.parse(
+        await fs.readFile(`src/content/${l}/${p}/data.json`, 'utf8'),
+      )
+      const t: string = d.seo?.title ?? ''
+      if (!t) continue
+      expect(t.length, `${l}/${p} title`).toBeLessThanOrEqual(65)
+      expect(titles.has(t), `${l}/${p} duplicate title`).toBe(false)
+      titles.add(t)
+      const desc: string = d.seo?.description ?? ''
+      if (desc)
+        expect(desc.length, `${l}/${p} description`).toBeLessThanOrEqual(165)
+    }
+  })
+})
