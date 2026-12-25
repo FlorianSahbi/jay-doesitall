@@ -7,13 +7,13 @@
   "description": "No race in sight, just the urge to move regularly and stay fit all year? This plan gives you a simple framework to train consistently.",
   "card": {
     "title": "TRAINING",
-    "cover": "/seed/prestations/en/training/card/cover.jpg",
+    "cover": "/seed/prestations/en/training/card/cover-trx.jpg",
     "ctaLabel": "See the plan"
   },
   "hero": {
     "cover": {
-      "desktop": "/seed/prestations/en/training/hero/cover/desktop.jpg",
-      "mobile": "/seed/prestations/en/training/hero/cover/mobile.jpg"
+      "desktop": "/seed/prestations/en/training/hero/cover/desktop-trx.jpg",
+      "mobile": "/seed/prestations/en/training/hero/cover/mobile-trx.jpg"
     }
   },
   "plans": [
