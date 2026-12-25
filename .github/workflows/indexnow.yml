@@ -1,0 +1,16 @@
+# Signale les pages du site à IndexNow (Bing et moteurs partenaires) après chaque mise en production Vercel.
+name: IndexNow
+
+on:
+  deployment_status:
+
+jobs:
+  indexnow:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/indexnow.mjs https://www.jaydoesitall.com
