@@ -7,13 +7,13 @@
   "description": "Pas de course en vue, juste l’envie de bouger régulièrement et de rester en forme toute l’année ? Cette formule te donne un cadre simple pour t’entraîner avec régularité.",
   "card": {
     "title": "TRAINING",
-    "cover": "/seed/prestations/fr/training/card/cover.jpg",
+    "cover": "/seed/prestations/fr/training/card/cover-trx.jpg",
     "ctaLabel": "Voir la formule"
   },
   "hero": {
     "cover": {
-      "desktop": "/seed/prestations/fr/training/hero/cover/desktop.jpg",
-      "mobile": "/seed/prestations/fr/training/hero/cover/mobile.jpg"
+      "desktop": "/seed/prestations/fr/training/hero/cover/desktop-trx.jpg",
+      "mobile": "/seed/prestations/fr/training/hero/cover/mobile-trx.jpg"
     }
   },
   "plans": [
