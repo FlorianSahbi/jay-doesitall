@@ -93,7 +93,7 @@
     "places": [
       {
         "name": "LA MONTGOLFIÈRE",
-        "src": "/seed/about/about_place_1.webp",
+        "src": "/seed/about/about_place_1_2026.webp",
         "sections": [
           {
             "title": "LA MONTGOLFIÈRE",
@@ -133,8 +133,8 @@
     "intro": "I’m grateful that certain brands are willing to support me in my sporting challenges. I make sure to accept partnerships that align with my values and my vision of sport, and that are connected to my athletic project or my lifestyle.",
     "items": [
       {
-        "imgSrc": "/seed/about/about_partners_1.webp",
-        "alt": "Partner 1",
+        "imgSrc": "/seed/about/about_partners_1_2026.webp",
+        "alt": "Jay in an On T-shirt and sunglasses, in front of a graffiti wall",
         "description": "I have been an On ambassador for 4 years and have also been a running and fitness coach for the brand for the past 2 years. I am convinced by its values, its vision of performance, its design, and its inclusive approach."
       },
       {
